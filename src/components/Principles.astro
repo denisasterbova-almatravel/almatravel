@@ -1,0 +1,83 @@
+---
+// "Jak poznáte cestu od ALMA Travel" – four principles. withImages = photo above each one (O nás).
+import { Image } from 'astro:assets';
+import { principles } from '../data/principles';
+
+interface Props {
+  label?: string;
+  title: string;
+  withImages?: boolean;
+}
+const { label, title, withImages = false } = Astro.props;
+---
+
+<section class="principles section wrap" aria-labelledby="principles-title">
+  {label && <p class="label kicker">{label}</p>}
+  <h2 class="display sec-title" id="principles-title">{title}</h2>
+  <ol role="list" class:list={{ 'with-images': withImages }}>
+    {principles.map((p, i) => (
+      <li>
+        {withImages && (
+          <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 92vw" />
+        )}
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <h3>{p.title}</h3>
+        <p>{p.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  ol {
+    display: grid;
+    gap: 40px 32px;
+  }
+
+  li {
+    padding-top: 20px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .with-images li {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .with-images :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-bottom: 18px;
+  }
+
+  .num {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--clay-deep);
+  }
+
+  h3 {
+    margin: 10px 0 12px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  @media (min-width: 700px) {
+    ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    ol {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

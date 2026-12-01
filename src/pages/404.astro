@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { trips } from '../data/trips';
+---
+
+<Base title="Stránka nenalezena" noindex>
+  <section class="nf wrap">
+    <p class="label kicker">Chyba 404</p>
+    <h1 class="display">Tahle cesta nikam nevede</h1>
+    <p class="lead">Stránku jsme nenašli. Možná se přesunula, nebo je v adrese překlep.</p>
+    <div class="actions">
+      <a class="btn btn-clay" href="/">Na úvod</a>
+      <a class="btn btn-line" href="/zajezdy">Zájezdy</a>
+    </div>
+    <ul class="links" role="list">
+      {trips.map((t) => (
+        <li>
+          <a href={`/${t.slug}`}>{t.name}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding: 48px 0 var(--space);
+  }
+
+  h1 {
+    margin: 12px 0 20px;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 40px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .links a {
+    text-decoration: none;
+    color: var(--clay-deep);
+  }
+</style>

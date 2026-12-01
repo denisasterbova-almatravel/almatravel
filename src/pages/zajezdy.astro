@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TripCard from '../components/TripCard.astro';
+import DeparturesBoard from '../components/DeparturesBoard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { trips } from '../data/trips';
+import hero from '../assets/photos/hero-lencois.jpg';
+import band from '../assets/photos/kolumbie-cocora.jpg';
+---
+
+<Base
+  title="Zájezdy"
+  description="Skupinové zájezdy do Latinské Ameriky — Peru, Kostarika, Kolumbie, Patagonie, Bolívie a Brazílie. Cesty, na které nezapomenete."
+  overlayHeader
+>
+  <PageHero
+    image={hero}
+    alt="Písečné duny a laguny Lençóis Maranhenses v Brazílii"
+    label="Poznávací zájezdy v malých skupinách"
+    title="Latinská Amerika. <br />Zblízka a opravdově."
+    text="Cesty vytvořené na základě osobních zkušeností v Latinské Americe. Každý zájezd je navržen tak, aby kombinoval autenticitu, pohodlí a přirozený průběh cesty."
+  />
+
+  <section class="section wrap" aria-labelledby="list-title">
+    <p class="label kicker">Aktuální nabídka</p>
+    <h2 class="display sec-title" id="list-title">Zájezdy</h2>
+    <ul class="grid" role="list">
+      {trips.map((trip, i) => (
+        <li>
+          <TripCard trip={trip} number={i + 1} showDate />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div id="terminy">
+    <DeparturesBoard title="Všechny termíny" />
+  </div>
+
+  <CtaBand
+    image={band}
+    alt="Údolí Cocora s voskovými palmami v Kolumbii"
+    label="Dovolená na míru"
+    title="Latinská Amerika čeká"
+    text="Nenašli jste svůj termín nebo destinaci? Připravíme vám cestu na míru."
+    primary={{ href: '/dovolena-na-miru', label: 'Cesta na míru' }}
+  />
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  #terminy {
+    scroll-margin-top: 0;
+  }
+
+  @media (min-width: 640px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,14 @@
+// Cloudflare Worker "almatravel" (in Denisa's Cloudflare account) serves the built site from dist/.
+// Cloudflare builds on every push to main: `npm run build`, then `npx wrangler deploy`.
+// The name must stay the same as the Worker in Cloudflare.
+{
+  "name": "almatravel",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // /peru serves peru.html, /peru.html redirects to /peru (same addresses as the old site)
+    "html_handling": "auto-trailing-slash",
+    // unknown addresses show dist/404.html
+    "not_found_handling": "404-page"
+  }
+}

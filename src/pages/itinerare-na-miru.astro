@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { site, whatsappHref } from '../data/site';
+import { itinerarySteps } from '../data/tailor-made';
+import hero from '../assets/photos/patagonie-perito-moreno.jpg';
+---
+
+<Base
+  title="Itineráře na míru"
+  description="Itineráře na míru pro cesty do Latinské Ameriky. Napište nám, kam chcete, a my připravíme itinerář podle vašich přání, termínu a tempa."
+  overlayHeader
+>
+  <PageHero
+    image={hero}
+    alt="Ledovec Perito Moreno"
+    label="Cesty na míru"
+    title="Itineráře na míru"
+    text="Každý cestovatel je jedinečný. Napište nám, kam byste chtěli, a my připravíme itinerář podle vašich přání, termínu a tempa. Zajistíme ubytování, dopravu i místní zážitky."
+  />
+
+  <section class="section wrap" aria-labelledby="steps-title">
+    <p class="label kicker">Jak to funguje</p>
+    <h2 class="display sec-title" id="steps-title">Čtyři kroky k vaší cestě</h2>
+    <ol class="steps" role="list">
+      {itinerarySteps.map((s, i) => (
+        <li>
+          <span class="num">Krok {i + 1}</span>
+          <h3>{s.title}</h3>
+          <p class="muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="poptavka" class="section wrap inquiry">
+    <div>
+      <p class="label kicker">Nezávazná poptávka</p>
+      <h2 class="display sec-title">Napište nám poptávku</h2>
+      <p class="muted">
+        Nezávazná poptávka. Ozveme se vám co nejdříve. Pokud chcete, napište nám rovnou na{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a> nebo na <a href={whatsappHref()}>WhatsApp {site.phone}</a>.
+      </p>
+    </div>
+    <InquiryForm kind="custom" />
+  </section>
+</Base>
+
+<style>
+  .steps {
+    display: grid;
+    gap: 32px;
+  }
+
+  .steps li {
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .num {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  h3 {
+    margin: 8px 0 10px;
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+
+  .inquiry {
+    display: grid;
+    gap: 32px;
+    padding-top: 0;
+  }
+
+  .inquiry a {
+    color: var(--clay-deep);
+  }
+
+  @media (min-width: 700px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .inquiry {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 80px;
+    }
+  }
+</style>

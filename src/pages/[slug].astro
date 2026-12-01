@@ -1,0 +1,558 @@
+---
+// One page per trip: /peru, /altiplano, … Content comes from src/data/trips/<slug>.ts.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TripCard from '../components/TripCard.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { whatsappHref } from '../data/site';
+import { allTrips, trips, upcoming, formatPrice, type Trip } from '../data/trips';
+
+export function getStaticPaths() {
+  return allTrips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
+}
+
+const { trip } = Astro.props as { trip: Trip };
+const dates = upcoming(trip);
+const next = dates[0];
+const others = trips.filter((t) => t.slug !== trip.slug).slice(0, 3);
+const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
+
+const sections = [
+  { id: 'program', label: 'Program' },
+  { id: 'terminy', label: 'Termíny a ceny' },
+  ...(trip.gallery.length ? [{ id: 'galerie', label: 'Galerie' }] : []),
+  { id: 'info', label: 'Info k zájezdu' },
+  { id: 'poptavka', label: 'Poptávka' },
+];
+---
+
+<Base title={trip.seo.title} description={trip.seo.description} overlayHeader>
+  <PageHero image={trip.hero} alt={trip.heroAlt} label={trip.region ?? 'Skupinový zájezd'} title={trip.name} text={trip.title} size="tall">
+    <ul class="facts" role="list">
+      <li><span>Délka</span>{trip.days} dní / {trip.nights} nocí</li>
+      <li><span>Cena</span>od {formatPrice(trip.price)}</li>
+      {next && <li><span>Nejbližší termín</span>{next.label}</li>}
+    </ul>
+    <div class="actions">
+      <a class="btn btn-clay" href="#poptavka">Nezávazná poptávka</a>
+      <a class="btn btn-light" href="#terminy">Termíny a ceny</a>
+    </div>
+  </PageHero>
+
+  <nav class="trip-nav" aria-label="Části stránky">
+    <ul role="list">
+      {sections.map((s) => (
+        <li>
+          <a href={`#${s.id}`}>{s.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <section id="program" class="section wrap">
+    <div class="program-head">
+      <div>
+        <p class="label kicker">Program</p>
+        <h2 class="display sec-title">{trip.days} dní cesty</h2>
+        {trip.teaser && <p class="lead">{trip.teaser}</p>}
+      </div>
+      {trip.highlights.length > 0 && (
+        <div class="highlights">
+          <h3 class="label">To nejlepší z cesty</h3>
+          <ul role="list">
+            {trip.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+
+    <ol class="days" role="list">
+      {trip.program.map((d, i) => (
+        <li>
+          <details open={i === 0}>
+            <summary>
+              <span class="day-n">{d.day}. den</span>
+              <span class="day-title">{d.title}</span>
+            </summary>
+            <div class="day-text">
+              {paragraphs(d.text).map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </details>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="terminy" class="dates section">
+    <div class="wrap">
+      <p class="label kicker">Odjezdy</p>
+      <h2 class="display sec-title">Termíny a ceny</h2>
+      {
+        dates.length > 0 ? (
+          <ol class="date-rows" role="list">
+            {dates.map((d) => (
+              <li>
+                <span class="d-when">{d.label}</span>
+                <span class="d-len">
+                  {trip.days} dní / {trip.nights} nocí
+                </span>
+                <span class="d-price">{formatPrice(trip.price)}</span>
+                <a class="btn btn-line d-btn" href="#poptavka" data-pick-date={d.label}>
+                  Nezávazná poptávka
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class="lead">Nové termíny připravujeme. Napište nám a dáme vám vědět.</p>
+        )
+      }
+      {trip.datesNote && <p class="note">{trip.datesNote}</p>}
+
+      <div class="incl">
+        <div>
+          <h3 class="label">{trip.includesTitle}</h3>
+          <ul role="list" class="yes">
+            {trip.includes.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="label">{trip.excludesTitle}</h3>
+          <ul role="list" class="no">
+            {trip.excludes.map((x) => (
+              <li>{x}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    trip.gallery.length > 0 && (
+      <section id="galerie" class="section wrap">
+        <p class="label kicker">Fotografie</p>
+        <h2 class="display sec-title">Galerie</h2>
+        <div class="gallery">
+          {trip.gallery.map((g) => (
+            <figure>
+              <Image
+                src={g.image}
+                alt={g.alt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw"
+              />
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section id="info" class="info section">
+    <div class="wrap narrow">
+      <p class="label kicker">Info k zájezdu</p>
+      <h2 class="display sec-title">Praktické informace</h2>
+      {
+        trip.info.map((x) => (
+          <details>
+            <summary>{x.title}</summary>
+            <div class="prose">
+              {paragraphs(x.text).map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="poptavka" class="section wrap inquiry">
+    <div>
+      <p class="label kicker">Nezávazná poptávka</p>
+      <h2 class="display sec-title">{trip.name} čeká</h2>
+      <p class="muted">
+        Vyplňte formulář a ozveme se vám s podrobnostmi. Raději píšete?{' '}
+        <a href={whatsappHref(`Dobrý den, mám zájem o zájezd ${trip.name}.`)}>Napište nám na WhatsApp</a>.
+      </p>
+    </div>
+    <InquiryForm kind="trip" trip={trip} />
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="others section">
+        <div class="wrap">
+          <p class="label kicker">Další zájezdy</p>
+          <h2 class="display sec-title">Kam dál</h2>
+          <ul class="others-grid" role="list">
+            {others.map((t) => (
+              <li>
+                <TripCard trip={t} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    margin-top: 28px;
+    font-size: 1rem;
+  }
+
+  .facts span {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* In-page menu, sticks to the top while scrolling. */
+  .trip-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--sand);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .trip-nav ul {
+    display: flex;
+    gap: 28px;
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin: 0 auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .trip-nav a {
+    display: block;
+    padding: 16px 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .trip-nav a:hover {
+    color: var(--clay-deep);
+  }
+
+  section[id] {
+    scroll-margin-top: 56px;
+  }
+
+  .program-head {
+    display: grid;
+    gap: 40px;
+    margin-bottom: 48px;
+  }
+
+  .highlights ul {
+    margin-top: 16px;
+  }
+
+  .highlights li {
+    position: relative;
+    padding: 10px 0 10px 26px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .highlights li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 19px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--clay-light);
+  }
+
+  /* Day by day: a route line with a dot per day. */
+  .days {
+    position: relative;
+    border-left: 1px solid var(--clay-light);
+    margin-left: 4px;
+  }
+
+  .days li {
+    position: relative;
+    padding-left: 24px;
+  }
+
+  .days li::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 22px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--clay-light);
+    border-radius: 50%;
+    background: var(--sand);
+  }
+
+  .days details[open] + * {
+    margin-top: 0;
+  }
+
+  summary {
+    display: grid;
+    gap: 2px;
+    padding: 14px 32px 14px 0;
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '+';
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--clay-deep);
+  }
+
+  details[open] > summary::after {
+    content: '–';
+  }
+
+  .day-n {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .day-title {
+    font-size: 1.15rem;
+  }
+
+  .day-text {
+    max-width: 68ch;
+    padding-bottom: 18px;
+    color: var(--muted);
+  }
+
+  .day-text p + p {
+    margin-top: 8px;
+  }
+
+  /* Dates */
+  .dates {
+    background: var(--paper);
+  }
+
+  .date-rows {
+    border-top: 1px solid var(--line);
+  }
+
+  .date-rows li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .d-when {
+    font-size: 1.15rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .d-len {
+    grid-row: 2;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  .d-price {
+    font-size: 1.1rem;
+    text-align: right;
+  }
+
+  .d-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 42px;
+    margin-top: 6px;
+    padding: 0.6em 1.2em;
+    font-size: 0.75rem;
+  }
+
+  .note {
+    margin-top: 16px;
+    font-weight: 500;
+  }
+
+  .incl {
+    display: grid;
+    gap: 36px;
+    margin-top: 56px;
+  }
+
+  .incl ul {
+    margin-top: 14px;
+  }
+
+  .incl li {
+    position: relative;
+    padding: 8px 0 8px 28px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .yes li::before,
+  .no li::before {
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-weight: 500;
+  }
+
+  .yes li::before {
+    content: '✓';
+    color: var(--clay-deep);
+  }
+
+  .no li::before {
+    content: '–';
+    color: var(--muted);
+  }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    gap: 32px 20px;
+  }
+
+  .gallery :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .gallery figcaption {
+    margin-top: 12px;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  /* Info */
+  .info {
+    background: var(--sand-deep);
+  }
+
+  .narrow {
+    max-width: 820px;
+  }
+
+  .info details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .info summary {
+    font-size: 1.1rem;
+  }
+
+  .info .prose {
+    padding-bottom: 20px;
+    color: var(--muted);
+  }
+
+  /* Inquiry */
+  .inquiry {
+    display: grid;
+    gap: 32px;
+  }
+
+  .inquiry a {
+    color: var(--clay-deep);
+  }
+
+  .others {
+    background: var(--paper);
+  }
+
+  .others-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 700px) {
+    .date-rows li {
+      grid-template-columns: 1.4fr 1fr 1fr auto;
+    }
+
+    .d-len {
+      grid-row: auto;
+    }
+
+    .d-btn {
+      grid-column: auto;
+      margin-top: 0;
+    }
+
+    .incl {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .others-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .program-head {
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+
+    .gallery {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .inquiry {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 80px;
+    }
+  }
+</style>

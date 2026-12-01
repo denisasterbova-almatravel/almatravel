@@ -1,0 +1,214 @@
+---
+// Inquiry form, sent by Web3Forms to the email the access key was made for (see src/data/site.ts).
+// kind: "trip" = group trip (with date select), "custom" = tailor-made trip, "contact" = general message.
+import { site } from '../data/site';
+import { upcoming, type Trip } from '../data/trips';
+
+interface Props {
+  kind: 'trip' | 'custom' | 'contact';
+  trip?: Trip;
+}
+
+const { kind, trip } = Astro.props;
+const dates = trip ? upcoming(trip) : [];
+const subject =
+  kind === 'trip' && trip
+    ? `Poptávka zájezdu: ${trip.name}`
+    : kind === 'custom'
+      ? 'Poptávka: cesta na míru'
+      : 'Zpráva z webu';
+---
+
+<form class="form" action="https://api.web3forms.com/submit" method="POST" data-form>
+  <input type="hidden" name="access_key" value={site.web3formsKey} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="Web ALMA Travel" />
+  <input type="hidden" name="redirect" value="https://www.almatravel.cz/dekujeme" />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  {trip && <input type="hidden" name="Zájezd" value={trip.region ? `${trip.name} (${trip.region})` : trip.name} />}
+
+  {
+    kind === 'trip' && (
+      <>
+        <label class="field">
+          <span>Termín</span>
+          <select name="Termín" data-date-select>
+            {dates.map((d) => (
+              <option value={d.label}>{d.label}</option>
+            ))}
+            <option value="Jiný termín / zatím nevím">Jiný termín / zatím nevím</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Počet osob</span>
+          <input type="number" name="Počet osob" min="1" max="30" value="2" inputmode="numeric" />
+        </label>
+      </>
+    )
+  }
+
+  {
+    kind === 'custom' && (
+      <>
+        <label class="field wide">
+          <span>Kam chcete jet?</span>
+          <input type="text" name="Kam" required placeholder="Např. Peru a Bolívie" />
+        </label>
+        <label class="field">
+          <span>Kdy?</span>
+          <input type="text" name="Kdy" placeholder="Např. říjen 2027, nebo zatím nevím" />
+        </label>
+        <label class="field">
+          <span>Na jak dlouho?</span>
+          <input type="text" name="Na jak dlouho" placeholder="Např. 2–3 týdny" />
+        </label>
+      </>
+    )
+  }
+
+  <label class="field">
+    <span>Jméno a příjmení</span>
+    <input type="text" name="Jméno" autocomplete="name" required placeholder="Jan Novák" />
+  </label>
+  <label class="field">
+    <span>E-mail</span>
+    <input type="email" name="email" autocomplete="email" required placeholder="jan@email.cz" />
+  </label>
+  <label class="field">
+    <span>Telefon</span>
+    <input type="tel" name="Telefon" autocomplete="tel" placeholder="+420 123 456 789" />
+  </label>
+  <label class="field wide">
+    <span>{kind === 'custom' ? 'Napište nám vaše představy' : 'Zpráva'}</span>
+    <textarea name="Zpráva" rows="4" placeholder={kind === 'trip' ? 'Vaše otázky nebo přání…' : ''}></textarea>
+  </label>
+
+  <p class="consent wide">
+    Odesláním souhlasíte se zpracováním osobních údajů za účelem vyřízení poptávky.{' '}
+    <a href="/gdpr">Ochrana osobních údajů</a>
+  </p>
+  <div class="wide submit">
+    <button class="btn btn-clay" type="submit">Odeslat nezávaznou poptávku</button>
+    <p class="status" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>
+
+<script>
+  const noKey =
+    'Formulář zatím není zapnutý. Napište nám prosím na info@almatravel.cz nebo na WhatsApp +420 792 278 263.';
+
+  document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-status]')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const key = form.querySelector<HTMLInputElement>('input[name="access_key"]')!.value;
+      if (!key) {
+        status.textContent = noKey;
+        return;
+      }
+      button.disabled = true;
+      status.textContent = 'Odesílám…';
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const result = await response.json();
+        if (!result.success) throw new Error(result.message);
+        form.reset();
+        status.textContent = 'Děkujeme! Poptávku jsme dostali a ozveme se vám co nejdříve.';
+      } catch {
+        status.textContent = 'Odeslání se nepovedlo. Zkuste to prosím znovu, nebo nám napište na info@almatravel.cz.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+
+  // "Nezávazná poptávka" buttons next to dates pre-select that date in the form.
+  document.querySelectorAll<HTMLElement>('[data-pick-date]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const select = document.querySelector<HTMLSelectElement>('[data-date-select]');
+      if (select && link.dataset.pickDate) select.value = link.dataset.pickDate;
+    });
+  });
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: 18px 20px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+  }
+
+  .field span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 14px;
+    border: 1px solid rgba(29, 43, 51, 0.3);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 400 1rem/1.4 var(--sans);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--clay);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+
+  .hp {
+    display: none;
+  }
+
+  .consent {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
+  .submit {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
+  }
+
+  .status:empty {
+    display: none;
+  }
+
+  .status {
+    font-weight: 500;
+  }
+
+  @media (min-width: 700px) {
+    .form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

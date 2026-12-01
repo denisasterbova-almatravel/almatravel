@@ -1,0 +1,261 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { ideas, steps, services } from '../data/tailor-made';
+import { tailorTestimonials } from '../data/testimonials';
+import hero from '../assets/photos/kolumbie-cocora.jpg';
+---
+
+<Base
+  title="Dovolená na míru v Latinské Americe"
+  description="Individuální cesty na míru po Latinské Americe. Itinerář připravíme podle vašich přání, termínu a zkušeností."
+  overlayHeader
+>
+  <PageHero
+    image={hero}
+    alt="Údolí Cocora s voskovými palmami v Kolumbii"
+    label="Dovolená na míru"
+    title="Cesty s vaším rukopisem"
+    text="Každou cestu stavíme od začátku — podle vašich přání, tempa a stylu, s oporou v našich zkušenostech a znalosti míst."
+  >
+    <div class="actions">
+      <a class="btn btn-clay" href="#poptavka">Ozvěte se nám</a>
+    </div>
+  </PageHero>
+
+  <section class="section wrap statement-wrap">
+    <p class="label kicker">Cesty na míru</p>
+    <p class="statement">
+      Věříme, že nejlepší cesty nevznikají z katalogu. Vznikají z pochopení toho, co opravdu hledáte.
+    </p>
+  </section>
+
+  <section class="section wrap ideas" aria-labelledby="ideas-title">
+    <p class="label kicker">Pro inspiraci</p>
+    <h2 class="display sec-title" id="ideas-title">Nápady na cesty, které vám zůstanou pod kůží</h2>
+    <ul class="idea-grid" role="list">
+      {ideas.map((idea) => (
+        <li>
+          <Image src={idea.image} alt={idea.alt} widths={[400, 700]} sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 92vw" />
+          <h3>{idea.title}</h3>
+          <p class="muted">{idea.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="how section" aria-labelledby="how-title">
+    <div class="wrap">
+      <p class="label">Krok za krokem</p>
+      <h2 class="display sec-title" id="how-title">Jak funguje cestování na míru</h2>
+      <ol class="steps" role="list">
+        {steps.map((step, i) => (
+          <li>
+            <span class="num">{i + 1}</span>
+            <p>{step}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section wrap" aria-labelledby="voices-title">
+    <p class="label kicker">Reference</p>
+    <h2 class="display sec-title" id="voices-title">Co o nás říkají naši klienti</h2>
+    <div class="quotes">
+      {tailorTestimonials.map((q) => (
+        <figure>
+          <blockquote>„{q.text}“</blockquote>
+          <figcaption>
+            {q.name}, {q.place}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="section services-wrap" aria-labelledby="services-title">
+    <div class="wrap">
+      <p class="label kicker">Vše na jednom místě</p>
+      <h2 class="display sec-title" id="services-title">O co se postaráme</h2>
+      <ol class="services" role="list">
+        {services.map((s, i) => (
+          <li>
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="poptavka" class="section wrap inquiry">
+    <div>
+      <p class="label kicker">Nezávazná poptávka</p>
+      <h2 class="display sec-title">Povězte nám o svojí cestě</h2>
+      <p class="muted">Ozveme se vám co nejdříve a společně probereme vaše přání, termín a rozpočet.</p>
+    </div>
+    <InquiryForm kind="custom" />
+  </section>
+</Base>
+
+<style>
+  .statement-wrap {
+    text-align: center;
+  }
+
+  .statement {
+    max-width: 30ch;
+    margin: 16px auto 0;
+    font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .ideas {
+    padding-top: 0;
+  }
+
+  .idea-grid {
+    display: grid;
+    gap: 36px 20px;
+  }
+
+  .idea-grid :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .idea-grid h3 {
+    margin: 16px 0 6px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .how {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .how .label {
+    color: var(--clay-light);
+  }
+
+  .steps {
+    display: grid;
+    gap: 28px;
+  }
+
+  .steps li {
+    padding-top: 18px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .steps .num {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 2.6rem;
+    font-weight: 200;
+    line-height: 1;
+    color: var(--clay-light);
+  }
+
+  .quotes {
+    display: grid;
+    gap: 40px;
+  }
+
+  blockquote {
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  figcaption {
+    margin-top: 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .services-wrap {
+    background: var(--paper);
+  }
+
+  .services {
+    display: grid;
+    gap: 32px 32px;
+  }
+
+  .services li {
+    padding-top: 18px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .services .num {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--clay-deep);
+  }
+
+  .services h3 {
+    margin: 8px 0 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .inquiry {
+    display: grid;
+    gap: 32px;
+  }
+
+  @media (min-width: 640px) {
+    .idea-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 700px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quotes {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+    }
+
+    .services {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .idea-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .services {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .inquiry {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 80px;
+    }
+  }
+</style>

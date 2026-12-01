@@ -1,0 +1,234 @@
+---
+// Homepage (design "Horizont").
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TripCard from '../components/TripCard.astro';
+import DeparturesBoard from '../components/DeparturesBoard.astro';
+import Principles from '../components/Principles.astro';
+import Founder from '../components/Founder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, whatsappHref } from '../data/site';
+import { trips } from '../data/trips';
+import { testimonials } from '../data/testimonials';
+import hero from '../assets/photos/bolivie-laguna-plamenaci.jpg';
+import band from '../assets/photos/peru-vinicunca.jpg';
+
+const [featured, ...others] = testimonials;
+---
+
+<Base
+  title="Autorské cesty po Latinské Americe"
+  description="Autorské cesty po Latinské Americe pro malé skupiny i individuální cestovatele. Osobní znalost míst, ověřené kontakty a itineráře na míru."
+  overlayHeader
+>
+  <PageHero
+    image={hero}
+    alt="Plameňáci na vysokohorské laguně v bolivijských Andách"
+    label="Latinská Amerika · malé skupiny · cesty na míru"
+    title="Cesty, které <br />mají duši"
+    size="full"
+    position="60% 50%"
+    textTop
+  >
+    <div class="actions">
+      <a class="btn btn-clay" href="/zajezdy">Zájezdy</a>
+      <a class="btn btn-light" href="/dovolena-na-miru">Dovolená na míru</a>
+    </div>
+  </PageHero>
+
+  <section class="intro section wrap">
+    <span class="route" aria-hidden="true"></span>
+    <p class="statement">{site.description}</p>
+    <ul class="pillars" role="list">
+      <li>Malé skupiny</li>
+      <li>Autorské itineráře</li>
+      <li>Osobní péče</li>
+    </ul>
+  </section>
+
+  <section class="trips" aria-labelledby="trips-title">
+    <div class="wrap">
+      <p class="label kicker">Aktuální nabídka</p>
+      <h2 class="display sec-title" id="trips-title">Poznávací zájezdy</h2>
+    </div>
+    <ol class="rail" role="list">
+      {trips.map((trip, i) => (
+        <li>
+          <TripCard trip={trip} number={i + 1} />
+        </li>
+      ))}
+    </ol>
+    <p class="rail-hint wrap" aria-hidden="true">Posuňte do strany →</p>
+  </section>
+
+  <DeparturesBoard limit={8} allLink />
+
+  <Principles title="Jak poznáte cestu od ALMA Travel" />
+
+  <Founder />
+
+  <section class="voices section wrap" aria-labelledby="voices-title">
+    <p class="label kicker" id="voices-title">Co říkají naši klienti</p>
+    <figure class="featured">
+      <blockquote>„{featured.text}“</blockquote>
+      <figcaption>{featured.name}</figcaption>
+    </figure>
+    <div class="others">
+      {others.map((q) => (
+        <figure>
+          <blockquote>„{q.text}“</blockquote>
+          <figcaption>{q.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand
+    image={band}
+    alt="Duhová hora Vinicunca v Peru"
+    label="Dovolená na míru"
+    title="Vaše cesta, <br />vaše tempo"
+    text="Napište nám – rádi se pobavíme o tom, co vás do Latinské Ameriky táhne."
+    primary={{ href: '/dovolena-na-miru', label: 'Začít plánovat' }}
+    secondary={{ href: whatsappHref('Dobrý den, chci se zeptat na cestu na míru do Latinské Ameriky.'), label: 'WhatsApp' }}
+  />
+</Base>
+
+<style>
+  .intro {
+    text-align: center;
+  }
+
+  .route {
+    position: relative;
+    display: block;
+    width: 1px;
+    height: 72px;
+    margin: 0 auto 36px;
+    background: var(--clay-light);
+  }
+
+  .route::before,
+  .route::after {
+    content: '';
+    position: absolute;
+    left: -4px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--clay-light);
+    border-radius: 50%;
+    background: var(--sand);
+  }
+
+  .route::before {
+    top: -9px;
+  }
+
+  .route::after {
+    bottom: -9px;
+    background: var(--clay-light);
+  }
+
+  .statement {
+    max-width: 30ch;
+    margin: 0 auto;
+    font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .pillars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 28px;
+    margin-top: 36px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .trips {
+    padding-bottom: var(--space);
+  }
+
+  /* Phone: cards scroll sideways. Desktop: 3 columns. */
+  .rail {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 78%;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 0 var(--gutter) 8px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .rail li {
+    scroll-snap-align: start;
+  }
+
+  .rail-hint {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .voices > .label {
+    margin-bottom: 0;
+  }
+
+  .featured blockquote {
+    max-width: 34ch;
+    margin-top: 28px;
+    font-size: clamp(1.3rem, 3.4vw, 2rem);
+    font-weight: 300;
+    line-height: 1.45;
+  }
+
+  figcaption {
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .others {
+    display: grid;
+    gap: 36px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+  }
+
+  @media (min-width: 700px) {
+    .others {
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .rail {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: min(100% - 2 * var(--gutter), var(--max));
+      margin-inline: auto;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .rail-hint {
+      display: none;
+    }
+  }
+</style>

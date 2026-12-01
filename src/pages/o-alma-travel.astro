@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Principles from '../components/Principles.astro';
+import Founder from '../components/Founder.astro';
+import CtaBand from '../components/CtaBand.astro';
+import hero from '../assets/photos/peru-lamy.jpg';
+import band from '../assets/photos/patagonie-fitz-roy.jpg';
+---
+
+<Base
+  title="O nás"
+  description="ALMA Travel — butiková cestovní kancelář specializovaná na Latinskou Ameriku. Osobní péče, autentické itineráře a hluboká znalost destinací."
+  overlayHeader
+>
+  <PageHero
+    image={hero}
+    alt="Lamy na horské pastvině v Andách"
+    label="[ ˈal · ma ]"
+    title="alma"
+    text="Ve španělštině i portugalštině duše. A právě to vystihuje náš přístup k cestování."
+  />
+
+  <section class="section wrap who" aria-labelledby="who-title">
+    <div>
+      <p class="label kicker">Kdo jsme</p>
+      <h2 class="display sec-title" id="who-title">Butiková cestovní kancelář pro Latinskou Ameriku</h2>
+    </div>
+    <div class="prose muted">
+      <p>
+        Alma Travel je specializovaná cestovní kancelář zaměřená na Latinskou Ameriku. Připravujeme autorské poznávací
+        zájezdy v malých skupinách i individuální cesty na míru. Každý itinerář sestavujeme s osobní znalostí destinací,
+        zkušenostmi z regionu a podporou prověřených místních partnerů.
+      </p>
+      <p>
+        Z této blízkosti vzniká každá naše cesta. Propojujeme místa, kam se rádi vracíme, s lidmi, kterým důvěřujeme. S
+        citem pro detail, pohodlí i chvíle, které nelze naplánovat – rozhovor nad ranní kávou, ticho hor nebo večer, který
+        si přejete o trochu prodloužit.
+      </p>
+      <p>
+        Postaráme se o promyšlený program, ubytování, místní dopravu i návaznost jednotlivých zážitků. Dbáme na správné
+        tempo, osobní péči a detaily, které dělají rozdíl. Můžete s námi vyrazit v malé skupině, nebo si nechat připravit
+        cestu přesně podle svých představ. Naším cílem je, abyste Latinskou Ameriku poznali autenticky, pohodlně a vlastním
+        tempem.
+      </p>
+    </div>
+  </section>
+
+  <Principles label="Proč cestovat s námi" title="Co nás odlišuje" withImages />
+
+  <Founder moreLink={false} />
+
+  <CtaBand
+    image={band}
+    alt="Štíty Fitz Roy v Patagonii"
+    title="Pojďme naplánovat vaši cestu"
+    text="Napište nám — rádi se pobavíme o tom, co vás do Latinské Ameriky táhne."
+    primary={{ href: '/dovolena-na-miru', label: 'Začít plánovat' }}
+    secondary={{ href: '/zajezdy', label: 'Zájezdy' }}
+  />
+</Base>
+
+<style>
+  .who {
+    display: grid;
+    gap: 8px;
+  }
+
+  .who .prose {
+    max-width: 62ch;
+  }
+
+  @media (min-width: 1000px) {
+    .who {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 80px;
+    }
+  }
+</style>

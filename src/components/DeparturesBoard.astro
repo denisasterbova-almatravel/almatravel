@@ -1,0 +1,122 @@
+---
+// "Odjezdová tabule": upcoming departures of all trips, soonest first. Past dates drop off on each build.
+import { departures, formatPrice } from '../data/trips';
+
+interface Props {
+  limit?: number;
+  title?: string;
+  allLink?: boolean;
+}
+
+const { limit, title = 'Nejbližší odjezdy', allLink = false } = Astro.props;
+const rows = limit ? departures().slice(0, limit) : departures();
+---
+
+<section class="board" aria-labelledby="board-title">
+  <div class="wrap">
+    <p class="label">Odjezdová tabule</p>
+    <h2 class="display sec-title" id="board-title">{title}</h2>
+    <ol class="rows" role="list">
+      {rows.map(({ trip, date }) => (
+        <li>
+          <a href={`/${trip.slug}#terminy`}>
+            <span class="when">{date.label}</span>
+            <span class="what">
+              {trip.name}
+              {trip.region && <small>{trip.region}</small>}
+            </span>
+            <span class="len">{trip.days} dní</span>
+            <span class="cost">od {formatPrice(trip.price)}</span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    {allLink && <a class="more" href="/zajezdy#terminy">Všechny termíny <span aria-hidden="true">→</span></a>}
+  </div>
+</section>
+
+<style>
+  .board {
+    padding: var(--space) 0;
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .label {
+    color: var(--clay-light);
+  }
+
+  .rows {
+    border-top: 1px solid var(--line-light);
+  }
+
+  .rows a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line-light);
+    text-decoration: none;
+  }
+
+  .when {
+    grid-column: 1 / -1;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--clay-light);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .what {
+    font-size: 1.2rem;
+  }
+
+  .what small {
+    display: block;
+    font-size: 0.8125rem;
+    opacity: 0.7;
+  }
+
+  .len,
+  .go {
+    display: none;
+  }
+
+  .cost {
+    align-self: end;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .rows a:hover .what {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  @media (min-width: 700px) {
+    .rows a {
+      grid-template-columns: 12rem 1fr 5rem 9rem 1.5rem;
+      align-items: center;
+    }
+
+    .when {
+      grid-column: auto;
+    }
+
+    .len,
+    .go {
+      display: block;
+    }
+
+    .cost {
+      align-self: center;
+    }
+
+    .go {
+      text-align: right;
+      color: var(--clay-light);
+    }
+  }
+</style>

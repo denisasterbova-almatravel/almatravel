@@ -1,0 +1,176 @@
+---
+// Top bar: logo, menu. `overlay` = transparent, white text, sits on top of a full-screen photo.
+import Logo from './Logo.astro';
+import { nav } from '../data/site';
+
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<header class:list={['site-header', { overlay }]}>
+  <div class="bar wrap">
+    <Logo />
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span class="menu-text">Menu</span>
+    </button>
+    <nav id="site-menu" class="menu" aria-label="Hlavní menu">
+      <ul role="list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.getElementById('site-menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    menu?.toggleAttribute('data-open', !open);
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 20;
+    color: var(--ink);
+  }
+
+  .site-header.overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    color: #fff;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: 500 0.75rem/1 var(--sans);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .menu-icon,
+  .menu-icon::before {
+    display: block;
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    transition: transform 0.2s;
+  }
+
+  .menu-icon {
+    position: relative;
+    transform: translateY(-3px);
+  }
+
+  .menu-icon::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+  }
+
+  [aria-expanded='true'] .menu-icon {
+    transform: translateY(0) rotate(45deg);
+  }
+
+  [aria-expanded='true'] .menu-icon::before {
+    top: 0;
+    transform: rotate(-90deg);
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 8px var(--gutter) 24px;
+    background: var(--sand);
+    color: var(--ink);
+    box-shadow: 0 18px 30px rgba(29, 43, 51, 0.12);
+  }
+
+  .menu[data-open] {
+    display: block;
+  }
+
+  .menu ul {
+    margin: 0;
+  }
+
+  .menu a {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .menu a[aria-current='page'] {
+    color: var(--clay-deep);
+  }
+
+  @media (min-width: 900px) {
+    .bar {
+      min-height: 96px;
+    }
+
+    .menu-btn {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+      position: static;
+      padding: 0;
+      background: none;
+      color: inherit;
+      box-shadow: none;
+    }
+
+    .menu ul {
+      display: flex;
+      gap: 36px;
+    }
+
+    .menu a {
+      padding: 6px 0;
+      border: 0;
+      font-size: 0.75rem;
+      background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+      transition: background-size 0.25s;
+    }
+
+    .menu a:hover,
+    .menu a[aria-current='page'] {
+      color: inherit;
+      background-size: 100% 1px;
+    }
+  }
+</style>

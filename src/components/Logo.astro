@@ -1,0 +1,22 @@
+---
+// The ALMA TRAVEL logo. Uses public/logo-alma.png as a mask, so it takes the text colour around it.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<a href="/" class:list={['logo', className]}>
+  <span class="visually-hidden">ALMA Travel – úvodní stránka</span>
+</a>
+
+<style>
+  .logo {
+    display: block;
+    width: 124px;
+    aspect-ratio: 1000 / 301;
+    background-color: currentColor;
+    -webkit-mask: url('/logo-alma.png') no-repeat center / contain;
+    mask: url('/logo-alma.png') no-repeat center / contain;
+  }
+</style>

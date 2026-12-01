@@ -1,0 +1,27 @@
+---
+// Shown after a form is sent when JavaScript is off (Web3Forms redirects here).
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Děkujeme" noindex>
+  <section class="thanks wrap">
+    <p class="label kicker">Poptávka odeslána</p>
+    <h1 class="display">Děkujeme!</h1>
+    <p class="lead">Vaši zprávu jsme dostali a ozveme se vám co nejdříve.</p>
+    <div class="actions">
+      <a class="btn btn-clay" href="/zajezdy">Zájezdy</a>
+      <a class="btn btn-line" href="/">Na úvod</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks {
+    padding: 48px 0 var(--space);
+  }
+
+  h1 {
+    margin: 12px 0 20px;
+    font-size: clamp(2.4rem, 8vw, 4.4rem);
+  }
+</style>
