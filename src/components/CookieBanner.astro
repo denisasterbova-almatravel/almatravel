@@ -1,0 +1,265 @@
+---
+// Cookie consent. Google Analytics and the Meta Pixel load ONLY after the visitor agrees.
+// The choice is kept in the browser (localStorage "alma-consent"). "Nastavení cookies" in the footer reopens it.
+import { site } from '../data/site';
+
+const { googleAnalyticsId, metaPixelId } = site.analytics;
+---
+
+<div id="cookie-banner" class="cookie" role="dialog" aria-label="Nastavení cookies" hidden>
+  <p class="cookie-title">Cookies</p>
+  <p class="cookie-text">
+    S vaším souhlasem použijeme Google Analytics k měření návštěvnosti a Meta Pixel pro reklamu na Facebooku a
+    Instagramu. Bez souhlasu počítáme jen anonymní návštěvy, bez cookies. <a href="/gdpr#cookies">Více informací</a>
+  </p>
+  <div class="cookie-detail">
+    <label><input type="checkbox" checked disabled /> Nezbytné (uložení vaší volby)</label>
+    <label><input type="checkbox" data-analytics /> Analytické – Google Analytics</label>
+    <label><input type="checkbox" data-marketing /> Marketingové – Meta Pixel</label>
+  </div>
+  <div class="cookie-actions">
+    <button type="button" class="btn c-btn c-dark" data-reject>Odmítnout</button>
+    <button type="button" class="btn c-btn c-line" data-settings>Nastavení</button>
+    <button type="button" class="btn c-btn c-line" data-save>Uložit výběr</button>
+    <button type="button" class="btn c-btn btn-clay" data-accept>Přijmout vše</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ gaId: googleAnalyticsId, pixelId: metaPixelId }}>
+  (function () {
+    var KEY = 'alma-consent';
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    var boxA = banner.querySelector('[data-analytics]');
+    var boxM = banner.querySelector('[data-marketing]');
+
+    function read() {
+      try {
+        return JSON.parse(localStorage.getItem(KEY));
+      } catch (e) {
+        return null;
+      }
+    }
+    function write(c) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ analytics: c.analytics, marketing: c.marketing, at: new Date().toISOString() }));
+      } catch (e) {}
+    }
+
+    function loadGoogle(c) {
+      if (!gaId || window.__almaGa) return;
+      window.__almaGa = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      var ads = c.marketing ? 'granted' : 'denied';
+      window.gtag('consent', 'default', {
+        analytics_storage: 'granted',
+        ad_storage: ads,
+        ad_user_data: ads,
+        ad_personalization: ads,
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', gaId);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaId;
+      document.head.appendChild(s);
+    }
+
+    function loadPixel() {
+      if (!pixelId || window.fbq) return;
+      var n = (window.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      });
+      window._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(s);
+      window.fbq('init', pixelId);
+      window.fbq('track', 'PageView');
+    }
+
+    function apply(c) {
+      if (c.analytics) loadGoogle(c);
+      if (c.marketing) loadPixel();
+    }
+
+    function clearTrackingCookies() {
+      var host = location.hostname;
+      var root = '.' + host.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (part) {
+        var name = part.split('=')[0].trim();
+        if (!/^(_ga|_gid|_gat|_fbp|_fbc)/.test(name)) return;
+        [host, root, ''].forEach(function (d) {
+          document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      });
+    }
+
+    function open(detail) {
+      var c = read() || { analytics: false, marketing: false };
+      boxA.checked = !!c.analytics;
+      boxM.checked = !!c.marketing;
+      banner.classList.toggle('detail', !!detail);
+      banner.hidden = false;
+    }
+
+    function save(c) {
+      var before = read();
+      write(c);
+      banner.hidden = true;
+      // Consent taken back: remove the cookies and reload so the scripts stop.
+      if (before && ((before.analytics && !c.analytics) || (before.marketing && !c.marketing))) {
+        clearTrackingCookies();
+        location.reload();
+        return;
+      }
+      apply(c);
+    }
+
+    banner.querySelector('[data-accept]').addEventListener('click', function () {
+      save({ analytics: true, marketing: true });
+    });
+    banner.querySelector('[data-reject]').addEventListener('click', function () {
+      save({ analytics: false, marketing: false });
+    });
+    banner.querySelector('[data-settings]').addEventListener('click', function () {
+      open(true);
+    });
+    banner.querySelector('[data-save]').addEventListener('click', function () {
+      save({ analytics: boxA.checked, marketing: boxM.checked });
+    });
+    document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        open(true);
+      });
+    });
+
+    var c = read();
+    // Visitors who already accepted on the old Webflow site.
+    if (!c && /(^|;\s*)alma_consent=granted/.test(document.cookie)) {
+      c = { analytics: true, marketing: true };
+      write(c);
+    }
+    if (c) apply(c);
+    else open(false);
+  })();
+</script>
+
+<style>
+  .cookie {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    padding: 20px var(--gutter) calc(20px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 -10px 30px rgba(29, 43, 51, 0.18);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .cookie[hidden] {
+    display: none;
+  }
+
+  .cookie-title {
+    margin-bottom: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .cookie-text a {
+    color: var(--clay-deep);
+  }
+
+  .cookie-detail {
+    display: none;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .detail .cookie-detail {
+    display: grid;
+  }
+
+  .cookie-detail label {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .cookie-detail input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--clay);
+  }
+
+  .cookie-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .c-btn {
+    min-height: 44px;
+    padding: 0.6em 1em;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  .c-dark {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .c-line {
+    border-color: var(--ink);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  /* Short view: Odmítnout · Nastavení · Přijmout vše. Detail view: Odmítnout · Uložit výběr · Přijmout vše. */
+  [data-save] {
+    display: none;
+  }
+
+  .detail [data-save] {
+    display: inline-flex;
+  }
+
+  .detail [data-settings] {
+    display: none;
+  }
+
+  [data-accept] {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 700px) {
+    .cookie {
+      inset: auto auto 24px 24px;
+      max-width: 440px;
+      padding: 24px;
+    }
+
+    .cookie-actions {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    [data-accept] {
+      grid-column: auto;
+    }
+  }
+</style>

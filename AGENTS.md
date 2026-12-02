@@ -27,7 +27,11 @@ Guide for any AI assistant (Claude, ChatGPT…) editing this site for Denisa (AL
 - Write in Czech, formal "vy", in Denisa's tone. Avoid gendered first-person past tense (e.g. "chtěl/a").
 - Never change page addresses (/peru, /zajezdy…): Google knows them. If one has to change, add a redirect in `public/_redirects`.
 - Photos: only Denisa's own, Adobe Stock she licensed, or free-licence photos. Never photos copied from other websites. JPG, max ~2400 px, lowercase-with-dashes names, always with `alt` text.
-- No tracking, cookie banner, chat widgets or new libraries without asking. The site sets no cookies.
+- Tracking (IDs in `src/data/site.ts` → `analytics`):
+  - Cloudflare Web Analytics: no cookies, always on.
+  - Google Analytics and Meta Pixel: load only after consent in the cookie banner (`src/components/CookieBanner.astro`).
+  - Never load anything that sets cookies before consent. Don't add other tracking, chat widgets or new libraries without asking.
+  - If tracking changes, update section 9 of `src/pages/gdpr.astro`.
 - Keep the "Web: Mel Studio" footer credit.
 - Run `npm run build` before pushing. It must finish without errors.
 

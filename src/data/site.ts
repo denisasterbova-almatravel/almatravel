@@ -18,6 +18,13 @@ export const site = {
     terms: '/docs/vseobecne-obchodni-podminky-2026.pdf',
     insurance: '/docs/pojisteni-ck-2026.pdf',
   },
+  analytics: {
+    // Cloudflare Web Analytics (Denisa's Cloudflare account, site almatravel.cz): no cookies, counts every visit.
+    cloudflareToken: 'b4a712897ca948b9a7a82cd896ac3b90',
+    // Load only after the visitor agrees in the cookie banner. Empty = never load.
+    googleAnalyticsId: 'G-KKQ0844JS1', // "Analytické"
+    metaPixelId: '1457190012993717', // "Marketingové"
+  },
   // Web3Forms access key for all forms (free, web3forms.com). Messages go to the email the key was made for.
   // Empty = forms show "write to us by email/WhatsApp" instead of sending.
   web3formsKey: '',

@@ -65,6 +65,27 @@ import Base from '../layouts/Base.astro';
       Vaše práva uplatněte e-mailem na <a href="mailto:info@almatravel.cz">info@almatravel.cz</a> nebo písemně: Polívkova
       340/7b, 779 00 Olomouc. Odpovíme do jednoho měsíce.
     </p>
+
+    <h2 id="cookies">9. Cookies a měření návštěvnosti</h2>
+    <p>
+      Návštěvnost webu měříme pomocí Cloudflare Web Analytics. Tento nástroj nepoužívá cookies a nesleduje jednotlivé
+      návštěvníky.
+    </p>
+    <p>Pouze s vaším souhlasem používáme také:</p>
+    <ul>
+      <li>
+        Google Analytics 4 (Google Ireland Ltd.) – analytické cookies, které nám pomáhají pochopit, jak návštěvníci web
+        používají.
+      </li>
+      <li>
+        Meta Pixel (Meta Platforms Ireland Ltd.) – marketingové cookies pro měření a zobrazování reklamy na Facebooku a
+        Instagramu.
+      </li>
+    </ul>
+    <p>
+      Bez vašeho souhlasu se tyto nástroje nenačtou. Vaši volbu ukládáme ve vašem prohlížeči. Souhlas můžete kdykoli
+      změnit nebo odvolat: <button type="button" class="link-btn" data-cookie-settings>Nastavení cookies</button>.
+    </p>
   </article>
 </Base>
 
@@ -100,7 +121,21 @@ import Base from '../layouts/Base.astro';
     margin-top: 6px;
   }
 
-  a {
+  a,
+  .link-btn {
     color: var(--clay-deep);
+  }
+
+  .link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  #cookies {
+    scroll-margin-top: 24px;
   }
 </style>

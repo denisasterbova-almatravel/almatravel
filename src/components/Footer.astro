@@ -33,6 +33,7 @@ const year = new Date().getFullYear();
             <li><a href="/vseobecne-obchodni-podminky">Obchodní podmínky</a></li>
             <li><a href="/gdpr">Ochrana osobních údajů</a></li>
             <li><a href={site.docs.insurance}>Pojištění CK (PDF)</a></li>
+            <li><button type="button" class="link-btn" data-cookie-settings>Nastavení cookies</button></li>
           </ul>
         </div>
       </div>
@@ -88,9 +89,19 @@ const year = new Date().getFullYear();
     color: #fff;
   }
 
-  a:hover {
+  a:hover,
+  .link-btn:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+  }
+
+  .link-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
   }
 
   .bottom {
