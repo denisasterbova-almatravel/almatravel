@@ -38,7 +38,6 @@ const year = new Date().getFullYear();
         </div>
       </div>
     </div>
-    <a class="big-logo" href="/" aria-hidden="true" tabindex="-1"></a>
     <div class="bottom">
       <p>© {year} {site.company} · IČO {site.ico} · {site.address}</p>
       <p>Web: <a href="https://melstudio.co/cs/">Mel Studio</a></p>
@@ -103,17 +102,6 @@ const year = new Date().getFullYear();
     color: #fff;
     font: inherit;
     cursor: pointer;
-  }
-
-  /* The logo once more, across the whole width, very quiet – like almatravel.cz. */
-  .big-logo {
-    display: block;
-    width: 100%;
-    margin-top: 72px;
-    aspect-ratio: 1000 / 301;
-    background-color: rgba(255, 255, 255, 0.07);
-    -webkit-mask: url('/logo-alma.png') no-repeat center / contain;
-    mask: url('/logo-alma.png') no-repeat center / contain;
   }
 
   .bottom {
