@@ -6,7 +6,7 @@ import TripCard from '../components/TripCard.astro';
 import DeparturesBoard from '../components/DeparturesBoard.astro';
 import Principles from '../components/Principles.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, whatsappHref } from '../data/site';
+import { site } from '../data/site';
 import { trips } from '../data/trips';
 import { testimonials } from '../data/testimonials';
 import hero from '../assets/photos/bolivie-laguna-plamenaci.jpg';
@@ -71,6 +71,15 @@ const [featured, ...others] = testimonials;
     </ol>
   </section>
 
+  <CtaBand
+    image={band}
+    alt="Štíty Fitz Roy v Patagonii při západu slunce"
+    label="Dovolená na míru"
+    title="Nevybrali jste si <br />ze zájezdů?"
+    text="Nevadí. Sestavíme vám dovolenou na míru – podle vašich přání, termínu a tempa, kamkoli po Latinské Americe."
+    primary={{ href: '/dovolena-na-miru', label: 'Dovolená na míru' }}
+  />
+
   <section class="intro section wrap">
     <span class="route" aria-hidden="true"></span>
     <p class="alma-word" lang="es"><span>alma</span></p>
@@ -100,15 +109,6 @@ const [featured, ...others] = testimonials;
     </div>
   </section>
 
-  <CtaBand
-    image={band}
-    alt="Štíty Fitz Roy v Patagonii při západu slunce"
-    label="Dovolená na míru"
-    title="Vaše cesta, <br />vaše tempo"
-    text="Napište nám – rádi se pobavíme o tom, co vás do Latinské Ameriky táhne."
-    primary={{ href: '/dovolena-na-miru', label: 'Začít plánovat' }}
-    secondary={{ href: whatsappHref('Dobrý den, chci se zeptat na cestu na míru do Latinské Ameriky.'), label: 'WhatsApp' }}
-  />
 </Base>
 
 <style>
