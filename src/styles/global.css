@@ -15,6 +15,7 @@
   --sans: 'Jost Variable', system-ui, sans-serif;
   /* elegant italic accent, as on the Webflow almatravel.cz ("alma" word) */
   --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --serif-upright: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
 
   --gutter: clamp(16px, 5vw, 56px);
   --max: 1200px;

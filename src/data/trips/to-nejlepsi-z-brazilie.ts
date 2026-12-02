@@ -7,7 +7,7 @@ import gallery2 from '../../assets/photos/to-nejlepsi-z-brazilie/02-iguazu-macuc
 import gallery3 from '../../assets/photos/to-nejlepsi-z-brazilie/03-heibe-rio-1303951-1920.jpg';
 import gallery4 from '../../assets/photos/to-nejlepsi-z-brazilie/04-boipeba-bahia.jpg';
 import gallery5 from '../../assets/photos/to-nejlepsi-z-brazilie/05-festa-de-yemanja.jpg';
-import card from '../../assets/photos/brazilie-boipeba.jpg';
+import card from '../../assets/photos/brazilie-prales.jpg';
 import hero from '../../assets/photos/to-nejlepsi-z-brazilie/hero-heibe-rio-1303951-1920.jpg';
 
 const trip: Trip = {
@@ -29,7 +29,7 @@ const trip: Trip = {
   ],
   datesNote: "",
   image: card,
-  imageAlt: "Pláž na ostrově Boipeba v Bahii",
+  imageAlt: "Tropický prales v Brazílii z ptačí perspektivy",
   hero,
   heroAlt: "Rio de Janeiro s Kristem Spasitelem nad mraky",
   highlights: [
