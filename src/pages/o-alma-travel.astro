@@ -1,10 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Principles from '../components/Principles.astro';
 import Founder from '../components/Founder.astro';
 import CtaBand from '../components/CtaBand.astro';
 import hero from '../assets/photos/peru-lamy.jpg';
+import woman from '../assets/photos/peru-zena-v-klobouku.jpg';
 import band from '../assets/photos/patagonie-fitz-roy.jpg';
 ---
 
@@ -22,11 +24,17 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
   />
 
   <section class="section wrap who" aria-labelledby="who-title">
-    <div>
-      <p class="label kicker">Kdo jsme</p>
-      <h2 class="display sec-title who-title" id="who-title">Butiková cestovní kancelář pro <em>Latinskou Ameriku</em></h2>
+    <div class="who-photo">
+      <Image
+        src={woman}
+        alt="Usměvavá žena v klobouku a pestrobarevném šátku v peruánských Andách"
+        widths={[400, 612]}
+        sizes="(min-width: 1000px) 40vw, 92vw"
+      />
     </div>
     <div class="prose muted">
+      <p class="label kicker">Kdo jsme</p>
+      <h2 class="display sec-title who-title" id="who-title">Butiková cestovní kancelář pro Latinskou Ameriku</h2>
       <p>
         Alma Travel je specializovaná cestovní kancelář zaměřená na Latinskou Ameriku. Připravujeme autorské poznávací
         zájezdy v malých skupinách i individuální cesty na míru. Každý itinerář sestavujeme s osobní znalostí destinací,
@@ -67,7 +75,31 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
 
   .who {
     display: grid;
-    gap: 8px;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .who-photo {
+    overflow: hidden;
+    border-radius: 18px;
+    aspect-ratio: 4 / 5;
+    background: var(--sand-deep);
+  }
+
+  .who-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 55% 50%;
+  }
+
+  .who .kicker,
+  .who-title {
+    color: var(--ink);
+  }
+
+  .who .kicker {
+    color: var(--clay-deep);
   }
 
   .who .prose {
@@ -76,8 +108,8 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
 
   @media (min-width: 1000px) {
     .who {
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 80px;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 88px;
     }
   }
 </style>
