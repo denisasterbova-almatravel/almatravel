@@ -20,7 +20,7 @@ const { label, title, withImages = false } = Astro.props;
         {withImages && (
           <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 92vw" />
         )}
-        <span class="num serif">{String(i + 1).padStart(2, '0')}</span>
+        <span class="num">{String(i + 1).padStart(2, '0')}</span>
         <h3>{p.title}</h3>
         <p>{p.text}</p>
       </li>

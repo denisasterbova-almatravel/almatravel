@@ -14,8 +14,6 @@
 
   --sans: 'Jost Variable', system-ui, sans-serif;
   /* elegant italic accent, as on the Webflow almatravel.cz ("alma" word) */
-  --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
-  --serif-upright: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
 
   --gutter: clamp(16px, 5vw, 56px);
   --max: 1200px;
@@ -95,19 +93,15 @@ ol[role='list'] {
   line-height: 1.4;
 }
 
-/* Big light headings, like almatravel.cz. Words in <em> switch to the italic serif accent. */
+/* Big light headings in Jost, like almatravel.cz. */
 .display {
   font-weight: 300;
   letter-spacing: -0.01em;
   line-height: 1.06;
 }
 
-.display em,
-.serif {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
+.display em {
+  font-style: normal;
 }
 
 .section {

@@ -164,12 +164,16 @@ const path = Astro.url.pathname;
       border: 0;
       font-size: 0.8125rem;
       background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
-      transition: background-size 0.25s;
+      transition: background-size 0.25s, color 0.25s;
     }
 
-    .menu a:hover,
     .menu a[aria-current='page'] {
       color: inherit;
+      background-size: 100% 1px;
+    }
+
+    .menu a:hover {
+      color: var(--clay-light);
       background-size: 100% 1px;
     }
   }

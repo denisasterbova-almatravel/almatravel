@@ -5,13 +5,12 @@ import PageHero from '../components/PageHero.astro';
 import TripCard from '../components/TripCard.astro';
 import DeparturesBoard from '../components/DeparturesBoard.astro';
 import Principles from '../components/Principles.astro';
-import Founder from '../components/Founder.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site, whatsappHref } from '../data/site';
 import { trips } from '../data/trips';
 import { testimonials } from '../data/testimonials';
 import hero from '../assets/photos/bolivie-laguna-plamenaci.jpg';
-import band from '../assets/photos/peru-vinicunca.jpg';
+import band from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
 
 const [featured, ...others] = testimonials;
 ---
@@ -25,10 +24,9 @@ const [featured, ...others] = testimonials;
     image={hero}
     alt="Plameňáci na vysokohorské laguně v bolivijských Andách"
     label="Latinská Amerika · malé skupiny · cesty na míru"
-    title="Cesty, které <em>mají duši</em>"
+    title="Cesty, které mají duši"
     size="full"
     position="60% 50%"
-    textTop
     center
     oneLine
   >
@@ -53,8 +51,8 @@ const [featured, ...others] = testimonials;
         <span><b>Osobní péče</b>Od plánování až po návrat domů.</span>
       </li>
       <li>
-        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 32 10v9c0 8-5.5 13-12 16C13.5 32 8 27 8 19v-9Z" /><path d="m14.5 20 4 4 7-8" /></svg>
-        <span><b>Pojištění CK</b>Zájezdy jsou pojištěné proti úpadku.</span>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="m24.5 15.5-3 6-6 3 3-6Z" /></svg>
+        <span><b>Znalost míst</b>14 let v Latinské Americe a ověřené místní kontakty.</span>
       </li>
     </ul>
   </section>
@@ -62,7 +60,7 @@ const [featured, ...others] = testimonials;
   <section class="trips" aria-labelledby="trips-title">
     <div class="wrap">
       <p class="label kicker">Poznávací zájezdy</p>
-      <h2 class="display sec-title" id="trips-title">Aktuální <em>nabídka</em></h2>
+      <h2 class="display sec-title" id="trips-title">Aktuální nabídka</h2>
     </div>
     <ol class="trip-grid wrap" role="list">
       {trips.map((trip) => (
@@ -75,17 +73,16 @@ const [featured, ...others] = testimonials;
 
   <section class="intro section wrap">
     <span class="route" aria-hidden="true"></span>
-    <p class="alma-word" lang="es"><span class="serif">alma</span></p>
-    <p class="alma-meaning">španělsky a portugalsky <em class="serif">duše</em></p>
+    <p class="alma-word" lang="es"><span>alma</span></p>
+    <p class="alma-meaning">španělsky a portugalsky <em>duše</em></p>
     <p class="statement">{site.description}</p>
   </section>
 
 
   <DeparturesBoard limit={8} allLink />
 
-  <Principles title="Jak poznáte cestu od <em>ALMA Travel</em>" withImages />
+  <Principles title="Jak poznáte cestu od ALMA Travel" withImages />
 
-  <Founder />
 
   <section class="voices section wrap" aria-labelledby="voices-title">
     <p class="label kicker" id="voices-title">Co říkají naši klienti</p>
@@ -105,9 +102,9 @@ const [featured, ...others] = testimonials;
 
   <CtaBand
     image={band}
-    alt="Duhová hora Vinicunca v Peru"
+    alt="Štíty Fitz Roy v Patagonii při západu slunce"
     label="Dovolená na míru"
-    title="Vaše cesta, <br /><em>vaše tempo</em>"
+    title="Vaše cesta, <br />vaše tempo"
     text="Napište nám – rádi se pobavíme o tom, co vás do Latinské Ameriky táhne."
     primary={{ href: '/dovolena-na-miru', label: 'Začít plánovat' }}
     secondary={{ href: whatsappHref('Dobrý den, chci se zeptat na cestu na míru do Latinské Ameriky.'), label: 'WhatsApp' }}
@@ -150,6 +147,8 @@ const [featured, ...others] = testimonials;
   }
 
   .alma-word {
+    font-weight: 300;
+    letter-spacing: 0.04em;
     font-size: clamp(5rem, 16vw, 10rem);
     line-height: 0.9;
     color: var(--ink);
@@ -165,9 +164,7 @@ const [featured, ...others] = testimonials;
   }
 
   .alma-meaning em {
-    font-size: 1.5rem;
-    letter-spacing: 0;
-    text-transform: none;
+    font-style: normal;
   }
 
   .statement {

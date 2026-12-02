@@ -12,7 +12,7 @@ import gallery7 from '../../assets/photos/peru/07-machu-picchu.jpg';
 import gallery8 from '../../assets/photos/peru/08-dsc-3139.jpg';
 import gallery9 from '../../assets/photos/peru/09-inca-woman-peru.jpg';
 import card from '../../assets/photos/peru-machu-picchu.jpg';
-import hero from '../../assets/photos/peru-vinicunca.jpg';
+import hero from '../../assets/photos/peru-machu-picchu.jpg';
 
 const trip: Trip = {
   slug: "peru",
@@ -37,7 +37,7 @@ const trip: Trip = {
   image: card,
   imageAlt: "Machu Picchu mezi horskými vrcholy",
   hero,
-  heroAlt: "Barevné svahy Duhové hory Vinicunca",
+  heroAlt: "Machu Picchu v ranním světle mezi horami",
   highlights: [
     "Peruánské „Galápag“ — ostrovy Ballestas",
     "Plavba po posvátném jezeru Titicaca",
