@@ -12,7 +12,7 @@ import hero from '../../assets/photos/brazilie-iguazu.jpg';
 
 const trip: Trip = {
   slug: "festa-de-yemanja",
-  listed: true,
+  listed: false,
   name: "Brazílie",
   title: "Vodopády Iguazu, ikonické Rio, odpočinek na pláži a slavnost Festa de Yemanjá",
   teaser: "Mohutné vodopády, ikonické Rio, tropické pláže a barevná slavnost Festa de Yemanjá.",

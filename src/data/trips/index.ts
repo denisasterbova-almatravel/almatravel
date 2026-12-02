@@ -12,7 +12,7 @@ import type { Trip } from './types';
 export type { Trip, Departure } from './types';
 
 /** Every trip page that exists. */
-export const allTrips: Trip[] = [peru, altiplano, patagonie, brazilie, kolumbie, kostarika, nejlepsiZBrazilie];
+export const allTrips: Trip[] = [peru, altiplano, patagonie, nejlepsiZBrazilie, kolumbie, kostarika, brazilie];
 
 /** Trips shown in lists (homepage, Zájezdy, departures board). */
 export const trips: Trip[] = allTrips.filter((t) => t.listed);
