@@ -4,6 +4,8 @@
 {
   "name": "almatravel",
   "compatibility_date": "2026-11-01",
+  // Preview builds for pull requests (Cloudflare needs this block to build branches other than main).
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // /peru serves peru.html, /peru.html redirects to /peru (same addresses as the old site)
