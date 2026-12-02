@@ -24,10 +24,10 @@ const trip: Trip = {
   nights: 13,
   price: 93800,
   dates: [
-    { label: "10.–24. dubna 2027 (plánováno)", start: "2027-04-10" },
-    { label: "20. listopadu – 4. prosince 2027 (plánováno)", start: "2027-11-20" },
+    { label: "10.–24. 4. 2027", start: "2027-04-10" },
+    { label: "20. 11. – 4. 12. 2027", start: "2027-11-20" },
   ],
-  datesNote: "",
+  datesNote: "Termíny jsou zatím plánované.",
   image: card,
   imageAlt: "Tropický prales v Brazílii z ptačí perspektivy",
   hero,

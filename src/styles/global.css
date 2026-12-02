@@ -2,6 +2,7 @@
 :root {
   --ink: #1d2b33; /* navy from the logo: text, dark sections */
   --ink-soft: #2f434e;
+  --navy: #1f3a4d; /* bluer navy for the departures board */
   --sand: #f6f2ec; /* page background */
   --sand-deep: #ece6de;
   --paper: #fbf9f5;
