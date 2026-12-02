@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/jost';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -48,6 +49,28 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Footer />
     <WhatsAppButton />
     <CookieBanner />
+    <script>
+      // Gentle fade-in of sections as they scroll into view.
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        document.querySelectorAll('main > section:not(:first-child), main > div > section').forEach((el) => {
+          if (el.getBoundingClientRect().top > innerHeight) {
+            el.classList.add('reveal');
+            io.observe(el);
+          }
+        });
+      }
+    </script>
     {
       site.analytics.cloudflareToken && (
         <script

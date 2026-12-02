@@ -25,10 +25,12 @@ const [featured, ...others] = testimonials;
     image={hero}
     alt="Plameňáci na vysokohorské laguně v bolivijských Andách"
     label="Latinská Amerika · malé skupiny · cesty na míru"
-    title="Cesty, které <br />mají duši"
+    title="Cesty, které <em>mají duši</em>"
     size="full"
     position="60% 50%"
     textTop
+    center
+    oneLine
   >
     <div class="actions">
       <a class="btn btn-clay" href="/zajezdy">Zájezdy</a>
@@ -38,6 +40,8 @@ const [featured, ...others] = testimonials;
 
   <section class="intro section wrap">
     <span class="route" aria-hidden="true"></span>
+    <p class="alma-word" lang="es"><span class="serif">alma</span></p>
+    <p class="alma-meaning">španělsky a portugalsky <em class="serif">duše</em></p>
     <p class="statement">{site.description}</p>
     <ul class="pillars" role="list">
       <li>Malé skupiny</li>
@@ -49,7 +53,7 @@ const [featured, ...others] = testimonials;
   <section class="trips" aria-labelledby="trips-title">
     <div class="wrap">
       <p class="label kicker">Aktuální nabídka</p>
-      <h2 class="display sec-title" id="trips-title">Poznávací zájezdy</h2>
+      <h2 class="display sec-title" id="trips-title">Poznávací <em>zájezdy</em></h2>
     </div>
     <ol class="rail" role="list">
       {trips.map((trip, i) => (
@@ -63,7 +67,7 @@ const [featured, ...others] = testimonials;
 
   <DeparturesBoard limit={8} allLink />
 
-  <Principles title="Jak poznáte cestu od ALMA Travel" />
+  <Principles title="Jak poznáte cestu od <em>ALMA Travel</em>" withImages />
 
   <Founder />
 
@@ -87,7 +91,7 @@ const [featured, ...others] = testimonials;
     image={band}
     alt="Duhová hora Vinicunca v Peru"
     label="Dovolená na míru"
-    title="Vaše cesta, <br />vaše tempo"
+    title="Vaše cesta, <br /><em>vaše tempo</em>"
     text="Napište nám – rádi se pobavíme o tom, co vás do Latinské Ameriky táhne."
     primary={{ href: '/dovolena-na-miru', label: 'Začít plánovat' }}
     secondary={{ href: whatsappHref('Dobrý den, chci se zeptat na cestu na míru do Latinské Ameriky.'), label: 'WhatsApp' }}
@@ -127,6 +131,27 @@ const [featured, ...others] = testimonials;
   .route::after {
     bottom: -9px;
     background: var(--clay-light);
+  }
+
+  .alma-word {
+    font-size: clamp(5rem, 16vw, 10rem);
+    line-height: 0.9;
+    color: var(--ink);
+  }
+
+  .alma-meaning {
+    margin: 14px 0 44px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .alma-meaning em {
+    font-size: 1.5rem;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   .statement {

@@ -13,14 +13,14 @@ const { label, title, withImages = false } = Astro.props;
 
 <section class="principles section wrap" aria-labelledby="principles-title">
   {label && <p class="label kicker">{label}</p>}
-  <h2 class="display sec-title" id="principles-title">{title}</h2>
+  <h2 class="display sec-title" id="principles-title" set:html={title} />
   <ol role="list" class:list={{ 'with-images': withImages }}>
     {principles.map((p, i) => (
       <li>
         {withImages && (
           <Image src={p.image} alt={p.imageAlt} widths={[400, 700]} sizes="(min-width: 1100px) 280px, (min-width: 700px) 45vw, 92vw" />
         )}
-        <span class="num">{String(i + 1).padStart(2, '0')}</span>
+        <span class="num serif">{String(i + 1).padStart(2, '0')}</span>
         <h3>{p.title}</h3>
         <p>{p.text}</p>
       </li>
@@ -52,8 +52,8 @@ const { label, title, withImages = false } = Astro.props;
   }
 
   .num {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 2.4rem;
+    line-height: 1;
     color: var(--clay-deep);
   }
 
