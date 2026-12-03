@@ -13,11 +13,11 @@ interface Props {
   size?: 'full' | 'tall' | 'short';
   position?: string; // CSS object-position, e.g. "50% 70%"
   textTop?: boolean; // put the text in the upper part (open sky), not at the bottom
-  center?: boolean; // centre the text (homepage)
+  center?: boolean; // centre the text (default; Denisa prefers centred text everywhere)
   oneLine?: boolean; // keep the title on one line, sized to the screen width
 }
 
-const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = false, oneLine = false } = Astro.props;
+const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false } = Astro.props;
 ---
 
 <section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine }]}>
@@ -127,6 +127,24 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
 
   .center .hero-text {
     margin-inline: auto;
+  }
+
+  /* Homepage: the small label sits under the big title, on the water, not on the white salt line. */
+  .full.center .label,
+  .full.center .hero-text {
+    order: 2;
+  }
+
+  .full.center .label {
+    margin-top: 20px;
+  }
+
+  .full.center h1 {
+    order: 1;
+  }
+
+  .full.center :global(.actions) {
+    order: 3;
   }
 
   .center :global(.actions) {

@@ -5,7 +5,7 @@ import type { Trip } from './types';
 import gallery1 from '../../assets/photos/peru/01-paracas-peru.jpg';
 import gallery2 from '../../assets/photos/peru/02-huacanchina-peru.jpg';
 import gallery3 from '../../assets/photos/peru/03-autentico-ceviche-peru.jpg';
-import gallery4 from '../../assets/photos/peru/04-adobestock-174325080.jpg';
+import gallery4 from '../../assets/photos/peru/04-cusco.jpg';
 import gallery5 from '../../assets/photos/peru/05-titicaca.jpg';
 import gallery6 from '../../assets/photos/peru/06-card-peru-2.jpg';
 import gallery7 from '../../assets/photos/peru/07-machu-picchu.jpg';
@@ -83,7 +83,7 @@ const trip: Trip = {
     { image: gallery1, alt: "Na peruánském pobřeží nás často překvapí, kolik života se odehrává kolem moře.", caption: "Na peruánském pobřeží nás často překvapí, kolik života se odehrává kolem moře. Pelikáni tu čekají na svůj úlovek a rybářské lodě se pomalu vracejí do přístavu." },
     { image: gallery2, alt: "Huacachina – malá oáza uprostřed nekonečných písečných dun.", caption: "Huacachina – malá oáza uprostřed nekonečných písečných dun. Místo, kde se člověk na chvíli zastaví a jen obdivuje, jak neuvěřitelnou krajinu umí Peru nabídnout." },
     { image: gallery3, alt: "Ceviche – jeden ze symbolů peruánské kuchyně.", caption: "Ceviche – jeden ze symbolů peruánské kuchyně. Čerstvá ryba, limetka, chilli a výrazné chutě, které k Peru neodmyslitelně patří. Tohle musíte ochutnat." },
-    { image: gallery4, alt: "Vinicunca, slavná Duhová hora.", caption: "Vinicunca, slavná Duhová hora. Když se před vámi otevře barevná andská krajina, pochopíte, proč cesta do těchto výšek stojí za každou námahu." },
+    { image: gallery4, alt: "Cusco, bývalé hlavní město Inků, s červenými střechami a horami v pozadí.", caption: "Cusco, bývalé hlavní město Inků. Koloniální kostely tu stojí na inckých zdech a z úzkých uliček se otevírají výhledy na okolní hory." },
     { image: gallery5, alt: "Na jezeře Titicaca se stále můžete setkat s tradičními plavidly a způsobem života, který je s tímto vysokohorským jezere", caption: "Na jezeře Titicaca se stále můžete setkat s tradičními plavidly a způsobem života, který je s tímto vysokohorským jezerem spojený po generace." },
     { image: gallery6, alt: "Lamy k Andám jednoduše patří.", caption: "Lamy k Andám jednoduše patří. Potkávat je na horských pastvinách, s majestátními vrcholky v pozadí, je jeden z těch drobných okamžiků, které si z Peru odvezete v paměti." },
     { image: gallery7, alt: "Machu Picchu – dávné incké město ukryté vysoko mezi horskými vrcholy.", caption: "Machu Picchu – dávné incké město ukryté vysoko mezi horskými vrcholy. Pohled na jeho kamenné terasy a okolní zelené hory patří k okamžikům, na které se nezapomíná." },
