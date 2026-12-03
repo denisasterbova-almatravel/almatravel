@@ -18,7 +18,7 @@
 
   --gutter: clamp(16px, 5vw, 56px);
   --max: 1200px;
-  --space: clamp(72px, 11vw, 140px);
+  --space: clamp(52px, 6vw, 84px);
 }
 
 *,
