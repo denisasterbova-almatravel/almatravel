@@ -5,7 +5,6 @@ import type { Trip } from './types';
 import gallery1 from '../../assets/photos/to-nejlepsi-z-brazilie/01-adobestock-522536806.jpg';
 import gallery2 from '../../assets/photos/to-nejlepsi-z-brazilie/02-iguazu-macuco.jpg';
 import gallery3 from '../../assets/photos/to-nejlepsi-z-brazilie/03-heibe-rio-1303951-1920.jpg';
-import gallery4 from '../../assets/photos/to-nejlepsi-z-brazilie/04-boipeba-bahia.jpg';
 import samba from '../../assets/photos/to-nejlepsi-z-brazilie/04-samba.jpg';
 import card from '../../assets/photos/brazilie-prales.jpg';
 import cta from '../../assets/photos/cta/brazilie.jpg';
@@ -84,7 +83,6 @@ const trip: Trip = {
     { image: gallery2, alt: "Zblízka pod vodopády – nezapomenutelný zážitek na řece Iguaçu.", caption: "Zblízka pod vodopády – nezapomenutelný zážitek na řece Iguaçu." },
     { image: gallery3, alt: "Kristus Spasitel nad městem – ikonická silueta Ria při východu slunce.", caption: "Kristus Spasitel nad městem – ikonická silueta Ria při východu slunce." },
     { image: samba, alt: "Brazilská samba – hudba, rytmus a energie samby, neodmyslitelná součást brazilské kultury.", caption: "Brazilská samba – hudba, rytmus a energie samby, neodmyslitelná součást brazilské kultury." },
-    { image: gallery4, alt: "Ostrov Boipeba – tropické pláže, palmové háje a tyrkysové vody bahijského pobřeží.", caption: "Ostrov Boipeba – tropické pláže, palmové háje a tyrkysové vody bahijského pobřeží." },
   ],
   info: [
     { title: "Vstupní formality a celní předpisy", text: "Pro vstup do Brazílie je nutný cestovní pas platný nejméně 6 měsíců. Občané České republiky nepotřebují pro turistické pobyty do 90 dnů vízum. Doporučujeme mít s sebou kopii cestovního pasu, ideálně i v elektronické podobě. Při vstupu mohou být požadovány zpáteční letenka, potvrzení o ubytování a doklad o dostatečných finančních prostředcích. Dovoz čerstvého ovoce, zeleniny, masa a dalších rostlinných či živočišných produktů podléhá přísným omezením. Bezcelně je povolen dovoz osobních věcí běžné potřeby a elektroniky pro vlastní použití v souladu s celními předpisy. Hotovost přesahující 10 000 USD nebo ekvivalent v jiné měně je nutné při vstupu do země deklarovat." },
