@@ -76,8 +76,15 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     content: '';
     position: absolute;
     inset: 0;
-    /* darker towards the bottom so white text stays readable on bright photos (sand, snow) */
-    background: linear-gradient(180deg, rgba(29, 43, 51, 0.6) 0%, rgba(29, 43, 51, 0.3) 30%, rgba(29, 43, 51, 0.5) 55%, rgba(29, 43, 51, 0.85) 100%);
+    /* light touch: keep the photo's own colours; only a soft shade behind the menu and the text */
+    background: linear-gradient(180deg, rgba(29, 43, 51, 0.38) 0%, rgba(29, 43, 51, 0) 22%, rgba(29, 43, 51, 0) 50%, rgba(29, 43, 51, 0.45) 100%);
+  }
+
+  /* left-aligned text: a soft shade on the text side only */
+  .page-hero:not(.center)::after {
+    background:
+      linear-gradient(90deg, rgba(29, 43, 51, 0.55) 0%, rgba(29, 43, 51, 0.25) 45%, rgba(29, 43, 51, 0) 70%),
+      linear-gradient(180deg, rgba(29, 43, 51, 0.35) 0%, rgba(29, 43, 51, 0) 25%);
   }
 
   .page-hero.top::after {
@@ -87,6 +94,7 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   .hero-content {
     position: relative;
     z-index: 1;
+    text-shadow: 0 2px 24px rgba(20, 30, 36, 0.5), 0 1px 4px rgba(20, 30, 36, 0.5);
     padding: 120px 0 clamp(40px, 8vh, 88px);
   }
 
@@ -128,7 +136,7 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   /* One line on every screen: the size follows the width of the screen. */
   .one-line h1 {
     white-space: nowrap;
-    font-size: min(10.4vw, 8rem);
+    font-size: min(9.2vw, 7.5rem);
     letter-spacing: -0.02em;
   }
 

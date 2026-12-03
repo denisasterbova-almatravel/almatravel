@@ -1,19 +1,19 @@
 // Content for "Dovolená na míru" and "Itineráře na míru".
 import vino from '../assets/photos/mendoza-vinice.jpg';
-import patagonie from '../assets/photos/patagonie-fitz-roy.jpg';
+import patagonie from '../assets/photos/patagonie-motorky.jpg';
 import kava from '../assets/photos/kolumbie/04-coffee.jpg';
-import atacama from '../assets/photos/altiplano/03-san-pedro-de-atacama-pano.jpg';
+import atacama from '../assets/photos/atacama-hvezdy.jpg';
 import pantanal from '../assets/photos/pantanal-jaguar.jpg';
-import foto from '../assets/photos/peru/09-inca-woman-peru.jpg';
+import foto from '../assets/photos/kuarup.jpg';
 
 // "Pro inspiraci" – trip ideas.
 export const ideas = [
   { title: 'Za vínem pod Andy', text: 'Mendoza, Malbec a vinice pod věčným sněhem And.', image: vino, alt: 'Vinice pod zasněženými Andami' },
-  { title: 'Patagonie na dvou kolech', text: 'Na motorce po legendární Ruta 40.', image: patagonie, alt: 'Štíty Fitz Roy v Patagonii' },
+  { title: 'Patagonie na dvou kolech', text: 'Na motorce po legendární Ruta 40.', image: patagonie, alt: 'Motorkáři na silnici pod štíty Fitz Roy v Patagonii' },
   { title: 'Za vůní kolumbijské kávy', text: 'Kávové plantaže Eje Cafetero.', image: kava, alt: 'Pěstitel s čerstvě sklizenou kávou' },
-  { title: 'Pod hvězdami Atacamy', text: 'Poušť, noční obloha a astronomie.', image: atacama, alt: 'Sopka Licancabur nad pouští Atacama' },
+  { title: 'Pod hvězdami Atacamy', text: 'Poušť, noční obloha a astronomie.', image: atacama, alt: 'Mléčná dráha nad nočním obzorem pouště Atacama' },
   { title: 'Na stopě divočiny', text: 'Pantanal a Amazonie.', image: pantanal, alt: 'Jaguár v Pantanalu' },
-  { title: 'S fotoaparátem za výjimečným', text: 'Fotografické expedice — Kuarup a další.', image: foto, alt: 'Portrét ženy v tradičním oblečení na peruánském trhu' },
+  { title: 'S fotoaparátem za výjimečným', text: 'Fotografické expedice — Kuarup a další.', image: foto, alt: 'Ženy z oblasti Xingu v řadě během obřadu Kuarup v Brazílii' },
 ];
 
 // "Jak funguje cestování na míru"
