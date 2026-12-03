@@ -1,0 +1,232 @@
+---
+// Client reviews as a calm carousel: cards side by side, swipe or arrows.
+// 1 card on phones, 2 on tablets, 3 on desktop. Arrows and dots appear only
+// when there are more reviews than fit, so adding reviews needs no code change.
+interface Review {
+  name: string;
+  place?: string;
+  text: string;
+}
+interface Props {
+  reviews: Review[];
+  label?: string;
+}
+const { reviews, label = 'Recenze klientů' } = Astro.props;
+---
+
+<div class="reviews" data-reviews>
+  <ul class="track" aria-label={label} tabindex="0">
+    {reviews.map((r) => (
+      <li class="card">
+        <figure>
+          <blockquote>„{r.text}“</blockquote>
+          <figcaption>
+            {r.name}
+            {r.place && <span class="place">{r.place}</span>}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <div class="controls" hidden>
+    <button type="button" class="arrow prev" aria-label="Předchozí recenze">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+    <div class="dots" aria-hidden="true"></div>
+    <button type="button" class="arrow next" aria-label="Další recenze">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reviews]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.track')!;
+    const controls = root.querySelector<HTMLElement>('.controls')!;
+    const dotsBox = root.querySelector<HTMLElement>('.dots')!;
+    const prev = root.querySelector<HTMLButtonElement>('.prev')!;
+    const next = root.querySelector<HTMLButtonElement>('.next')!;
+    const cards = Array.from(track.children) as HTMLElement[];
+
+    const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+    const perView = () => Math.max(1, Math.round(track.clientWidth / step()));
+    const pages = () => Math.max(1, cards.length - perView() + 1);
+    const current = () => Math.round(track.scrollLeft / step());
+
+    const go = (i: number) => {
+      const n = pages();
+      const target = ((i % n) + n) % n;
+      track.scrollTo({ left: target * step(), behavior: 'smooth' });
+    };
+
+    const render = () => {
+      const n = pages();
+      controls.hidden = n < 2;
+      if (dotsBox.children.length !== n) {
+        dotsBox.innerHTML = '';
+        for (let i = 0; i < n; i++) {
+          const d = document.createElement('span');
+          d.addEventListener('click', () => go(i));
+          dotsBox.appendChild(d);
+        }
+      }
+      const c = Math.min(current(), n - 1);
+      Array.from(dotsBox.children).forEach((d, i) => d.classList.toggle('on', i === c));
+    };
+
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    let t: number | undefined;
+    track.addEventListener('scroll', () => {
+      clearTimeout(t);
+      t = window.setTimeout(render, 80);
+    });
+    window.addEventListener('resize', render);
+    render();
+  });
+</script>
+
+<style>
+  .reviews {
+    margin-top: clamp(28px, 4vw, 44px);
+  }
+
+  .track {
+    --gap: clamp(14px, 2vw, 24px);
+    --per: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));
+    gap: var(--gap);
+    overflow-x: auto;
+    justify-content: safe center;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0 8px;
+  }
+
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .track:focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 4px;
+    border-radius: 14px;
+  }
+
+  @media (min-width: 700px) {
+    .track {
+      --per: 2;
+    }
+  }
+
+  @media (min-width: 1050px) {
+    .track {
+      --per: 3;
+    }
+  }
+
+  .card {
+    scroll-snap-align: start;
+    display: flex;
+  }
+
+  figure {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: clamp(30px, 3vw, 40px) clamp(24px, 2.6vw, 34px) clamp(26px, 2.6vw, 32px);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  blockquote {
+    flex: 1;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  figcaption {
+    margin-top: 22px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+  }
+
+  .place {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 24px;
+  }
+
+  .controls[hidden] {
+    display: none;
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+
+  .arrow:hover,
+  .arrow:focus-visible {
+    background: var(--clay);
+    border-color: var(--clay);
+    color: #fff;
+  }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dots :global(span) {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--line);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .dots :global(span.on) {
+    background: var(--clay);
+    transform: scale(1.2);
+  }
+</style>

@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { ideas, steps, services } from '../data/tailor-made';
 import { tailorTestimonials } from '../data/testimonials';
+import Reviews from '../components/Reviews.astro';
 import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
 ---
 
@@ -69,16 +70,7 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
   <section class="section wrap" aria-labelledby="voices-title">
     <p class="label kicker">Reference</p>
     <h2 class="display sec-title" id="voices-title">Co o nás říkají naši klienti</h2>
-    <div class="quotes">
-      {tailorTestimonials.map((q) => (
-        <figure>
-          <blockquote>„{q.text}“</blockquote>
-          <figcaption>
-            {q.name}, {q.place}
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+    <Reviews reviews={tailorTestimonials} />
   </section>
 
   <section class="section services-wrap" aria-labelledby="services-title">
@@ -110,7 +102,6 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
 <style>
   /* Everything centred (Denisa's wish). */
   .idea-grid,
-  .quotes,
   .services,
   .how .label {
     text-align: center;
@@ -210,26 +201,6 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
     margin: 0 auto;
   }
 
-  .quotes {
-    display: grid;
-    gap: 40px;
-  }
-
-  blockquote {
-    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
-    font-weight: 300;
-    line-height: 1.5;
-  }
-
-  figcaption {
-    margin-top: 14px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--clay-deep);
-  }
-
   .services-wrap {
     background: var(--paper);
   }
@@ -268,11 +239,6 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
   @media (min-width: 700px) {
     .steps {
       grid-template-columns: repeat(2, 1fr);
-    }
-
-    .quotes {
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
     }
 
     .services {
