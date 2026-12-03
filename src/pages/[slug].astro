@@ -395,20 +395,25 @@ const sections = [
     margin: 0 auto 40px;
   }
 
+  /* Highlights: one navy card from her brand colours, so it stands apart from the day list. */
   .highlights {
     max-width: 980px;
     margin: 0 auto 56px;
-    padding: clamp(24px, 3vw, 36px) clamp(22px, 3.5vw, 48px);
-    background: var(--paper);
-    border: 1px solid var(--line);
+    padding: clamp(26px, 3vw, 38px) clamp(22px, 3.5vw, 48px);
+    background: var(--ink);
+    color: #fff;
     border-radius: 14px;
     text-align: center;
   }
 
+  .highlights .label {
+    color: var(--clay-light);
+  }
+
   .highlights ul {
     display: grid;
-    gap: 10px 40px;
-    margin-top: 18px;
+    gap: 12px 40px;
+    margin-top: 20px;
     text-align: left;
   }
 
@@ -422,6 +427,7 @@ const sections = [
     position: relative;
     padding-left: 22px;
     line-height: 1.5;
+    color: rgba(255, 255, 255, 0.92);
   }
 
   .highlights li::before {
@@ -437,57 +443,64 @@ const sections = [
 
   .days-title {
     text-align: center;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
+    color: var(--ink);
   }
 
+  /* Day by day: each day its own light card with a terracotta day badge. */
   .days {
+    display: grid;
+    gap: 8px;
     max-width: 860px;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto;
   }
 
-  /* Day by day: a route line with a dot per day. */
-  .days {
-    position: relative;
-    border-left: 1px solid var(--clay-light);
-    margin-left: auto;
+  .days details {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid transparent;
+    border-radius: 10px;
+    transition: border-color 0.2s;
   }
 
-  .days li {
-    position: relative;
-    padding-left: 24px;
+  .days details:hover,
+  .days details[open] {
+    border-left-color: var(--clay);
   }
 
-  .days li::before {
-    content: '';
-    position: absolute;
-    left: -5px;
-    top: 22px;
-    width: 9px;
-    height: 9px;
-    border: 1px solid var(--clay-light);
-    border-radius: 50%;
-    background: var(--sand);
-  }
-
-  /* Compact rows: day number and title on one line, so all 16 days fit on one screen. */
   .days summary {
-    grid-template-columns: 4.5rem 1fr;
-    align-items: baseline;
-    gap: 12px;
-    padding: 9px 32px 9px 0;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 48px 10px 12px;
   }
 
-  .days li::before {
-    top: 16px;
+  .days summary::after {
+    right: 18px;
+  }
+
+  .days .day-n {
+    min-width: 4.6rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--clay);
+    color: #fff;
+    text-align: center;
+    letter-spacing: 0.14em;
+  }
+
+  .days .day-title {
+    color: var(--ink);
   }
 
   .days .day-text {
-    padding-left: calc(4.5rem + 12px);
+    padding: 0 24px 18px calc(12px + 4.6rem + 16px);
   }
 
-  .days details[open] + * {
-    margin-top: 0;
+  @media (max-width: 600px) {
+    .days .day-text {
+      padding-left: 16px;
+    }
   }
 
   summary {
