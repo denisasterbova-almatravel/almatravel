@@ -1,6 +1,6 @@
 /* ALMA Travel – brand colours, fonts and base styles. Change colours here only. */
 :root {
-  --ink: #1d2b33; /* navy from the logo: text, dark sections */
+  --ink: #1c3242; /* navy from the logo: text, dark sections */
   --ink-soft: #2f434e;
   --navy: #1f3a4d; /* bluer navy for the departures board */
   --sand: #f6f2ec; /* page background */
@@ -10,7 +10,7 @@
   --clay-light: #d17a5b; /* brand terracotta: lines, numbers on dark */
   --clay-deep: #9c4a30; /* small terracotta text on light backgrounds */
   --muted: #5d6a70;
-  --line: rgba(29, 43, 51, 0.14);
+  --line: rgba(28, 50, 66, 0.14);
   --line-light: rgba(255, 255, 255, 0.22);
 
   --sans: 'Jost Variable', system-ui, sans-serif;
