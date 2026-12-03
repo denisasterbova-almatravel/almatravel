@@ -51,10 +51,13 @@ const { image, alt, label, title, text, primary, secondary } = Astro.props;
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(29, 43, 51, 0.5);
+    /* no filter over the photo: only a soft, barely visible shade in the middle so white text stays readable */
+    background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(29, 43, 51, 0.28) 0%, rgba(29, 43, 51, 0) 100%);
   }
 
   .band-content {
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35);
+    text-align: center;
     position: relative;
     z-index: 1;
     padding: var(--space) 0;
@@ -65,7 +68,12 @@ const { image, alt, label, title, text, primary, secondary } = Astro.props;
     font-size: clamp(2.2rem, 8vw, 4.6rem);
   }
 
+  .band-content :global(.actions) {
+    justify-content: center;
+  }
+
   .band-text {
+    margin-inline: auto;
     max-width: 42ch;
     font-size: 1.125rem;
   }

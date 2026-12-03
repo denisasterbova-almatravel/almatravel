@@ -6,7 +6,7 @@ import gallery1 from '../../assets/photos/altiplano/01-sanpedrodeatacama2.jpg';
 import gallery2 from '../../assets/photos/altiplano/02-purmamarca.jpg';
 import gallery3 from '../../assets/photos/altiplano/03-san-pedro-de-atacama-pano.jpg';
 import gallery4 from '../../assets/photos/altiplano/04-serrania-del-hornocal.jpg';
-import card from '../../assets/photos/altiplano/card-sanpedrodeatacama2.jpg';
+import card from '../../assets/photos/bolivie-laguna-plamenaci.jpg';
 import hero from '../../assets/photos/bolivie-laguna-plamenaci.jpg';
 
 const trip: Trip = {
@@ -29,7 +29,7 @@ const trip: Trip = {
   ],
   datesNote: "",
   image: card,
-  imageAlt: "Rudá krajina u San Pedro de Atacama při západu slunce",
+  imageAlt: "Plameňáci na vysokohorské laguně v Bolívii",
   hero,
   heroAlt: "Plameňáci na vysokohorské laguně v Bolívii",
   highlights: [

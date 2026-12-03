@@ -1,10 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Principles from '../components/Principles.astro';
 import Founder from '../components/Founder.astro';
 import CtaBand from '../components/CtaBand.astro';
-import hero from '../assets/photos/peru-lamy.jpg';
+import hero from '../assets/photos/onas-lencois.jpg';
+import woman from '../assets/photos/peru-zena-v-klobouku.jpg';
 import band from '../assets/photos/patagonie-fitz-roy.jpg';
 ---
 
@@ -15,16 +17,24 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
 >
   <PageHero
     image={hero}
-    alt="Lamy na horské pastvině v Andách"
+    alt="Tyrkysové laguny mezi bílými dunami Lençóis Maranhenses v Brazílii"
     label="[ ˈal · ma ]"
-    title="alma"
+    title="<em>alma</em>"
     text="Ve španělštině i portugalštině duše. A právě to vystihuje náš přístup k cestování."
   />
 
   <section class="section wrap who" aria-labelledby="who-title">
-    <div>
+    <div class="who-head">
       <p class="label kicker">Kdo jsme</p>
-      <h2 class="display sec-title" id="who-title">Butiková cestovní kancelář pro Latinskou Ameriku</h2>
+      <h2 class="display sec-title who-title" id="who-title">Butiková cestovní kancelář pro Latinskou Ameriku</h2>
+    </div>
+    <div class="who-photo">
+      <Image
+        src={woman}
+        alt="Usměvavá žena v klobouku a pestrobarevném šátku v peruánských Andách"
+        widths={[420, 612]}
+        sizes="420px"
+      />
     </div>
     <div class="prose muted">
       <p>
@@ -61,19 +71,63 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
 </Base>
 
 <style>
+  .who-title {
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  }
+
   .who {
     display: grid;
-    gap: 8px;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .who-photo {
+    overflow: hidden;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 3 / 2; /* the photo's own shape: no crop, no enlarging */
+    background: var(--sand-deep);
+  }
+
+  .who-photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .who .kicker,
+  .who-title {
+    color: var(--ink);
+  }
+
+  .who .kicker {
+    color: var(--clay-deep);
   }
 
   .who .prose {
     max-width: 62ch;
+    text-align: center;
   }
 
-  @media (min-width: 1000px) {
+  .who-head {
+    text-align: center;
+  }
+
+  .who-head .who-title {
+    margin-bottom: 8px;
+  }
+
+  @media (min-width: 760px) {
+    /* title centred over the whole section, then photo and text side by side, centred on each other */
     .who {
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 80px;
+      grid-template-columns: minmax(240px, 420px) 1fr;
+      column-gap: clamp(40px, 6vw, 88px);
+      row-gap: 40px;
+    }
+
+    .who-head {
+      grid-column: 1 / -1;
     }
   }
 </style>

@@ -37,7 +37,6 @@ export const nav = [
   { href: '/zajezdy', label: 'Zájezdy' },
   { href: '/dovolena-na-miru', label: 'Dovolená na míru' },
   { href: '/o-alma-travel', label: 'O nás' },
-  { href: '/kontakt', label: 'Kontakt' },
 ];
 
 export const phoneHref = `tel:+${site.whatsapp}`;

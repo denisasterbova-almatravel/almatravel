@@ -8,17 +8,17 @@ import gallery3 from '../../assets/photos/festa-de-yemanja/03-heibe-rio-1303951-
 import gallery4 from '../../assets/photos/festa-de-yemanja/04-boipeba-bahia.jpg';
 import gallery5 from '../../assets/photos/festa-de-yemanja/05-festa-de-yemanja.jpg';
 import card from '../../assets/photos/brazilie-boipeba.jpg';
-import hero from '../../assets/photos/brazilie-iguazu.jpg';
+import hero from '../../assets/photos/brazilie-rio-soumrak.jpg';
 
 const trip: Trip = {
   slug: "festa-de-yemanja",
-  listed: true,
+  listed: false,
   name: "Brazílie",
   title: "Vodopády Iguazu, ikonické Rio, odpočinek na pláži a slavnost Festa de Yemanjá",
   teaser: "Mohutné vodopády, ikonické Rio, tropické pláže a barevná slavnost Festa de Yemanjá.",
   seo: {
     title: "Brazílie – vodopády Iguaçu, ikonické Rio a magická Bahia",
-    description: "Brazílie – vodopády Iguaçu, ikonické Rio a magická Bahia",
+    description: "Zájezd do Brazílie s ALMA Travel: vodopády Iguaçu, ikonické Rio de Janeiro, pláže ostrova Boipeba a barevná slavnost Festa de Yemanjá v Salvadoru.",
   },
   days: 15,
   nights: 13,
@@ -30,7 +30,7 @@ const trip: Trip = {
   image: card,
   imageAlt: "Pláž na ostrově Boipeba v Bahii",
   hero,
-  heroAlt: "Vodopády Iguaçu",
+  heroAlt: "Rio de Janeiro a Cukrová homole za soumraku",
   highlights: [
     "Rio de Janeiro — Kristus Spasitel, Cukrová homole, Copacabana",
     "Brazílie – vodopády Iguaçu, ikonické Rio a magická Bahia",

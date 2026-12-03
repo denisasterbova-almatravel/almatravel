@@ -5,8 +5,8 @@ import TripCard from '../components/TripCard.astro';
 import DeparturesBoard from '../components/DeparturesBoard.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { trips } from '../data/trips';
-import hero from '../assets/photos/hero-lencois.jpg';
-import band from '../assets/photos/kolumbie-cocora.jpg';
+import hero from '../assets/photos/zajezdy-amazonie.jpg';
+import band from '../assets/photos/argentina-barevne-skaly.jpg';
 ---
 
 <Base
@@ -16,10 +16,11 @@ import band from '../assets/photos/kolumbie-cocora.jpg';
 >
   <PageHero
     image={hero}
-    alt="Písečné duny a laguny Lençóis Maranhenses v Brazílii"
+    alt="Východ slunce nad zamlženou řekou v amazonském pralese"
+    size="medium"
+    shadeTop
     label="Poznávací zájezdy v malých skupinách"
     title="Latinská Amerika. <br />Zblízka a opravdově."
-    text="Cesty vytvořené na základě osobních zkušeností v Latinské Americe. Každý zájezd je navržen tak, aby kombinoval autenticitu, pohodlí a přirozený průběh cesty."
   />
 
   <section class="section wrap" aria-labelledby="list-title">
@@ -35,12 +36,12 @@ import band from '../assets/photos/kolumbie-cocora.jpg';
   </section>
 
   <div id="terminy">
-    <DeparturesBoard title="Všechny termíny" />
+    <DeparturesBoard collapse={4} />
   </div>
 
   <CtaBand
     image={band}
-    alt="Údolí Cocora s voskovými palmami v Kolumbii"
+    alt="Barevné vrstvené skály na severu Argentiny"
     label="Dovolená na míru"
     title="Latinská Amerika čeká"
     text="Nenašli jste svůj termín nebo destinaci? Připravíme vám cestu na míru."
@@ -51,7 +52,7 @@ import band from '../assets/photos/kolumbie-cocora.jpg';
 <style>
   .grid {
     display: grid;
-    gap: 16px;
+    gap: 24px;
   }
 
   #terminy {
@@ -67,7 +68,7 @@ import band from '../assets/photos/kolumbie-cocora.jpg';
   @media (min-width: 1000px) {
     .grid {
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 32px;
     }
   }
 </style>

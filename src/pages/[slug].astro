@@ -1,12 +1,12 @@
 ---
 // One page per trip: /peru, /altiplano, … Content comes from src/data/trips/<slug>.ts.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import TripCard from '../components/TripCard.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { whatsappHref } from '../data/site';
-import { allTrips, trips, upcoming, formatPrice, type Trip } from '../data/trips';
+import { allTrips, trips, upcoming, formatPrice, statusLabel, type Trip } from '../data/trips';
 
 export function getStaticPaths() {
   return allTrips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
@@ -16,6 +16,31 @@ const { trip } = Astro.props as { trip: Trip };
 const dates = upcoming(trip);
 const next = dates[0];
 const others = trips.filter((t) => t.slug !== trip.slug).slice(0, 3);
+// Share image + structured data (TouristTrip with one offer per upcoming date) for Google.
+const shareImage = (await getImage({ src: trip.hero, width: 1200, format: 'jpg' })).src;
+const pageUrl = new URL(`/${trip.slug}`, Astro.site).href;
+const schema = {
+  '@type': 'TouristTrip',
+  name: trip.title ? `${trip.name} – ${trip.title}` : trip.name,
+  description: trip.seo.description,
+  url: pageUrl,
+  image: new URL(shareImage, Astro.site).href,
+  touristType: 'Malá skupina',
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: trip.program.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.day}. den: ${d.title}` })),
+  },
+  provider: { '@type': 'TravelAgency', name: 'ALMA Travel', url: new URL('/', Astro.site).href },
+  offers: dates.map((d) => ({
+    '@type': 'Offer',
+    price: trip.price,
+    priceCurrency: 'CZK',
+    availability: d.status === 'vyprodano' ? 'https://schema.org/SoldOut' : d.status === 'posledni' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',
+    validFrom: new Date().toISOString().slice(0, 10),
+    url: `${pageUrl}#terminy`,
+    description: `Termín ${d.label}`,
+  })),
+};
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 
 const sections = [
@@ -27,18 +52,20 @@ const sections = [
 ];
 ---
 
-<Base title={trip.seo.title} description={trip.seo.description} overlayHeader>
-  <PageHero image={trip.hero} alt={trip.heroAlt} label={trip.region ?? 'Skupinový zájezd'} title={trip.name} text={trip.title} size="tall">
-    <ul class="facts" role="list">
-      <li><span>Délka</span>{trip.days} dní / {trip.nights} nocí</li>
-      <li><span>Cena</span>od {formatPrice(trip.price)}</li>
-      {next && <li><span>Nejbližší termín</span>{next.label}</li>}
-    </ul>
+<Base title={trip.seo.title} description={trip.seo.description} image={shareImage} schema={schema} overlayHeader>
+  <PageHero image={trip.hero} alt={trip.heroAlt} label={trip.region ?? 'Skupinový zájezd'} title={trip.name} text={trip.title} size="tall" split={!trip.heroTextLow}>
     <div class="actions">
       <a class="btn btn-clay" href="#poptavka">Nezávazná poptávka</a>
       <a class="btn btn-light" href="#terminy">Termíny a ceny</a>
     </div>
   </PageHero>
+
+  <!-- Key facts under the photo (not on it, so the photo stays clean). -->
+  <ul class="facts wrap" role="list">
+    <li><span>Délka</span>{trip.days} dní / {trip.nights} nocí</li>
+    <li><span>Cena</span>od {formatPrice(trip.price)}</li>
+    {next && <li><span>Nejbližší termín</span>{next.label}</li>}
+  </ul>
 
   <nav class="trip-nav" aria-label="Části stránky">
     <ul role="list">
@@ -97,13 +124,16 @@ const sections = [
           <ol class="date-rows" role="list">
             {dates.map((d) => (
               <li>
-                <span class="d-when">{d.label}</span>
+                <span class="d-when">
+                  {d.label}
+                  {d.status && <span class:list={['badge', d.status]}>{statusLabel[d.status]}</span>}
+                </span>
                 <span class="d-len">
                   {trip.days} dní / {trip.nights} nocí
                 </span>
                 <span class="d-price">{formatPrice(trip.price)}</span>
                 <a class="btn btn-line d-btn" href="#poptavka" data-pick-date={d.label}>
-                  Nezávazná poptávka
+                  {d.status === 'vyprodano' ? 'Zájem o náhradníka' : 'Nezávazná poptávka'}
                 </a>
               </li>
             ))}
@@ -211,18 +241,22 @@ const sections = [
   .facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 32px;
-    margin-top: 28px;
-    font-size: 1rem;
+    justify-content: center;
+    gap: 16px 64px;
+    padding: 28px 0;
+    font-size: 1.125rem;
+    font-weight: 300;
+    text-align: center;
   }
 
   .facts span {
     display: block;
+    margin-bottom: 4px;
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    opacity: 0.8;
+    color: var(--clay-deep);
   }
 
   /* In-page menu, sticks to the top while scrolling. */
@@ -391,6 +425,24 @@ const sections = [
     font-variant-numeric: tabular-nums;
   }
 
+  .badge {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--clay);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .badge.vyprodano {
+    background: var(--ink-soft);
+  }
+
   .d-len {
     grid-row: 2;
     color: var(--muted);
@@ -451,9 +503,17 @@ const sections = [
   }
 
   /* Gallery */
+  /* flex instead of grid so a last odd photo sits centred, not alone on the left */
   .gallery {
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 32px 20px;
+  }
+
+  .gallery figure {
+    flex: 0 0 100%;
+    margin: 0;
   }
 
   .gallery :global(img) {
@@ -464,6 +524,7 @@ const sections = [
 
   .gallery figcaption {
     margin-top: 12px;
+    text-align: center;
     font-size: 0.9375rem;
     color: var(--muted);
   }
@@ -506,12 +567,12 @@ const sections = [
 
   .others-grid {
     display: grid;
-    gap: 16px;
+    gap: 24px;
   }
 
   @media (min-width: 640px) {
-    .gallery {
-      grid-template-columns: repeat(2, 1fr);
+    .gallery figure {
+      flex-basis: calc((100% - 20px) / 2);
     }
   }
 
@@ -546,8 +607,8 @@ const sections = [
       align-items: end;
     }
 
-    .gallery {
-      grid-template-columns: repeat(3, 1fr);
+    .gallery figure {
+      flex-basis: calc((100% - 40px) / 3);
     }
 
     .inquiry {

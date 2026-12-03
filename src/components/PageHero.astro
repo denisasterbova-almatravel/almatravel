@@ -1,6 +1,6 @@
 ---
 // Big photo at the top of a page, with the title on it.
-// size: "full" = whole screen (homepage), "tall" = trip pages, "short" = other pages.
+// size: "full" = whole screen (homepage), "tall" = trip pages, "medium" = Zájezdy, "short" = other pages.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -10,15 +10,19 @@ interface Props {
   label?: string;
   title: string;
   text?: string;
-  size?: 'full' | 'tall' | 'short';
+  size?: 'full' | 'tall' | 'medium' | 'short';
   position?: string; // CSS object-position, e.g. "50% 70%"
   textTop?: boolean; // put the text in the upper part (open sky), not at the bottom
+  center?: boolean; // centre the text (default; Denisa prefers centred text everywhere)
+  oneLine?: boolean; // keep the title on one line, sized to the screen width
+  split?: boolean; // homepage: title up in the sky, buttons at the bottom
+  shadeTop?: boolean; // a deeper soft shade behind the logo and menu on bright photos
 }
 
-const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false } = Astro.props;
+const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false, split = false, shadeTop = false } = Astro.props;
 ---
 
-<section class:list={['page-hero', size, { top: textTop }]}>
+<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine, split, 'shade-top': shadeTop }]}>
   <Image
     class="hero-img"
     src={image}
@@ -62,6 +66,10 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     min-height: 62svh;
   }
 
+  .medium {
+    min-height: 78svh;
+  }
+
   .page-hero :global(.hero-img) {
     position: absolute;
     inset: 0;
@@ -74,8 +82,19 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     content: '';
     position: absolute;
     inset: 0;
-    /* darker towards the bottom so white text stays readable on bright photos (sand, snow) */
-    background: linear-gradient(180deg, rgba(29, 43, 51, 0.6) 0%, rgba(29, 43, 51, 0.3) 30%, rgba(29, 43, 51, 0.5) 55%, rgba(29, 43, 51, 0.85) 100%);
+    /* light touch: keep the photo's own colours; only a soft shade behind the menu and the text */
+    background: linear-gradient(180deg, rgba(29, 43, 51, 0.38) 0%, rgba(29, 43, 51, 0) 22%, rgba(29, 43, 51, 0) 50%, rgba(29, 43, 51, 0.45) 100%);
+  }
+
+  /* left-aligned text: a soft shade on the text side only */
+  .page-hero:not(.center)::after {
+    background:
+      linear-gradient(90deg, rgba(29, 43, 51, 0.55) 0%, rgba(29, 43, 51, 0.25) 45%, rgba(29, 43, 51, 0) 70%),
+      linear-gradient(180deg, rgba(29, 43, 51, 0.35) 0%, rgba(29, 43, 51, 0) 25%);
+  }
+
+  .page-hero.shade-top::after {
+    background: linear-gradient(180deg, rgba(29, 43, 51, 0.62) 0%, rgba(29, 43, 51, 0.22) 20%, rgba(29, 43, 51, 0) 34%, rgba(29, 43, 51, 0) 55%, rgba(29, 43, 51, 0.4) 100%);
   }
 
   .page-hero.top::after {
@@ -85,6 +104,7 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   .hero-content {
     position: relative;
     z-index: 1;
+    text-shadow: 0 2px 24px rgba(20, 30, 36, 0.5), 0 1px 4px rgba(20, 30, 36, 0.5);
     padding: 120px 0 clamp(40px, 8vh, 88px);
   }
 
@@ -93,12 +113,59 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   }
 
   h1 {
-    margin-top: 14px;
-    font-size: clamp(2.4rem, 9vw, 6rem);
+    margin-top: 16px;
+    font-size: clamp(2.8rem, 10vw, 7.5rem);
   }
 
-  .short h1 {
-    font-size: clamp(2.1rem, 7vw, 4.4rem);
+  .short h1,
+  .medium h1 {
+    font-size: clamp(2.3rem, 7vw, 5rem);
+  }
+
+  /* Trip pages: the subtitle a little larger, e.g. "Tajemství říše Inků". */
+  .tall .hero-text {
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    line-height: 1.2;
+  }
+
+  .center .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .center .hero-text {
+    margin-inline: auto;
+  }
+
+  /* Homepage: label + title up in the sky (above the white salt line), buttons down by the flamingos' feet. */
+  .split {
+    align-items: stretch;
+  }
+
+  .split .hero-content {
+    min-height: 100svh;
+  }
+
+  .split.tall .hero-content {
+    min-height: 86svh;
+  }
+
+  .split .hero-content {
+    padding-top: clamp(170px, 30svh, 320px);
+  }
+
+  .split :global(.actions) {
+    margin-top: auto;
+  }
+
+  /* One line on every screen: the size follows the width of the screen. */
+  .one-line h1 {
+    white-space: nowrap;
+    font-size: min(9.2vw, 7.5rem);
+    letter-spacing: -0.02em;
   }
 
   .hero-text {

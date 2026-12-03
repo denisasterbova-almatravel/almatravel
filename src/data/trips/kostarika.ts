@@ -2,6 +2,13 @@
 // Texts copied from the old Webflow site on 1 Dec 2026.
 // Dates: `label` is what the site shows, `start` (YYYY-MM-DD) is used to hide past dates and sort departures.
 import type { Trip } from './types';
+import gallery1 from '../../assets/photos/kostarika/01-tukan.jpg';
+import gallery2 from '../../assets/photos/kostarika/02-ostrov-plaz.jpg';
+import gallery3 from '../../assets/photos/kostarika/03-monteverde-most.jpg';
+import gallery4 from '../../assets/photos/kostarika/04-termaly.jpg';
+import gallery5 from '../../assets/photos/kostarika/05-ara.jpg';
+import gallery6 from '../../assets/photos/kostarika/06-pobrezi.jpg';
+import gallery7 from '../../assets/photos/kostarika/07-jugo-de-cana.jpg';
 import card from '../../assets/photos/kostarika-sopka.jpg';
 import hero from '../../assets/photos/kostarika-sopka.jpg';
 
@@ -70,7 +77,13 @@ const trip: Trip = {
     "cestovní pojištění",
   ],
   gallery: [
-
+    { image: gallery1, alt: "Tukan žlutohrdlý – jeden z nejbarevnějších obyvatel kostarických pralesů.", caption: "Tukan žlutohrdlý – jeden z nejbarevnějších obyvatel kostarických pralesů." },
+    { image: gallery2, alt: "Bílé pláže, tyrkysové moře a tropická zeleň tichomořského pobřeží.", caption: "Bílé pláže, tyrkysové moře a tropická zeleň tichomořského pobřeží." },
+    { image: gallery3, alt: "Visuté mosty v korunách mlžného lesa Monteverde.", caption: "Visuté mosty v korunách mlžného lesa Monteverde." },
+    { image: gallery4, alt: "Termální prameny pod sopkou Arenal – teplá voda uprostřed deštného pralesa.", caption: "Termální prameny pod sopkou Arenal – teplá voda uprostřed deštného pralesa." },
+    { image: gallery5, alt: "Ara zelený v letu – setkání, na které se nezapomíná.", caption: "Ara zelený v letu – setkání, na které se nezapomíná." },
+    { image: gallery6, alt: "Divoké pobřeží, kde prales sahá až k oceánu.", caption: "Divoké pobřeží, kde prales sahá až k oceánu." },
+    { image: gallery7, alt: "Čerstvá šťáva z cukrové třtiny u cesty – každodenní Kostarika zblízka.", caption: "Čerstvá šťáva z cukrové třtiny u cesty – každodenní Kostarika zblízka." },
   ],
   info: [
     { title: "Vstupní formality a celní předpisy", text: "Občané České republiky nepotřebují pro krátkodobou turistickou cestu do Kostariky vízum. Pro vstup je nutný platný cestovní pas a zpáteční letenka nebo doklad o pokračování cesty do jiné země. Imigrační úředník může požadovat také doložení finančních prostředků na pobyt a určuje povolenou délku pobytu. Doporučujeme uložit si kopii pasu odděleně od originálu a mít dostupné potvrzení o ubytování. Při cestě přes další státy je potřeba splnit také jejich tranzitní podmínky. Pokud do Kostariky přijíždíte ze země s výskytem žluté zimnice, může být vyžadováno potvrzení o očkování. Konkrétní požadavky je nutné ověřit podle předchozího pobytu a trasy letu." },

@@ -5,13 +5,39 @@ import PageHero from '../components/PageHero.astro';
 import TripCard from '../components/TripCard.astro';
 import DeparturesBoard from '../components/DeparturesBoard.astro';
 import Principles from '../components/Principles.astro';
-import Founder from '../components/Founder.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, whatsappHref } from '../data/site';
+import { site } from '../data/site';
 import { trips } from '../data/trips';
 import { testimonials } from '../data/testimonials';
 import hero from '../assets/photos/bolivie-laguna-plamenaci.jpg';
-import band from '../assets/photos/peru-vinicunca.jpg';
+import band from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
+import { Image } from 'astro:assets';
+import mPatagonie from '../assets/photos/mozaika/patagonie-guanako.jpg';
+import mPeruZeny from '../assets/photos/mozaika/peru-zeny-na-zdi.jpg';
+import mLamy from '../assets/photos/mozaika/peru-lamy-v-horach.jpg';
+import mKostarika from '../assets/photos/mozaika/kostarika-arenal.jpg';
+import mCocora from '../assets/photos/mozaika/kolumbie-cocora.jpg';
+import mAltiplano from '../assets/photos/mozaika/altiplano-puna.jpg';
+import mIguacu from '../assets/photos/mozaika/brazilie-iguacu.jpg';
+import mCusco from '../assets/photos/mozaika/peru-cusco.jpg';
+import mPalenquera from '../assets/photos/mozaika/kolumbie-palenquera.jpg';
+import mAry from '../assets/photos/mozaika/amazonie-ary.jpg';
+
+// "Místa, kam vás vezmeme" – photo mosaic (photos chosen by Denisa), each photo opens its trip.
+const mosaic = [
+  { image: mPatagonie, alt: 'Guanako na cestě pod štíty Torres del Paine v Patagonii', place: 'Patagonie', href: '/patagonie' },
+  { image: mPeruZeny, alt: 'Ženy v pestrobarevných pončech sedí na incké zdi v Peru', place: 'Peru', href: '/peru' },
+  { image: mLamy, alt: 'Dvě lamy na horském hřebeni v peruánských Andách', place: 'Andy, Peru', href: '/peru' },
+  { image: mKostarika, alt: 'Sopka Arenal nad deštným pralesem při západu slunce', place: 'Kostarika', href: '/kostarika' },
+  { image: mCocora, alt: 'Voskové palmy v údolí Cocora v Kolumbii', place: 'Údolí Cocora, Kolumbie', href: '/kolumbie' },
+  { image: mAltiplano, alt: 'Náhorní planina Puna se zasněženými vrcholky And', place: 'Altiplano', href: '/altiplano' },
+  { image: mIguacu, alt: 'Vodopády Iguaçu s vyhlídkovou lávkou', place: 'Iguaçu, Brazílie', href: '/to-nejlepsi-z-brazilie' },
+  { image: mCusco, alt: 'Ranní Cusco s katedrálou a horami v mracích', place: 'Cusco, Peru', href: '/peru' },
+  { image: mPalenquera, alt: 'Palenquera s ovocem na hlavě v Cartageně', place: 'Cartagena, Kolumbie', href: '/kolumbie' },
+  { image: mAry, alt: 'Hejno barevných ar nad amazonským pralesem', place: 'Amazonie', href: '/to-nejlepsi-z-brazilie' },
+];
+// Rows of the mosaic (indexes into the list above). Each photo keeps its own shape: nothing important gets cropped.
+const mosaicRows = [[0, 1], [2, 3], [5], [4, 6, 7], [8, 9]];
 
 const [featured, ...others] = testimonials;
 ---
@@ -25,47 +51,98 @@ const [featured, ...others] = testimonials;
     image={hero}
     alt="Plameňáci na vysokohorské laguně v bolivijských Andách"
     label="Latinská Amerika · malé skupiny · cesty na míru"
-    title="Cesty, které <br />mají duši"
+    title="Cesty, které mají duši"
     size="full"
-    position="60% 50%"
-    textTop
+    position="60% 78%"
+    center
+    oneLine
+    split
   >
     <div class="actions">
       <a class="btn btn-clay" href="/zajezdy">Zájezdy</a>
-      <a class="btn btn-light" href="/dovolena-na-miru">Dovolená na míru</a>
+      <a class="btn btn-clay" href="/dovolena-na-miru">Dovolená na míru</a>
     </div>
   </PageHero>
 
-  <section class="intro section wrap">
-    <span class="route" aria-hidden="true"></span>
-    <p class="statement">{site.description}</p>
-    <ul class="pillars" role="list">
-      <li>Malé skupiny</li>
-      <li>Autorské itineráře</li>
-      <li>Osobní péče</li>
+  <section class="usp" aria-label="Proč cestovat s ALMA Travel">
+    <ul class="usp-list wrap" role="list">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="14" r="5" /><circle cx="27" cy="15" r="4" /><path d="M5 32c1.5-6 5-9 9-9s7.5 3 9 9M22 31c1-4.5 3-7 6-7s5 2.5 6 7" /></svg>
+        <span><b>Malé skupiny</b>Cestujeme v komorním počtu, bez spěchu.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32 15 9l6 14 4-7 9 16Z" /><path d="M12 32c4-3 8-3 12 0" /></svg>
+        <span><b>Autorské itineráře</b>Ikonická místa i méně známé kouty.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 33S7 25 7 15.5A6.5 6.5 0 0 1 20 12a6.5 6.5 0 0 1 13 3.5C33 25 20 33 20 33Z" /></svg>
+        <span><b>Osobní péče</b>Od plánování až po návrat domů.</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="m24.5 15.5-3 6-6 3 3-6Z" /></svg>
+        <span><b>Znalost míst</b>14 let v Latinské Americe a ověřené místní kontakty.</span>
+      </li>
     </ul>
   </section>
 
   <section class="trips" aria-labelledby="trips-title">
     <div class="wrap">
-      <p class="label kicker">Aktuální nabídka</p>
-      <h2 class="display sec-title" id="trips-title">Poznávací zájezdy</h2>
+      <p class="label kicker">Poznávací zájezdy</p>
+      <h2 class="display sec-title" id="trips-title">Aktuální nabídka</h2>
     </div>
-    <ol class="rail" role="list">
-      {trips.map((trip, i) => (
+    <ol class="trip-grid wrap" role="list">
+      {trips.map((trip) => (
         <li>
-          <TripCard trip={trip} number={i + 1} />
+          <TripCard trip={trip} />
         </li>
       ))}
     </ol>
-    <p class="rail-hint wrap" aria-hidden="true">Posuňte do strany →</p>
   </section>
 
-  <DeparturesBoard limit={8} allLink />
+  <CtaBand
+    image={band}
+    alt="Štíty Fitz Roy v Patagonii při západu slunce"
+    label="Dovolená na míru"
+    title="Nevybrali jste si <br />ze zájezdů?"
+    text="Nevadí. Sestavíme vám dovolenou na míru – podle vašich přání, termínu a tempa, kamkoli po Latinské Americe."
+    primary={{ href: '/dovolena-na-miru', label: 'Dovolená na míru' }}
+  />
 
-  <Principles title="Jak poznáte cestu od ALMA Travel" />
+  <section class="intro section wrap">
+    <span class="route" aria-hidden="true"></span>
+    <p class="alma-word" lang="es"><span>alma</span></p>
+    <p class="alma-meaning">španělsky a portugalsky <em>duše</em></p>
+    <p class="statement">{site.description}</p>
+  </section>
 
-  <Founder />
+
+  <DeparturesBoard limit={4} allLink />
+
+  <Principles title="V čem jsou naše cesty jiné" withImages />
+
+
+  <section class="mosaic section wrap" aria-labelledby="mosaic-title">
+    <p class="label kicker">Inspirace</p>
+    <h2 class="display sec-title" id="mosaic-title">Místa, kam vás vezmeme</h2>
+    <div class="m-grid">
+      {mosaicRows.map((row) => (
+        <ul class="m-row" role="list">
+          {row.map((i) => {
+            const m = mosaic[i];
+            const ratio = m.image.width / m.image.height;
+            return (
+              <li style={`--r: ${ratio.toFixed(3)}`}>
+                <a href={m.href}>
+                  <Image src={m.image} alt={m.alt} widths={[600, 1000, 1600, 2400]} sizes={`(min-width: 900px) ${Math.round((ratio / row.reduce((t, j) => t + mosaic[j].image.width / mosaic[j].image.height, 0)) * 100)}vw, 100vw`} />
+                  <span class="m-place">{m.place}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+    </div>
+  </section>
 
   <section class="voices section wrap" aria-labelledby="voices-title">
     <p class="label kicker" id="voices-title">Co říkají naši klienti</p>
@@ -83,28 +160,21 @@ const [featured, ...others] = testimonials;
     </div>
   </section>
 
-  <CtaBand
-    image={band}
-    alt="Duhová hora Vinicunca v Peru"
-    label="Dovolená na míru"
-    title="Vaše cesta, <br />vaše tempo"
-    text="Napište nám – rádi se pobavíme o tom, co vás do Latinské Ameriky táhne."
-    primary={{ href: '/dovolena-na-miru', label: 'Začít plánovat' }}
-    secondary={{ href: whatsappHref('Dobrý den, chci se zeptat na cestu na míru do Latinské Ameriky.'), label: 'WhatsApp' }}
-  />
 </Base>
 
 <style>
+  /* "alma" intro: kept compact. */
   .intro {
     text-align: center;
+    padding: clamp(56px, 8vw, 96px) 0;
   }
 
   .route {
     position: relative;
     display: block;
     width: 1px;
-    height: 72px;
-    margin: 0 auto 36px;
+    height: 40px;
+    margin: 0 auto 28px;
     background: var(--clay-light);
   }
 
@@ -129,63 +199,123 @@ const [featured, ...others] = testimonials;
     background: var(--clay-light);
   }
 
-  .statement {
-    max-width: 30ch;
-    margin: 0 auto;
-    font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+  .alma-word {
     font-weight: 300;
-    line-height: 1.4;
+    letter-spacing: 0.04em;
+    font-size: clamp(4rem, 12vw, 7rem);
+    line-height: 0.9;
+    color: var(--ink);
   }
 
-  .pillars {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px 28px;
-    margin-top: 36px;
-    font-size: 0.75rem;
+  .alma-meaning {
+    margin: 10px 0 28px;
+    font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--clay-deep);
   }
 
-  .trips {
-    padding-bottom: var(--space);
+  .alma-meaning em {
+    font-style: normal;
   }
 
-  /* Phone: cards scroll sideways. Desktop: 3 columns. */
-  .rail {
+  .statement {
+    max-width: 40ch;
+    margin: 0 auto;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    font-weight: 300;
+    line-height: 1.4;
+  }
+
+  .usp {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .usp-list {
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 78%;
-    gap: 12px;
-    overflow-x: auto;
-    padding: 0 var(--gutter) 8px;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+    gap: 22px 32px;
+    margin: 0 auto;
+    padding: 34px 0;
   }
 
-  .rail li {
-    scroll-snap-align: start;
+  .usp li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
 
-  .rail-hint {
-    margin-top: 14px;
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+  .usp svg {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: var(--clay-light);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .usp span {
+    display: grid;
+    gap: 2px;
     color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .usp b {
+    color: var(--ink);
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .usp-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .usp-list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .trips {
+    padding: var(--space) 0;
+  }
+
+  .trip-grid {
+    display: grid;
+    gap: 24px;
+  }
+
+  @media (min-width: 700px) {
+    .trip-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .trip-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
   }
 
   .voices > .label {
     margin-bottom: 0;
   }
 
+  .voices {
+    text-align: center;
+  }
+
   .featured blockquote {
     max-width: 34ch;
-    margin-top: 28px;
+    margin: 28px auto 0;
     font-size: clamp(1.3rem, 3.4vw, 2rem);
     font-weight: 300;
     line-height: 1.45;
@@ -216,19 +346,76 @@ const [featured, ...others] = testimonials;
     }
   }
 
+
+  /* Justified rows: in each row the photos share one height and keep their own proportions. */
+  .m-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .m-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .m-row li {
+    position: relative;
+    flex: var(--r) 1 0;
+    min-width: min(100%, 300px);
+    aspect-ratio: var(--r);
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .m-row a {
+    display: block;
+    height: 100%;
+    color: #fff;
+  }
+
+  .m-row img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .m-row a:hover img {
+    transform: scale(1.04);
+  }
+
+  .m-row a::after {
+    content: '';
+    position: absolute;
+    inset: 55% 0 0;
+    background: linear-gradient(180deg, rgba(29, 43, 51, 0), rgba(29, 43, 51, 0.55));
+  }
+
+  .m-place {
+    position: absolute;
+    left: 18px;
+    bottom: 14px;
+    z-index: 1;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
   @media (min-width: 900px) {
-    .rail {
-      grid-auto-flow: row;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      width: min(100% - 2 * var(--gutter), var(--max));
-      margin-inline: auto;
-      padding: 0;
-      overflow: visible;
+    .m-grid,
+    .m-row {
+      gap: 16px;
     }
 
-    .rail-hint {
-      display: none;
+    .m-row {
+      flex-wrap: nowrap;
+    }
+
+    .m-row li {
+      min-width: 0;
     }
   }
 </style>

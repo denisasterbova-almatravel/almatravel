@@ -1,9 +1,13 @@
 // Cloudflare Worker "almatravel" (in Denisa's Cloudflare account) serves the built site from dist/.
 // Cloudflare builds on every push to main: `npm run build`, then `npx wrangler deploy`.
+// Other branches (pull requests) get a separate Preview: `npm run build`, then `npx wrangler preview`.
+// A Preview has its own address and never changes the live site.
 // The name must stay the same as the Worker in Cloudflare.
 {
   "name": "almatravel",
   "compatibility_date": "2026-11-01",
+  // Preview builds for pull requests (Cloudflare needs this block to build branches other than main).
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // /peru serves peru.html, /peru.html redirects to /peru (same addresses as the old site)

@@ -12,7 +12,7 @@ import type { Trip } from './types';
 export type { Trip, Departure } from './types';
 
 /** Every trip page that exists. */
-export const allTrips: Trip[] = [peru, altiplano, patagonie, brazilie, kolumbie, kostarika, nejlepsiZBrazilie];
+export const allTrips: Trip[] = [peru, altiplano, patagonie, nejlepsiZBrazilie, kolumbie, kostarika, brazilie];
 
 /** Trips shown in lists (homepage, Zájezdy, departures board). */
 export const trips: Trip[] = allTrips.filter((t) => t.listed);
@@ -31,3 +31,6 @@ export const departures = () =>
 /** 89900 -> "89 900 Kč" (with non-breaking spaces). */
 export const formatPrice = (czk: number) =>
   `${new Intl.NumberFormat('cs-CZ').format(czk).replace(/\s/g, ' ')} Kč`;
+
+/** Badge text for a departure's status. */
+export const statusLabel = { posledni: 'Poslední volná místa', vyprodano: 'Vyprodáno' } as const;

@@ -13,7 +13,7 @@ const { label, title, withImages = false } = Astro.props;
 
 <section class="principles section wrap" aria-labelledby="principles-title">
   {label && <p class="label kicker">{label}</p>}
-  <h2 class="display sec-title" id="principles-title">{title}</h2>
+  <h2 class="display sec-title" id="principles-title" set:html={title} />
   <ol role="list" class:list={{ 'with-images': withImages }}>
     {principles.map((p, i) => (
       <li>
@@ -35,6 +35,7 @@ const { label, title, withImages = false } = Astro.props;
   }
 
   li {
+    text-align: center;
     padding-top: 20px;
     border-top: 1px solid var(--ink);
   }
@@ -52,8 +53,8 @@ const { label, title, withImages = false } = Astro.props;
   }
 
   .num {
-    font-size: 0.875rem;
-    font-weight: 500;
+    font-size: 2.4rem;
+    line-height: 1;
     color: var(--clay-deep);
   }
 

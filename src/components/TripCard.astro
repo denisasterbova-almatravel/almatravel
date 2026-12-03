@@ -1,77 +1,150 @@
 ---
-// Tall photo card for one trip (homepage, Zájezdy, "Další zájezdy").
+// Trip card (homepage, Zájezdy, "Kam dál"): landscape photo with the country on a terracotta pill,
+// title, short description, length and price, and a dark button – the same layout as on almatravel.cz.
 import { Image } from 'astro:assets';
 import { formatPrice, upcoming, type Trip } from '../data/trips';
 
 interface Props {
   trip: Trip;
-  number?: number;
+  number?: number; // kept for older calls, not shown
   showDate?: boolean;
 }
 
-const { trip, number, showDate = false } = Astro.props;
+const { trip, showDate = false } = Astro.props;
 const next = upcoming(trip)[0];
 ---
 
 <a class="card" href={`/${trip.slug}`}>
-  <Image src={trip.image} alt={trip.imageAlt} widths={[400, 640, 900]} sizes="(min-width: 900px) 33vw, 78vw" />
+  <span class="card-photo">
+    <Image src={trip.image} alt={trip.imageAlt} widths={[480, 800, 1200]} sizes="(min-width: 1100px) 380px, (min-width: 700px) 46vw, 92vw" />
+    <span class="pill">{trip.name}</span>
+  </span>
   <span class="card-body">
-    <span class="label">
-      {number !== undefined && `${String(number).padStart(2, '0')} · `}{trip.name}
-    </span>
     <span class="card-title">{trip.title}</span>
+    <span class="card-text">{trip.teaser}</span>
+    {showDate && next && <span class="card-date">Nejbližší termín {next.label}</span>}
     <span class="card-meta">
-      {trip.days} dní · od {formatPrice(trip.price)}
+      <span>{trip.days} dní</span>
+      <b>od {formatPrice(trip.price)}</b>
     </span>
-    {showDate && next && <span class="card-meta">Nejbližší termín {next.label}</span>}
+    <span class="card-btn">Zobrazit zájezd <span aria-hidden="true">→</span></span>
   </span>
 </a>
 
 <style>
   .card {
-    position: relative;
-    display: block;
-    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     overflow: hidden;
-    color: #fff;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--ink);
     text-decoration: none;
-    background: var(--ink);
+    box-shadow: 0 1px 2px rgba(29, 43, 51, 0.04), 0 10px 30px rgba(29, 43, 51, 0.06);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
   }
 
-  .card :global(img) {
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 4px rgba(29, 43, 51, 0.05), 0 22px 44px rgba(29, 43, 51, 0.12);
+  }
+
+  .card-photo {
+    position: relative;
+    display: block;
+    aspect-ratio: 5 / 3;
+    overflow: hidden;
+    background: var(--sand-deep);
+  }
+
+  .card-photo :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s ease;
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(29, 43, 51, 0) 35%, rgba(29, 43, 51, 0.88) 100%);
-  }
-
-  .card:hover :global(img) {
+  .card:hover .card-photo :global(img) {
     transform: scale(1.05);
   }
 
-  .card-body {
+  .pill {
     position: absolute;
-    inset: auto 0 0;
-    z-index: 1;
-    display: grid;
-    gap: 8px;
-    padding: 24px;
+    top: 18px;
+    left: 18px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--clay-light);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+
+  .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 26px 28px;
   }
 
   .card-title {
-    font-size: 1.3rem;
-    line-height: 1.25;
+    font-size: clamp(1.3rem, 1.9vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .card-text {
+    color: var(--muted);
+    font-size: 0.975rem;
+    line-height: 1.6;
+  }
+
+  .card-date {
+    color: var(--clay-deep);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   .card-meta {
-    font-size: 0.875rem;
-    opacity: 0.88;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .card-meta b {
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .card-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: background-color 0.2s;
+  }
+
+  .card:hover .card-btn {
+    background: var(--clay);
   }
 </style>

@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { ideas, steps, services } from '../data/tailor-made';
 import { tailorTestimonials } from '../data/testimonials';
-import hero from '../assets/photos/kolumbie-cocora.jpg';
+import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
 ---
 
 <Base
@@ -15,26 +15,28 @@ import hero from '../assets/photos/kolumbie-cocora.jpg';
 >
   <PageHero
     image={hero}
-    alt="Údolí Cocora s voskovými palmami v Kolumbii"
-    label="Dovolená na míru"
+    alt="Štíty Fitz Roy v Patagonii při západu slunce, zrcadlící se v jezeře"
+    size="full"
+    center
+    oneLine
     title="Cesty s vaším rukopisem"
     text="Každou cestu stavíme od začátku — podle vašich přání, tempa a stylu, s oporou v našich zkušenostech a znalosti míst."
   >
     <div class="actions">
-      <a class="btn btn-clay" href="#poptavka">Ozvěte se nám</a>
+      <a class="btn btn-clay" href="#poptavka">Naplánovat cestu</a>
     </div>
   </PageHero>
 
   <section class="section wrap statement-wrap">
     <p class="label kicker">Cesty na míru</p>
     <p class="statement">
-      Věříme, že nejlepší cesty nevznikají z katalogu. Vznikají z pochopení toho, co opravdu hledáte.
+      Vy nám řeknete, o čem sníte. My z toho složíme cestu, která bude jen vaše.
     </p>
   </section>
 
   <section class="section wrap ideas" aria-labelledby="ideas-title">
     <p class="label kicker">Pro inspiraci</p>
-    <h2 class="display sec-title" id="ideas-title">Nápady na cesty, které vám zůstanou pod kůží</h2>
+    <h2 class="display sec-title" id="ideas-title">Cesty, o kterých budete ještě dlouho vyprávět</h2>
     <ul class="idea-grid" role="list">
       {ideas.map((idea) => (
         <li>
@@ -49,12 +51,15 @@ import hero from '../assets/photos/kolumbie-cocora.jpg';
   <section class="how section" aria-labelledby="how-title">
     <div class="wrap">
       <p class="label">Krok za krokem</p>
-      <h2 class="display sec-title" id="how-title">Jak funguje cestování na míru</h2>
+      <h2 class="display sec-title" id="how-title">Od první zprávy po návrat domů</h2>
       <ol class="steps" role="list">
         {steps.map((step, i) => (
           <li>
-            <span class="num">{i + 1}</span>
-            <p>{step}</p>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d={step.icon} /></svg>
+              <span class="step-no">{i + 1}</span>
+            </span>
+            <p>{step.text}</p>
           </li>
         ))}
       </ol>
@@ -83,7 +88,7 @@ import hero from '../assets/photos/kolumbie-cocora.jpg';
       <ol class="services" role="list">
         {services.map((s, i) => (
           <li>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <Image src={s.image} alt={s.alt} widths={[400, 800]} sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 92vw" />
             <h3>{s.title}</h3>
             <p class="muted">{s.text}</p>
           </li>
@@ -103,6 +108,14 @@ import hero from '../assets/photos/kolumbie-cocora.jpg';
 </Base>
 
 <style>
+  /* Everything centred (Denisa's wish). */
+  .idea-grid,
+  .quotes,
+  .services,
+  .how .label {
+    text-align: center;
+  }
+
   .statement-wrap {
     text-align: center;
   }
@@ -153,17 +166,48 @@ import hero from '../assets/photos/kolumbie-cocora.jpg';
   }
 
   .steps li {
-    padding-top: 18px;
-    border-top: 1px solid var(--line-light);
+    text-align: center;
   }
 
-  .steps .num {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 2.6rem;
-    font-weight: 200;
-    line-height: 1;
-    color: var(--clay-light);
+  .step-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border: 1px solid var(--line-light);
+    border-radius: 50%;
+  }
+
+  .step-icon svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: var(--clay-light);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .step-no {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--clay);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .steps p {
+    max-width: 28ch;
+    margin: 0 auto;
   }
 
   .quotes {
@@ -195,19 +239,15 @@ import hero from '../assets/photos/kolumbie-cocora.jpg';
     gap: 32px 32px;
   }
 
-  .services li {
-    padding-top: 18px;
-    border-top: 1px solid var(--ink);
-  }
-
-  .services .num {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--clay-deep);
+  .services :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 14px;
   }
 
   .services h3 {
-    margin: 8px 0 10px;
+    margin: 18px 0 8px;
     font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: 0.16em;

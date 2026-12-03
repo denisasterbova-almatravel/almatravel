@@ -1,96 +1,85 @@
 ---
+// Minimal centred footer: small logo, Kontakt link, socials, legal links. No e-mail, street address, phone or WhatsApp link (the round WhatsApp button covers that), no web credit.
 import Logo from './Logo.astro';
-import { site, phoneHref, whatsappHref } from '../data/site';
+import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="top">
-      <div class="brand">
-        <Logo class="footer-logo" />
-        <p>{site.tagline}. Autorské cesty po Latinské Americe.</p>
-      </div>
-      <div class="cols">
-        <div>
-          <h2 class="label">Kontakt</h2>
-          <ul role="list">
-            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-            <li><a href={phoneHref}>{site.phone}</a></li>
-            <li><a href={whatsappHref()}>WhatsApp</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="label">Sledujte nás</h2>
-          <ul role="list">
-            <li><a href={site.instagram} rel="noopener">Instagram</a></li>
-            <li><a href={site.facebook} rel="noopener">Facebook</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="label">Informace</h2>
-          <ul role="list">
-            <li><a href="/vseobecne-obchodni-podminky">Obchodní podmínky</a></li>
-            <li><a href="/gdpr">Ochrana osobních údajů</a></li>
-            <li><a href={site.docs.insurance}>Pojištění CK (PDF)</a></li>
-            <li><button type="button" class="link-btn" data-cookie-settings>Nastavení cookies</button></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="bottom">
-      <p>© {year} {site.company} · IČO {site.ico} · {site.address}</p>
-      <p>Web: <a href="https://melstudio.co/cs/">Mel Studio</a></p>
-    </div>
+    <Logo class="footer-logo" />
+    <p class="tagline">{site.tagline}</p>
+    <ul class="links main" role="list">
+      <li><a href="/kontakt">Kontakt</a></li>
+      <li><a href={site.instagram} rel="noopener">Instagram</a></li>
+      <li><a href={site.facebook} rel="noopener">Facebook</a></li>
+    </ul>
+    <ul class="links small" role="list">
+      <li><a href="/vseobecne-obchodni-podminky">Obchodní podmínky</a></li>
+      <li><a href="/gdpr">Ochrana osobních údajů</a></li>
+      <li><a href={site.docs.insurance}>Pojištění CK</a></li>
+      <li><button type="button" class="link-btn" data-cookie-settings>Cookies</button></li>
+    </ul>
+    <p class="copy">© {year} {site.company} · IČO {site.ico}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
     /* extra bottom space so the round WhatsApp button doesn't cover the last line */
-    padding: 72px 0 96px;
+    padding: 64px 0 88px;
     background: var(--ink);
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.9375rem;
+    text-align: center;
   }
 
-  .top {
-    display: grid;
-    gap: 48px;
-  }
-
-  .brand :global(.footer-logo) {
+  .site-footer :global(.footer-logo) {
     width: 150px;
+    margin-inline: auto;
     color: #fff;
-    margin-bottom: 20px;
   }
 
-  .brand p {
-    max-width: 30ch;
-  }
-
-  .cols {
-    display: grid;
-    gap: 32px;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  }
-
-  h2 {
-    margin-bottom: 14px;
+  .tagline {
+    margin-top: 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
     color: var(--clay-light);
   }
 
-  li + li {
-    margin-top: 6px;
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 28px;
   }
 
-  a {
-    text-decoration: none;
+  .main {
+    margin-top: 36px;
+  }
+
+  .small {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line-light);
+    font-size: 0.8125rem;
+  }
+
+  a,
+  .link-btn {
     color: #fff;
+    text-decoration: none;
+  }
+
+  .small a,
+  .small .link-btn {
+    color: rgba(255, 255, 255, 0.6);
   }
 
   a:hover,
   .link-btn:hover {
+    color: #fff;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -99,25 +88,12 @@ const year = new Date().getFullYear();
     padding: 0;
     border: 0;
     background: none;
-    color: #fff;
     font: inherit;
     cursor: pointer;
   }
 
-  .bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-top: 56px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line-light);
-    font-size: 0.8125rem;
-  }
-
-  @media (min-width: 900px) {
-    .top {
-      grid-template-columns: 1fr 1.6fr;
-    }
+  .copy {
+    margin-top: 16px;
+    font-size: 0.75rem;
   }
 </style>

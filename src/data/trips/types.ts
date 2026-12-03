@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro';
 export type Departure = {
   label: string; // shown on the site, e.g. "9.–24. 7. 2027"
   start: string; // first day, YYYY-MM-DD (hides the date once it has passed)
+  status?: 'posledni' | 'vyprodano'; // optional badge: "Poslední volná místa" / "Vyprodáno"
 };
 
 export type Trip = {
@@ -22,6 +23,7 @@ export type Trip = {
   imageAlt: string;
   hero: ImageMetadata; // big photo at the top of the trip page
   heroAlt: string;
+  heroTextLow?: boolean; // true = title at the bottom of the photo (when the sky has something important, e.g. Cristo Redentor)
   highlights: string[];
   program: { day: number; title: string; text: string }[];
   includesTitle: string;
