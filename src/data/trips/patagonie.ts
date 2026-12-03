@@ -3,7 +3,7 @@
 // Dates: `label` is what the site shows, `start` (YYYY-MM-DD) is used to hide past dates and sort departures.
 import type { Trip } from './types';
 import card from '../../assets/photos/patagonie-perito-moreno.jpg';
-import hero from '../../assets/photos/patagonie-fitz-roy.jpg';
+import hero from '../../assets/photos/patagonie-hero.jpg';
 
 const trip: Trip = {
   slug: "patagonie",
@@ -27,7 +27,8 @@ const trip: Trip = {
   image: card,
   imageAlt: "Ledovec Perito Moreno",
   hero,
-  heroAlt: "Štíty Fitz Roy nad patagonskou krajinou",
+  heroAlt: "Fitz Roy při západu slunce nad řekou v patagonské pampě",
+  heroTextLow: true,
   highlights: [
     "Buenos Aires — kosmopolitní metropole s tangem a San Telmem",
     "Ushuaia — nejjižnější město světa a Tierra del Fuego",

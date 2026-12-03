@@ -8,7 +8,7 @@ import gallery3 from '../../assets/photos/to-nejlepsi-z-brazilie/03-heibe-rio-13
 import gallery4 from '../../assets/photos/to-nejlepsi-z-brazilie/04-boipeba-bahia.jpg';
 import samba from '../../assets/photos/to-nejlepsi-z-brazilie/04-samba.jpg';
 import card from '../../assets/photos/brazilie-prales.jpg';
-import hero from '../../assets/photos/to-nejlepsi-z-brazilie/hero-heibe-rio-1303951-1920.jpg';
+import hero from '../../assets/photos/brazilie-prales-hero.jpg';
 
 const trip: Trip = {
   slug: "to-nejlepsi-z-brazilie",
@@ -31,8 +31,7 @@ const trip: Trip = {
   image: card,
   imageAlt: "Tropický prales v Brazílii z ptačí perspektivy",
   hero,
-  heroAlt: "Rio de Janeiro s Kristem Spasitelem nad mraky",
-  heroTextLow: true,
+  heroAlt: "Brazilský deštný prales z ptačí perspektivy",
   highlights: [
     "Rio de Janeiro — Kristus Spasitel, Cukrová homole, Copacabana",
     "Vodopády Iguaçu — zázrak přírody z obou stran",

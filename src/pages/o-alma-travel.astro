@@ -24,17 +24,19 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
   />
 
   <section class="section wrap who" aria-labelledby="who-title">
+    <div class="who-head">
+      <p class="label kicker">Kdo jsme</p>
+      <h2 class="display sec-title who-title" id="who-title">Butiková cestovní kancelář pro Latinskou Ameriku</h2>
+    </div>
     <div class="who-photo">
       <Image
         src={woman}
         alt="Usměvavá žena v klobouku a pestrobarevném šátku v peruánských Andách"
-        widths={[400, 612]}
-        sizes="380px"
+        widths={[420, 612]}
+        sizes="420px"
       />
     </div>
     <div class="prose muted">
-      <p class="label kicker">Kdo jsme</p>
-      <h2 class="display sec-title who-title" id="who-title">Butiková cestovní kancelář pro Latinskou Ameriku</h2>
       <p>
         Alma Travel je specializovaná cestovní kancelář zaměřená na Latinskou Ameriku. Připravujeme autorské poznávací
         zájezdy v malých skupinách i individuální cesty na míru. Každý itinerář sestavujeme s osobní znalostí destinací,
@@ -83,8 +85,8 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
     overflow: hidden;
     border-radius: 18px;
     width: 100%;
-    max-width: 380px;
-    aspect-ratio: 4 / 5;
+    max-width: 420px;
+    aspect-ratio: 3 / 2; /* the photo's own shape: no crop, no enlarging */
     background: var(--sand-deep);
   }
 
@@ -92,7 +94,6 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 55% 50%;
   }
 
   .who .kicker,
@@ -109,10 +110,24 @@ import band from '../assets/photos/patagonie-fitz-roy.jpg';
     text-align: center;
   }
 
+  .who-head {
+    text-align: center;
+  }
+
+  .who-head .who-title {
+    margin-bottom: 8px;
+  }
+
   @media (min-width: 760px) {
+    /* title centred over the whole section, then photo and text side by side, centred on each other */
     .who {
-      grid-template-columns: minmax(240px, 380px) 1fr;
-      gap: clamp(40px, 6vw, 88px);
+      grid-template-columns: minmax(240px, 420px) 1fr;
+      column-gap: clamp(40px, 6vw, 88px);
+      row-gap: 40px;
+    }
+
+    .who-head {
+      grid-column: 1 / -1;
     }
   }
 </style>
