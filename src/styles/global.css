@@ -179,11 +179,15 @@ ol[role='list'] {
 
 .btn-clay {
   background: var(--clay);
+  border-color: var(--clay);
   color: #fff;
 }
 
-.btn-clay:hover {
-  background: var(--clay-deep);
+/* Hover: colours swap (white button, terracotta text) so the change is clearly visible. */
+.btn-clay:hover,
+.btn-clay:focus-visible {
+  background: #fff;
+  color: var(--clay);
 }
 
 .btn-line {
