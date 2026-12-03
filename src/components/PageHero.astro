@@ -113,10 +113,11 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     padding-bottom: 25svh;
   }
 
-  /* computer: shorter banner, the whole mountains stay, the foreground is cut off */
+  /* computer: height follows the photo width (3:2), so it always ends just above the guanaco */
   @media (min-width: 900px) {
     .page-hero.mid {
-      min-height: 80svh;
+      min-height: 0;
+      height: 49vw;
     }
 
     .mid .hero-content {
