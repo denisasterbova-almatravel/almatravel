@@ -12,6 +12,7 @@ import gallery7 from '../../assets/photos/peru/07-machu-picchu.jpg';
 import gallery8 from '../../assets/photos/peru/08-dsc-3139.jpg';
 import gallery9 from '../../assets/photos/peru/09-inca-woman-peru.jpg';
 import card from '../../assets/photos/peru-machu-picchu.jpg';
+import cta from '../../assets/photos/cta/peru.jpg';
 import hero from '../../assets/photos/peru-machu-picchu.jpg';
 
 const trip: Trip = {
@@ -38,6 +39,9 @@ const trip: Trip = {
   imageAlt: "Machu Picchu mezi horskými vrcholy",
   hero,
   heroAlt: "Machu Picchu v ranním světle mezi horami",
+  cta,
+  ctaAlt: "Ženy v tradičních krojích na incké zdi v Peru",
+  ctaPosition: "50% 0%",
   highlights: [
     "Peruánské „Galápag“ — ostrovy Ballestas",
     "Plavba po posvátném jezeru Titicaca",

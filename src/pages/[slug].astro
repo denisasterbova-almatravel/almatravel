@@ -46,6 +46,7 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 const sections = [
   { id: 'program', label: 'Program' },
   { id: 'terminy', label: 'Termíny a ceny' },
+  ...(trip.gallery.length ? [{ id: 'galerie', label: 'Galerie' }] : []),
   { id: 'info', label: 'Info k zájezdu' },
 ];
 ---
@@ -167,6 +168,28 @@ const sections = [
     </div>
   </section>
 
+  {
+    trip.gallery.length > 0 && (
+      <section id="galerie" role="tabpanel" aria-labelledby="tab-galerie" data-panel class="section wrap">
+        <p class="label kicker">Fotografie</p>
+        <h2 class="display sec-title">Galerie</h2>
+        <div class="gallery">
+          {trip.gallery.map((g) => (
+            <figure>
+              <Image
+                src={g.image}
+                alt={g.alt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw"
+              />
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
   <section id="info" role="tabpanel" aria-labelledby="tab-info" data-panel class="info section">
     <div class="wrap narrow">
       <p class="label kicker">Info k zájezdu</p>
@@ -188,39 +211,34 @@ const sections = [
 
   </div>
 
-  {
-    trip.gallery.length > 0 && (
-      <section id="galerie" class="section wrap gallery-sec">
-        <p class="label kicker">Fotografie</p>
-        <h2 class="display sec-title">Galerie</h2>
-        <div class="gallery">
-          {trip.gallery.map((g) => (
-            <figure>
-              <Image
-                src={g.image}
-                alt={g.alt}
-                widths={[480, 800, 1200]}
-                sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw"
-              />
-              <figcaption>{g.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )
-  }
+  <section class="wait" id="poptavka-pruh">
+    <Image
+      class="wait-img"
+      src={trip.cta ?? trip.hero}
+      alt={trip.ctaAlt ?? trip.heroAlt}
+      widths={[640, 1024, 1600, 2400]}
+      sizes="100vw"
+      style={`object-position: ${trip.ctaPosition ?? '50% 50%'}`}
+    />
+    <div class="wait-content wrap">
+      <h2 class="display">{trip.name} čeká</h2>
+      <a class="btn btn-clay" href="#poptavka">Nezávazná poptávka</a>
+    </div>
+  </section>
 
-  <section id="poptavka" class="section wrap inquiry">
-    <div>
+  <div class="modal" id="poptavka" role="dialog" aria-modal="true" aria-labelledby="poptavka-title">
+    <a class="modal-backdrop" href="#poptavka-pruh" aria-label="Zavřít" tabindex="-1"></a>
+    <div class="modal-box">
+      <a class="modal-close" href="#poptavka-pruh" aria-label="Zavřít">×</a>
       <p class="label kicker">Nezávazná poptávka</p>
-      <h2 class="display sec-title">{trip.name} čeká</h2>
-      <p class="muted">
+      <h2 class="display modal-title" id="poptavka-title">{trip.name} čeká</h2>
+      <p class="muted modal-text">
         Vyplňte formulář a ozveme se vám s podrobnostmi. Raději píšete?{' '}
         <a href={whatsappHref(`Dobrý den, mám zájem o zájezd ${trip.name}.`)}>Napište nám na WhatsApp</a>.
       </p>
+      <InquiryForm kind="trip" trip={trip} />
     </div>
-    <InquiryForm kind="trip" trip={trip} />
-  </section>
+  </div>
 
   {
     others.length > 0 && (
@@ -242,6 +260,11 @@ const sections = [
 </Base>
 
 <script>
+  // Inquiry window: opened by any link to #poptavka (CSS :target), Escape closes it.
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && location.hash === '#poptavka') location.hash = 'poptavka-pruh';
+  });
+
   // Tabs: show one part of the trip at a time. Without JavaScript all parts stay visible.
   const root = document.querySelector<HTMLElement>('[data-tabs]');
   if (root) {
@@ -637,12 +660,100 @@ const sections = [
   }
 
   /* Inquiry */
-  .inquiry {
+
+  /* "Peru čeká" band: her photo, title and one button (like her Webflow page) */
+  .wait {
+    position: relative;
     display: grid;
-    gap: 32px;
+    place-items: center;
+    min-height: clamp(340px, 50svh, 520px);
+    color: #fff;
+    background: var(--ink);
   }
 
-  .inquiry a {
+  .wait :global(.wait-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .wait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .wait-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .wait h2 {
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+  }
+
+  /* inquiry form in a window */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal:target {
+    display: flex;
+  }
+
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 30, 36, 0.6);
+  }
+
+  .modal-box {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: calc(100svh - 32px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(28px, 4vw, 48px);
+    background: var(--sand, #f6f2ec);
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .modal-title {
+    margin-top: 8px;
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .modal-text {
+    margin: 12px auto 24px;
+  }
+
+  .modal-text a {
     color: var(--clay-deep);
   }
 
@@ -696,9 +807,5 @@ const sections = [
       flex-basis: calc((100% - 40px) / 3);
     }
 
-    .inquiry {
-      grid-template-columns: 0.8fr 1.2fr;
-      gap: 80px;
-    }
   }
 </style>

@@ -23,6 +23,9 @@ export type Trip = {
   imageAlt: string;
   hero: ImageMetadata; // big photo at the top of the trip page
   heroAlt: string;
+  cta?: ImageMetadata; // photo of the "… čeká" band above the inquiry (same as her Webflow page)
+  ctaAlt?: string;
+  ctaPosition?: string; // CSS object-position
   heroTextLow?: boolean; // true = title at the bottom of the photo (when the sky has something important, e.g. Cristo Redentor)
   highlights: string[];
   program: { day: number; title: string; text: string }[];

@@ -10,6 +10,7 @@ import gallery5 from '../../assets/photos/kolumbie/05-tjjebanez-colombia-1016867
 import gallery6 from '../../assets/photos/kolumbie/06-makalu-colombia-3529275.jpg';
 import gallery7 from '../../assets/photos/kolumbie/07-cartagena.jpg';
 import card from '../../assets/photos/kolumbie-palenquera.jpg';
+import cta from '../../assets/photos/cta/kolumbie.jpg';
 import hero from '../../assets/photos/kolumbie-cocora.jpg';
 
 const trip: Trip = {
@@ -34,6 +35,9 @@ const trip: Trip = {
   imageAlt: "Prodavačka ovoce v barevných šatech v Cartageně",
   hero,
   heroAlt: "Údolí Cocora s voskovými palmami",
+  cta,
+  ctaAlt: "Ostrůvek v tyrkysovém Karibském moři",
+  ctaPosition: "50% 50%",
   highlights: [
     "Bogota, lanovka Monserrate a zlaté muzeum",
     "Solná katedrála Zipaquirá a národní park",
