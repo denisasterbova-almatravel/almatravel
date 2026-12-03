@@ -110,6 +110,7 @@ const [featured, ...others] = testimonials;
 
   <section class="intro section wrap">
     <span class="route" aria-hidden="true"></span>
+    <p class="alma-ipa" aria-hidden="true">[ ˈal · ma ]</p>
     <p class="alma-word" lang="es"><span>alma</span></p>
     <p class="alma-meaning">španělsky a portugalsky <em>duše</em></p>
     <p class="statement">{site.description}</p>
@@ -205,6 +206,15 @@ const [featured, ...others] = testimonials;
     font-size: clamp(4rem, 12vw, 7rem);
     line-height: 0.9;
     color: var(--ink);
+  }
+
+  .alma-ipa {
+    margin-bottom: 14px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
   }
 
   .alma-meaning {
@@ -390,7 +400,7 @@ const [featured, ...others] = testimonials;
     content: '';
     position: absolute;
     inset: 55% 0 0;
-    background: linear-gradient(180deg, rgba(29, 43, 51, 0), rgba(29, 43, 51, 0.55));
+    background: linear-gradient(180deg, rgba(28, 50, 66, 0), rgba(28, 50, 66, 0.55));
   }
 
   .m-place {
