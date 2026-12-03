@@ -1,99 +1,150 @@
 ---
-// Minimal centred footer: small logo, Kontakt link, socials, legal links. No e-mail, street address, phone or WhatsApp link (the round WhatsApp button covers that), no web credit.
-import Logo from './Logo.astro';
+// Minimal one-line footer (her wish 2026-12-03): left = Instagram, Facebook and Kontakt (icon + label), right = legal links and ©.
+// No IČO and no Cookies link here (her wish); cookie settings are on the GDPR page (section 9).
+// No e-mail, street address, phone or WhatsApp link (the round WhatsApp button covers that), no web credit.
 import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="wrap">
-    <Logo class="footer-logo" />
-    <p class="tagline">{site.tagline}</p>
-    <ul class="links main" role="list">
-      <li><a href="/kontakt">Kontakt</a></li>
-      <li><a href={site.instagram} rel="noopener">Instagram</a></li>
-      <li><a href={site.facebook} rel="noopener">Facebook</a></li>
+  <div class="bar">
+    <ul class="social" role="list">
+      <li>
+        <a href={site.instagram} rel="noopener" class="tile" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.4" cy="6.6" r="1.1" class="dot" /></svg>
+        </a>
+      </li>
+      <li>
+        <a href={site.facebook} rel="noopener" class="tile" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z" /></svg>
+        </a>
+      </li>
+      <li>
+        <a href="/kontakt" class="contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>
+          <span>Kontakt</span>
+        </a>
+      </li>
     </ul>
-    <ul class="links small" role="list">
-      <li><a href="/vseobecne-obchodni-podminky">Obchodní podmínky</a></li>
+    <ul class="legal" role="list">
       <li><a href="/gdpr">Ochrana osobních údajů</a></li>
+      <li><a href="/vseobecne-obchodni-podminky">Obchodní podmínky</a></li>
       <li><a href={site.docs.insurance}>Pojištění CK</a></li>
-      <li><button type="button" class="link-btn" data-cookie-settings>Cookies</button></li>
+      <li class="copy">© {year} {site.company}</li>
     </ul>
-    <p class="copy">© {year} {site.company} · IČO {site.ico}</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    /* extra bottom space so the round WhatsApp button doesn't cover the last line */
-    padding: 64px 0 88px;
+    /* extra bottom space on phones so the round WhatsApp button doesn't cover the last line */
+    padding: 30px 0 88px;
     background: var(--ink);
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.92);
     font-size: 0.9375rem;
+  }
+
+  .bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding-inline: clamp(16px, 4.7vw, 96px);
     text-align: center;
   }
 
-  .site-footer :global(.footer-logo) {
-    width: 150px;
-    margin-inline: auto;
-    color: #fff;
+  .social a.contact {
+    margin-left: 22px;
   }
 
-  .tagline {
-    margin-top: 14px;
-    font-size: 0.75rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+  .social,
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px 32px;
+  }
+
+  .social {
+    gap: 10px;
+  }
+
+  .social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.0625rem;
+  }
+
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  svg .dot {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .social a:hover {
     color: var(--clay-light);
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
+  /* Instagram and Facebook as terracotta squares, like on her old site */
+  .social a.tile {
     justify-content: center;
-    gap: 8px 28px;
-  }
-
-  .main {
-    margin-top: 36px;
-  }
-
-  .small {
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--line-light);
-    font-size: 0.8125rem;
-  }
-
-  a,
-  .link-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 4px;
+    background: var(--clay);
     color: #fff;
+    transition: background 0.2s;
+  }
+
+  .social a.tile:hover {
+    background: var(--clay-light);
+    color: #fff;
+  }
+
+  svg .fill {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  .legal a {
+    color: rgba(255, 255, 255, 0.92);
     text-decoration: none;
   }
 
-  .small a,
-  .small .link-btn {
-    color: rgba(255, 255, 255, 0.6);
-  }
-
-  a:hover,
-  .link-btn:hover {
+  .legal a:hover {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
-  .link-btn {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    cursor: pointer;
-  }
+  @media (min-width: 900px) {
+    .site-footer {
+      padding: 30px 0;
+    }
 
-  .copy {
-    margin-top: 16px;
-    font-size: 0.75rem;
+    .bar {
+      flex-direction: row;
+      justify-content: space-between;
+      /* keep the right side clear of the round WhatsApp button */
+      padding-right: calc(clamp(40px, 4.7vw, 96px) + 64px);
+      text-align: left;
+    }
+
+    .legal {
+      justify-content: flex-end;
+    }
   }
 </style>
