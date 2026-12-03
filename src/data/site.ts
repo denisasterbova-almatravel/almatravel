@@ -27,7 +27,7 @@ export const site = {
   },
   // Web3Forms access key for all forms (free, web3forms.com). Messages go to the email the key was made for.
   // Empty = forms show "write to us by email/WhatsApp" instead of sending.
-  web3formsKey: '',
+  web3formsKey: '1c3f3d64-750d-4983-add5-5ac88fb19a81',
   // false while the site is being built: search engines are asked not to index it.
   // Switch to true on launch day (together with robots.txt).
   indexable: false,
