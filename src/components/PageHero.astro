@@ -173,6 +173,13 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     letter-spacing: -0.02em;
   }
 
+  /* On computers keep the same proportion as on a wide monitor (about 7% of the width). */
+  @media (min-width: 900px) {
+    .one-line h1 {
+      font-size: min(7.2vw, 7.5rem);
+    }
+  }
+
   .hero-text {
     max-width: 46ch;
     margin-top: 18px;
