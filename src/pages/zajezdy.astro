@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import UspBar from '../components/UspBar.astro';
 import TripCard from '../components/TripCard.astro';
 import DeparturesBoard from '../components/DeparturesBoard.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -24,6 +25,13 @@ import band from '../assets/photos/argentina-barevne-skaly.jpg';
     label="Poznávací zájezdy v malých skupinách"
     title="Latinská Amerika. <br />Zblízka a opravdově."
   />
+
+  <UspBar label="Proč jet s námi na zájezd" items={[
+      { icon: '<circle cx="14" cy="14" r="5" /><circle cx="27" cy="15" r="4" /><path d="M5 32c1.5-6 5-9 9-9s7.5 3 9 9M22 31c1-4.5 3-7 6-7s5 2.5 6 7" />', title: 'Malé skupiny', text: 'Komorní skupina, cestujeme v klidu a bez spěchu.' },
+      { icon: '<circle cx="20" cy="13" r="5" /><path d="M10 33c1-7 5-11 10-11s9 4 10 11" /><path d="M30 8h6v5h-3l-3 2Z" />', title: 'Český průvodce', text: 'Česky mluvící průvodce po celou dobu cesty.' },
+      { icon: '<circle cx="11" cy="29" r="3" /><circle cx="29" cy="11" r="3" /><path d="M14 29h8a5 5 0 0 0 0-10h-4a5 5 0 0 1 0-10h8" />', title: 'Promyšlená trasa', text: 'Ikonická místa i méně známé kouty.' },
+      { icon: '<rect x="7" y="10" width="26" height="23" rx="3" /><path d="M7 17h26M14 6v7M26 6v7M15 25l3 3 7-7" />', title: 'Pevné termíny', text: 'Vyberete si termín, o zbytek se postaráme.' },
+    ]} />
 
   <section class="section wrap" aria-labelledby="list-title">
     <p class="label kicker">Aktuální nabídka</p>
