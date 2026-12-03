@@ -12,21 +12,29 @@ import { testimonials } from '../data/testimonials';
 import hero from '../assets/photos/bolivie-laguna-plamenaci.jpg';
 import band from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
 import { Image } from 'astro:assets';
-import mPatagonie from '../assets/photos/patagonie-fitz-roy.jpg';
-import mTiticaca from '../assets/photos/peru/05-titicaca.jpg';
-import mBrazilie from '../assets/photos/to-nejlepsi-z-brazilie/01-adobestock-522536806.jpg';
-import mCartagena from '../assets/photos/kolumbie/07-cartagena.jpg';
-import mKostarika from '../assets/photos/kostarika-sopka.jpg';
-import mParacas from '../assets/photos/peru/01-paracas-peru.jpg';
+import mPatagonie from '../assets/photos/mozaika/patagonie-guanako.jpg';
+import mPeruZeny from '../assets/photos/mozaika/peru-zeny-na-zdi.jpg';
+import mLamy from '../assets/photos/mozaika/peru-lamy-v-horach.jpg';
+import mKostarika from '../assets/photos/mozaika/kostarika-arenal.jpg';
+import mCocora from '../assets/photos/mozaika/kolumbie-cocora.jpg';
+import mLencois from '../assets/photos/mozaika/brazilie-lencois.jpg';
+import mIguacu from '../assets/photos/mozaika/brazilie-iguacu.jpg';
+import mCusco from '../assets/photos/mozaika/peru-cusco.jpg';
+import mPalenquera from '../assets/photos/mozaika/kolumbie-palenquera.jpg';
+import mAry from '../assets/photos/mozaika/amazonie-ary.jpg';
 
-// "Místa, kam vás vezmeme" – photo mosaic, each photo opens its trip.
+// "Místa, kam vás vezmeme" – photo mosaic (photos chosen by Denisa), each photo opens its trip.
 const mosaic = [
-  { image: mPatagonie, alt: 'Štíty Fitz Roy v Patagonii', place: 'Patagonie', href: '/patagonie' },
-  { image: mTiticaca, alt: 'Jezero Titicaca v Peru', place: 'Titicaca, Peru', href: '/peru' },
-  { image: mBrazilie, alt: 'Brazilská krajina', place: 'Brazílie', href: '/to-nejlepsi-z-brazilie' },
-  { image: mCartagena, alt: 'Barevné uličky Cartageny', place: 'Cartagena, Kolumbie', href: '/kolumbie' },
-  { image: mParacas, alt: 'Pobřeží Paracas v Peru', place: 'Paracas, Peru', href: '/peru' },
-  { image: mKostarika, alt: 'Sopka v Kostarice', place: 'Kostarika', href: '/kostarika' },
+  { image: mPatagonie, alt: 'Guanako na cestě pod štíty Torres del Paine v Patagonii', place: 'Patagonie', href: '/patagonie' },
+  { image: mPeruZeny, alt: 'Ženy v pestrobarevných pončech sedí na incké zdi v Peru', place: 'Peru', href: '/peru' },
+  { image: mLamy, alt: 'Dvě lamy na horském hřebeni v peruánských Andách', place: 'Andy, Peru', href: '/peru' },
+  { image: mKostarika, alt: 'Sopka Arenal nad deštným pralesem při západu slunce', place: 'Kostarika', href: '/kostarika' },
+  { image: mCocora, alt: 'Voskové palmy v údolí Cocora v Kolumbii', place: 'Údolí Cocora, Kolumbie', href: '/kolumbie' },
+  { image: mLencois, alt: 'Bílé duny a laguny Lençóis Maranhenses v Brazílii', place: 'Lençóis Maranhenses, Brazílie', href: '/dovolena-na-miru' },
+  { image: mIguacu, alt: 'Vodopády Iguaçu s vyhlídkovou lávkou', place: 'Iguaçu, Brazílie', href: '/to-nejlepsi-z-brazilie' },
+  { image: mCusco, alt: 'Ranní Cusco s katedrálou a horami v mracích', place: 'Cusco, Peru', href: '/peru' },
+  { image: mPalenquera, alt: 'Palenquera s ovocem na hlavě v Cartageně', place: 'Cartagena, Kolumbie', href: '/kolumbie' },
+  { image: mAry, alt: 'Hejno barevných ar nad amazonským pralesem', place: 'Amazonie', href: '/to-nejlepsi-z-brazilie' },
 ];
 
 const [featured, ...others] = testimonials;
@@ -117,7 +125,7 @@ const [featured, ...others] = testimonials;
       {mosaic.map((m, i) => (
         <li class={`m-${i + 1}`}>
           <a href={m.href}>
-            <Image src={m.image} alt={m.alt} widths={[480, 900, 1400]} sizes={i === 0 ? '(min-width: 900px) 60vw, 100vw' : i === 5 ? '100vw' : '(min-width: 900px) 30vw, 50vw'} />
+            <Image src={m.image} alt={m.alt} widths={[600, 1000, 1600, 2400]} sizes={[0, 5, 7].includes(i) ? '(min-width: 900px) 60vw, 100vw' : i === 6 ? '(min-width: 900px) 40vw, 100vw' : '(min-width: 900px) 30vw, 50vw'} />
             <span class="m-place">{m.place}</span>
           </a>
         </li>
@@ -325,8 +333,8 @@ const [featured, ...others] = testimonials;
   .m-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 180px;
-    gap: 12px;
+    grid-auto-rows: 200px;
+    gap: 10px;
     margin-top: 40px;
   }
 
@@ -341,7 +349,9 @@ const [featured, ...others] = testimonials;
     grid-row: span 2;
   }
 
-  .m-grid .m-6 {
+  .m-grid .m-6,
+  .m-grid .m-7,
+  .m-grid .m-8 {
     grid-column: 1 / -1;
   }
 
@@ -383,13 +393,25 @@ const [featured, ...others] = testimonials;
   @media (min-width: 900px) {
     .m-grid {
       grid-template-columns: 2fr 1fr 1fr;
-      grid-auto-rows: 240px;
+      grid-auto-rows: 300px;
       gap: 16px;
     }
 
     .m-grid .m-1 {
       grid-column: 1;
       grid-row: span 2;
+    }
+
+    .m-grid .m-6 {
+      grid-column: 1;
+    }
+
+    .m-grid .m-7 {
+      grid-column: 2 / -1;
+    }
+
+    .m-grid .m-8 {
+      grid-column: 1;
     }
 
 

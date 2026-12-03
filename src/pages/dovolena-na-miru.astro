@@ -30,7 +30,7 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
   <section class="section wrap statement-wrap">
     <p class="label kicker">Cesty na míru</p>
     <p class="statement">
-      Věříme, že nejlepší cesty nevznikají z katalogu. Vznikají z pochopení toho, co opravdu hledáte.
+      Vy nám řeknete, o čem sníte. My z toho složíme cestu, která bude jen vaše.
     </p>
   </section>
 
@@ -55,8 +55,11 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
       <ol class="steps" role="list">
         {steps.map((step, i) => (
           <li>
-            <span class="num">{i + 1}</span>
-            <p>{step}</p>
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d={step.icon} /></svg>
+              <span class="step-no">{i + 1}</span>
+            </span>
+            <p>{step.text}</p>
           </li>
         ))}
       </ol>
@@ -85,7 +88,7 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
       <ol class="services" role="list">
         {services.map((s, i) => (
           <li>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <Image src={s.image} alt={s.alt} widths={[400, 800]} sizes="(min-width: 1000px) 33vw, (min-width: 700px) 50vw, 92vw" />
             <h3>{s.title}</h3>
             <p class="muted">{s.text}</p>
           </li>
@@ -155,17 +158,48 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
   }
 
   .steps li {
-    padding-top: 18px;
-    border-top: 1px solid var(--line-light);
+    text-align: center;
   }
 
-  .steps .num {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 2.6rem;
-    font-weight: 200;
-    line-height: 1;
-    color: var(--clay-light);
+  .step-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 18px;
+    border: 1px solid var(--line-light);
+    border-radius: 50%;
+  }
+
+  .step-icon svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: var(--clay-light);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .step-no {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--clay);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .steps p {
+    max-width: 28ch;
+    margin: 0 auto;
   }
 
   .quotes {
@@ -197,19 +231,15 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
     gap: 32px 32px;
   }
 
-  .services li {
-    padding-top: 18px;
-    border-top: 1px solid var(--ink);
-  }
-
-  .services .num {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--clay-deep);
+  .services :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 14px;
   }
 
   .services h3 {
-    margin: 8px 0 10px;
+    margin: 18px 0 8px;
     font-size: 0.9375rem;
     font-weight: 500;
     letter-spacing: 0.16em;
