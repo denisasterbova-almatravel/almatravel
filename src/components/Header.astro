@@ -137,8 +137,11 @@ const path = Astro.url.pathname;
   }
 
   @media (min-width: 900px) {
+    /* On wide screens the header uses the full width: logo near the left edge, a little air above it. */
     .bar {
+      width: min(100% - 2 * var(--gutter), 1640px);
       min-height: 132px;
+      padding-top: 16px;
     }
 
     .menu-btn {
