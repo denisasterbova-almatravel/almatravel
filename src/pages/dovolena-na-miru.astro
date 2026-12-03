@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import UspBar from '../components/UspBar.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { ideas, steps, services } from '../data/tailor-made';
 import { tailorTestimonials } from '../data/testimonials';
@@ -27,6 +28,13 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
       <a class="btn btn-clay" href="#poptavka">Naplánovat cestu</a>
     </div>
   </PageHero>
+
+  <UspBar label="Co dostanete s dovolenou na míru" items={[
+      { icon: '<path d="M8 32l3-9L26 8l6 6-15 15Z" /><path d="M23 11l6 6M8 32l9-3" />', title: 'Přesně podle vás', text: 'Trasa podle vašich přání, tempa a rozpočtu.' },
+      { icon: '<path d="M7 9h26v17H17l-7 6v-6H7Z" /><path d="M13 16h14M13 21h9" />', title: 'Osobní konzultace', text: 'Cestu ladíme spolu, krok za krokem.' },
+      { icon: '<path d="M20 34s-10-9-10-17a10 10 0 0 1 20 0c0 8-10 17-10 17Z" /><circle cx="20" cy="17" r="3.5" />', title: 'Místní kontakty', text: 'Ověření partneři a průvodci přímo na místě.' },
+      { icon: '<path d="M20 33S7 25 7 15.5A6.5 6.5 0 0 1 20 12a6.5 6.5 0 0 1 13 3.5C33 25 20 33 20 33Z" />', title: 'Péče na celé cestě', text: 'Od plánování až po návrat domů.' },
+    ]} />
 
   <section class="section wrap statement-wrap">
     <p class="label kicker">Cesty na míru</p>

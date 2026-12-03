@@ -1,0 +1,81 @@
+---
+// White bar with 4 icon features under a page banner (same look as on the homepage).
+interface Item {
+  icon: string; // inner SVG markup, drawn in a 40×40 box with thin terracotta lines
+  title: string;
+  text: string;
+}
+interface Props {
+  items: Item[];
+  label: string;
+}
+const { items, label } = Astro.props;
+---
+
+<section class="usp" aria-label={label}>
+  <ul class="usp-list wrap" role="list">
+    {items.map((it) => (
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true" set:html={it.icon} />
+        <span><b>{it.title}</b>{it.text}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .usp {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .usp-list {
+    display: grid;
+    gap: 22px 32px;
+    margin: 0 auto;
+    padding: 34px 0;
+  }
+
+  .usp li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .usp svg {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    fill: none;
+    stroke: var(--clay-light);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .usp span {
+    display: grid;
+    gap: 2px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .usp b {
+    color: var(--ink);
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .usp-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .usp-list {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
