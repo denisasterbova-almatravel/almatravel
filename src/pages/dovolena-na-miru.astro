@@ -114,23 +114,46 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
     padding-top: calc(var(--space) * 0.55);
   }
 
+  /* Idea cards like her Webflow site: white rounded card, photo on top, terracotta pill title. */
   .idea-grid {
     display: grid;
-    gap: 36px 20px;
+    gap: 24px;
+  }
+
+  .idea-grid li {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(28, 50, 66, 0.04), 0 8px 24px rgba(28, 50, 66, 0.06);
+    padding-bottom: 26px;
   }
 
   .idea-grid :global(img) {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
   }
 
   .idea-grid h3 {
-    margin: 16px 0 6px;
-    font-size: 0.9375rem;
+    align-self: center;
+    margin: 22px 20px 12px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(209, 122, 91, 0.14);
+    color: var(--clay-deep);
+    font-size: 0.78rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
+  }
+
+  .idea-grid p {
+    margin: 0 24px;
+    color: var(--ink);
+    font-size: 1.05rem;
+    line-height: 1.5;
   }
 
   .how {
