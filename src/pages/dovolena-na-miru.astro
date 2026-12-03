@@ -36,13 +36,6 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
       { icon: '<path d="M20 33S7 25 7 15.5A6.5 6.5 0 0 1 20 12a6.5 6.5 0 0 1 13 3.5C33 25 20 33 20 33Z" />', title: 'Péče na celé cestě', text: 'Od plánování až po návrat domů.' },
     ]} />
 
-  <section class="section wrap statement-wrap">
-    <p class="label kicker">Cesty na míru</p>
-    <p class="statement">
-      Každá cesta začíná snem. Ten váš proměníme ve skutečnost.
-    </p>
-  </section>
-
   <section class="section wrap ideas" aria-labelledby="ideas-title">
     <p class="label kicker">Pro inspiraci</p>
     <h2 class="display sec-title" id="ideas-title">Cesty, o kterých budete ještě dlouho vyprávět</h2>
@@ -115,20 +108,10 @@ import hero from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
     text-align: center;
   }
 
-  .statement-wrap {
-    text-align: center;
-  }
 
-  .statement {
-    max-width: 30ch;
-    margin: 16px auto 0;
-    font-size: clamp(1.4rem, 3.6vw, 2.3rem);
-    font-weight: 300;
-    line-height: 1.4;
-  }
 
   .ideas {
-    padding-top: 0;
+    padding-top: calc(var(--space) * 0.55);
   }
 
   .idea-grid {
