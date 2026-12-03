@@ -163,16 +163,18 @@ const [featured, ...others] = testimonials;
 </Base>
 
 <style>
+  /* "alma" intro: kept compact. */
   .intro {
     text-align: center;
+    padding: clamp(56px, 8vw, 96px) 0;
   }
 
   .route {
     position: relative;
     display: block;
     width: 1px;
-    height: 72px;
-    margin: 0 auto 36px;
+    height: 40px;
+    margin: 0 auto 28px;
     background: var(--clay-light);
   }
 
@@ -200,13 +202,13 @@ const [featured, ...others] = testimonials;
   .alma-word {
     font-weight: 300;
     letter-spacing: 0.04em;
-    font-size: clamp(5rem, 16vw, 10rem);
+    font-size: clamp(4rem, 12vw, 7rem);
     line-height: 0.9;
     color: var(--ink);
   }
 
   .alma-meaning {
-    margin: 14px 0 44px;
+    margin: 10px 0 28px;
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.22em;
@@ -219,9 +221,9 @@ const [featured, ...others] = testimonials;
   }
 
   .statement {
-    max-width: 30ch;
+    max-width: 40ch;
     margin: 0 auto;
-    font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
     font-weight: 300;
     line-height: 1.4;
   }
