@@ -7,6 +7,7 @@ import gallery2 from '../../assets/photos/altiplano/02-purmamarca.jpg';
 import gallery3 from '../../assets/photos/altiplano/03-san-pedro-de-atacama-pano.jpg';
 import gallery4 from '../../assets/photos/altiplano/04-serrania-del-hornocal.jpg';
 import card from '../../assets/photos/bolivie-laguna-plamenaci.jpg';
+import cta from '../../assets/photos/cta/altiplano.jpg';
 import hero from '../../assets/photos/bolivie-laguna-plamenaci.jpg';
 
 const trip: Trip = {
@@ -32,6 +33,9 @@ const trip: Trip = {
   imageAlt: "Plameňáci na vysokohorské laguně v Bolívii",
   hero,
   heroAlt: "Plameňáci na vysokohorské laguně v Bolívii",
+  cta,
+  ctaAlt: "Vikuně u vysokohorské laguny na Altiplanu",
+  ctaPosition: "60% 30%",
   highlights: [
     "Hora sedmi barev a pestrobarevná údolí a soutěsky provincie Jujuy v Argentině",
     "Valle de la Luna a gejzíry El Tatio v Atacamě",

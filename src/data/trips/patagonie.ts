@@ -10,6 +10,7 @@ import gallery5 from '../../assets/photos/patagonie/05-lachtani-beagle.jpg';
 import gallery6 from '../../assets/photos/patagonie/06-la-boca.jpg';
 import gallery7 from '../../assets/photos/patagonie/07-tucnaci-martillo.jpg';
 import card from '../../assets/photos/patagonie-perito-moreno.jpg';
+import cta from '../../assets/photos/cta/patagonie.jpg';
 import hero from '../../assets/photos/patagonie-hero.jpg';
 
 const trip: Trip = {
@@ -35,6 +36,9 @@ const trip: Trip = {
   imageAlt: "Ledovec Perito Moreno",
   hero,
   heroAlt: "Fitz Roy při západu slunce nad řekou v patagonské pampě",
+  cta,
+  ctaAlt: "Ledovec Perito Moreno",
+  ctaPosition: "50% 50%",
   heroTextLow: true,
   highlights: [
     "Buenos Aires — kosmopolitní metropole s tangem a San Telmem",

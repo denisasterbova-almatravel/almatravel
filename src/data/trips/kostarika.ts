@@ -10,6 +10,7 @@ import gallery5 from '../../assets/photos/kostarika/05-ara.jpg';
 import gallery6 from '../../assets/photos/kostarika/06-pobrezi.jpg';
 import gallery7 from '../../assets/photos/kostarika/07-jugo-de-cana.jpg';
 import card from '../../assets/photos/kostarika-sopka.jpg';
+import cta from '../../assets/photos/cta/kostarika.jpg';
 import hero from '../../assets/photos/kostarika-sopka.jpg';
 
 const trip: Trip = {
@@ -34,6 +35,9 @@ const trip: Trip = {
   imageAlt: "Sopka nad tropickým pralesem v Kostarice",
   hero,
   heroAlt: "Sopka nad tropickým pralesem v Kostarice",
+  cta,
+  ctaAlt: "Sopka nad deštným pralesem v Kostarice",
+  ctaPosition: "50% 50%",
   highlights: [
     "Tropický prales Sarapiquí a kakaová farma",
     "Sopka Arenal, visuté mosty a termály",

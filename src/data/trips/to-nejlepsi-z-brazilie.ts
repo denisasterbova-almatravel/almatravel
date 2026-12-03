@@ -8,6 +8,7 @@ import gallery3 from '../../assets/photos/to-nejlepsi-z-brazilie/03-heibe-rio-13
 import gallery4 from '../../assets/photos/to-nejlepsi-z-brazilie/04-boipeba-bahia.jpg';
 import samba from '../../assets/photos/to-nejlepsi-z-brazilie/04-samba.jpg';
 import card from '../../assets/photos/brazilie-prales.jpg';
+import cta from '../../assets/photos/cta/brazilie.jpg';
 import hero from '../../assets/photos/brazilie-prales-hero.jpg';
 
 const trip: Trip = {
@@ -32,6 +33,9 @@ const trip: Trip = {
   imageAlt: "Tropický prales v Brazílii z ptačí perspektivy",
   hero,
   heroAlt: "Brazilský deštný prales z ptačí perspektivy",
+  cta,
+  ctaAlt: "Socha Krista Spasitele nad Riem při východu slunce",
+  ctaPosition: "50% 50%",
   highlights: [
     "Rio de Janeiro — Kristus Spasitel, Cukrová homole, Copacabana",
     "Vodopády Iguaçu — zázrak přírody z obou stran",
