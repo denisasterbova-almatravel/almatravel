@@ -32,6 +32,7 @@ const trip: Trip = {
   imageAlt: "Tropický prales v Brazílii z ptačí perspektivy",
   hero,
   heroAlt: "Rio de Janeiro s Kristem Spasitelem nad mraky",
+  heroTextLow: true,
   highlights: [
     "Rio de Janeiro — Kristus Spasitel, Cukrová homole, Copacabana",
     "Vodopády Iguaçu — zázrak přírody z obou stran",

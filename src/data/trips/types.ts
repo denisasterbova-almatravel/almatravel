@@ -23,6 +23,7 @@ export type Trip = {
   imageAlt: string;
   hero: ImageMetadata; // big photo at the top of the trip page
   heroAlt: string;
+  heroTextLow?: boolean; // true = title at the bottom of the photo (when the sky has something important, e.g. Cristo Redentor)
   highlights: string[];
   program: { day: number; title: string; text: string }[];
   includesTitle: string;

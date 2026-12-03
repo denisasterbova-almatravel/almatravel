@@ -53,17 +53,19 @@ const sections = [
 ---
 
 <Base title={trip.seo.title} description={trip.seo.description} image={shareImage} schema={schema} overlayHeader>
-  <PageHero image={trip.hero} alt={trip.heroAlt} label={trip.region ?? 'Skupinový zájezd'} title={trip.name} text={trip.title} size="tall">
-    <ul class="facts" role="list">
-      <li><span>Délka</span>{trip.days} dní / {trip.nights} nocí</li>
-      <li><span>Cena</span>od {formatPrice(trip.price)}</li>
-      {next && <li><span>Nejbližší termín</span>{next.label}</li>}
-    </ul>
+  <PageHero image={trip.hero} alt={trip.heroAlt} label={trip.region ?? 'Skupinový zájezd'} title={trip.name} text={trip.title} size="tall" split={!trip.heroTextLow}>
     <div class="actions">
       <a class="btn btn-clay" href="#poptavka">Nezávazná poptávka</a>
       <a class="btn btn-light" href="#terminy">Termíny a ceny</a>
     </div>
   </PageHero>
+
+  <!-- Key facts under the photo (not on it, so the photo stays clean). -->
+  <ul class="facts wrap" role="list">
+    <li><span>Délka</span>{trip.days} dní / {trip.nights} nocí</li>
+    <li><span>Cena</span>od {formatPrice(trip.price)}</li>
+    {next && <li><span>Nejbližší termín</span>{next.label}</li>}
+  </ul>
 
   <nav class="trip-nav" aria-label="Části stránky">
     <ul role="list">
@@ -239,18 +241,22 @@ const sections = [
   .facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 32px;
-    margin-top: 28px;
-    font-size: 1rem;
+    justify-content: center;
+    gap: 16px 64px;
+    padding: 28px 0;
+    font-size: 1.125rem;
+    font-weight: 300;
+    text-align: center;
   }
 
   .facts span {
     display: block;
+    margin-bottom: 4px;
     font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    opacity: 0.8;
+    color: var(--clay-deep);
   }
 
   /* In-page menu, sticks to the top while scrolling. */
