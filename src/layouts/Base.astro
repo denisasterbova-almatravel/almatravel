@@ -5,7 +5,9 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import CookieBanner from '../components/CookieBanner.astro';
+import { getImage } from 'astro:assets';
 import { site } from '../data/site';
+import defaultShare from '../assets/photos/bolivie-laguna-plamenaci.jpg';
 
 interface Props {
   title?: string; // page title (" | ALMA Travel" is added)
@@ -13,9 +15,27 @@ interface Props {
   image?: string; // share image URL
   overlayHeader?: boolean; // white menu on top of a full-screen photo
   noindex?: boolean;
+  schema?: Record<string, unknown>; // extra JSON-LD for this page (e.g. a trip)
 }
 
-const { title, description = site.description, image, overlayHeader = false, noindex = false } = Astro.props;
+const { title, description = site.description, image: pageImage, overlayHeader = false, noindex = false, schema } = Astro.props;
+// Share picture for Facebook/WhatsApp previews: the page's own, or the flamingo lagoon.
+const image = pageImage ?? (await getImage({ src: defaultShare, width: 1200, format: 'jpg' })).src;
+// Structured data for Google: the agency on every page (no street address on purpose), plus page-specific data.
+const agency = {
+  '@context': 'https://schema.org',
+  '@type': 'TravelAgency',
+  name: site.name,
+  legalName: site.company,
+  slogan: site.tagline,
+  description: site.description,
+  url: new URL('/', Astro.site).href,
+  logo: new URL('/logo-alma.png', Astro.site).href,
+  email: site.email,
+  areaServed: 'Latinská Amerika',
+  address: { '@type': 'PostalAddress', addressCountry: 'CZ' },
+  sameAs: [site.instagram, site.facebook],
+};
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -38,6 +58,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(agency)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
   </head>
   <body>
     <a class="skip" href="#obsah">Přejít na obsah</a>

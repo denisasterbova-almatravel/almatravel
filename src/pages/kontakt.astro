@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { site, phoneHref, whatsappHref } from '../data/site';
-import hero from '../assets/photos/lencois-duny.jpg';
+import hero from '../assets/photos/kontakt-titicaca.jpg';
 ---
 
 <Base
@@ -13,8 +13,9 @@ import hero from '../assets/photos/lencois-duny.jpg';
 >
   <PageHero
     image={hero}
-    alt="Duny a laguny Lençóis Maranhenses"
+    alt="Jezero Titicaca se zasněženými vrcholky Cordillera Real"
     label="Kontakt"
+    position="50% 90%"
     title="Napište nám"
     text="Povězte nám, kam byste rádi cestovali, a my se vám ozveme. Probereme detaily osobně, telefonicky nebo e-mailem."
   />
@@ -57,6 +58,16 @@ import hero from '../assets/photos/lencois-duny.jpg';
 </Base>
 
 <style>
+  /* Centred, like the rest of the site. */
+  .details,
+  .form-title {
+    text-align: center;
+  }
+
+  .details :global(.actions) {
+    justify-content: center;
+  }
+
   .contact {
     display: grid;
     gap: 56px;

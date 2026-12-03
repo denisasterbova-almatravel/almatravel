@@ -1,6 +1,6 @@
 ---
 // One page per trip: /peru, /altiplano, … Content comes from src/data/trips/<slug>.ts.
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import TripCard from '../components/TripCard.astro';
@@ -16,6 +16,31 @@ const { trip } = Astro.props as { trip: Trip };
 const dates = upcoming(trip);
 const next = dates[0];
 const others = trips.filter((t) => t.slug !== trip.slug).slice(0, 3);
+// Share image + structured data (TouristTrip with one offer per upcoming date) for Google.
+const shareImage = (await getImage({ src: trip.hero, width: 1200, format: 'jpg' })).src;
+const pageUrl = new URL(`/${trip.slug}`, Astro.site).href;
+const schema = {
+  '@type': 'TouristTrip',
+  name: trip.title ? `${trip.name} – ${trip.title}` : trip.name,
+  description: trip.seo.description,
+  url: pageUrl,
+  image: new URL(shareImage, Astro.site).href,
+  touristType: 'Malá skupina',
+  itinerary: {
+    '@type': 'ItemList',
+    itemListElement: trip.program.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: `${d.day}. den: ${d.title}` })),
+  },
+  provider: { '@type': 'TravelAgency', name: 'ALMA Travel', url: new URL('/', Astro.site).href },
+  offers: dates.map((d) => ({
+    '@type': 'Offer',
+    price: trip.price,
+    priceCurrency: 'CZK',
+    availability: d.status === 'vyprodano' ? 'https://schema.org/SoldOut' : d.status === 'posledni' ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/InStock',
+    validFrom: new Date().toISOString().slice(0, 10),
+    url: `${pageUrl}#terminy`,
+    description: `Termín ${d.label}`,
+  })),
+};
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 
 const sections = [
@@ -27,7 +52,7 @@ const sections = [
 ];
 ---
 
-<Base title={trip.seo.title} description={trip.seo.description} overlayHeader>
+<Base title={trip.seo.title} description={trip.seo.description} image={shareImage} schema={schema} overlayHeader>
   <PageHero image={trip.hero} alt={trip.heroAlt} label={trip.region ?? 'Skupinový zájezd'} title={trip.name} text={trip.title} size="tall">
     <ul class="facts" role="list">
       <li><span>Délka</span>{trip.days} dní / {trip.nights} nocí</li>
