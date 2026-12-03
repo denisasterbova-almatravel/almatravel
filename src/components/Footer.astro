@@ -1,5 +1,5 @@
 ---
-// Minimal centred footer: small logo, e-mail, socials, legal links. No street address, phone or WhatsApp link (the round WhatsApp button covers that), no web credit.
+// Minimal centred footer: small logo, Kontakt link, socials, legal links. No e-mail, street address, phone or WhatsApp link (the round WhatsApp button covers that), no web credit.
 import Logo from './Logo.astro';
 import { site } from '../data/site';
 const year = new Date().getFullYear();
@@ -11,7 +11,6 @@ const year = new Date().getFullYear();
     <p class="tagline">{site.tagline}</p>
     <ul class="links main" role="list">
       <li><a href="/kontakt">Kontakt</a></li>
-      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
       <li><a href={site.instagram} rel="noopener">Instagram</a></li>
       <li><a href={site.facebook} rel="noopener">Facebook</a></li>
     </ul>
