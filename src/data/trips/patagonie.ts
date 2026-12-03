@@ -8,6 +8,7 @@ import gallery3 from '../../assets/photos/patagonie/03-fitz-roy-zapad.jpg';
 import gallery4 from '../../assets/photos/patagonie/04-parrilla.jpg';
 import gallery5 from '../../assets/photos/patagonie/05-lachtani-beagle.jpg';
 import gallery6 from '../../assets/photos/patagonie/06-la-boca.jpg';
+import gallery7 from '../../assets/photos/patagonie/07-tucnaci-martillo.jpg';
 import card from '../../assets/photos/patagonie-perito-moreno.jpg';
 import hero from '../../assets/photos/patagonie-hero.jpg';
 
@@ -83,6 +84,7 @@ const trip: Trip = {
     { image: gallery2, alt: "Cesta do El Chaltén – na obzoru už se tyčí štíty Fitz Roy.", caption: "Cesta do El Chaltén – na obzoru už se tyčí štíty Fitz Roy." },
     { image: gallery3, alt: "Fitz Roy v ohni zapadajícího slunce – okamžik, pro který se do Patagonie jezdí.", caption: "Fitz Roy v ohni zapadajícího slunce – okamžik, pro který se do Patagonie jezdí." },
     { image: gallery5, alt: "Lachtani na skalách v průlivu Beagle u Ushuaie, na samém konci světa.", caption: "Lachtani na skalách v průlivu Beagle u Ushuaie, na samém konci světa." },
+    { image: gallery7, alt: "Tučňáci magellanští na ostrově Isla Martillo v průlivu Beagle.", caption: "Tučňáci magellanští na ostrově Isla Martillo v průlivu Beagle." },
     { image: gallery4, alt: "Argentinská parrilla – maso z grilu, chimichurri a večer, který se neodbývá.", caption: "Argentinská parrilla – maso z grilu, chimichurri a večer, který se neodbývá." },
   ],
   info: [
