@@ -36,8 +36,8 @@ const mosaic = [
   { image: mPalenquera, alt: 'Palenquera s ovocem na hlavě v Cartageně', place: 'Cartagena, Kolumbie', href: '/kolumbie' },
   { image: mAry, alt: 'Hejno barevných ar nad amazonským pralesem', place: 'Amazonie', href: '/to-nejlepsi-z-brazilie' },
 ];
-// Rows of the mosaic (indexes into the list above). Each photo keeps its own shape: nothing important gets cropped.
-const mosaicRows = [[0, 1], [2, 3], [5], [4, 6, 7], [8, 9]];
+// Photos shown in the compact grid (indexes into the list above): 4 across, 2 rows on desktop.
+const mosaicShown = [0, 1, 3, 4, 5, 6, 8, 9];
 
 const [featured, ...others] = testimonials;
 ---
@@ -125,24 +125,19 @@ const [featured, ...others] = testimonials;
   <section class="mosaic section wrap" aria-labelledby="mosaic-title">
     <p class="label kicker">Inspirace</p>
     <h2 class="display sec-title" id="mosaic-title">Místa, kam vás vezmeme</h2>
-    <div class="m-grid">
-      {mosaicRows.map((row) => (
-        <ul class="m-row" role="list">
-          {row.map((i) => {
-            const m = mosaic[i];
-            const ratio = m.image.width / m.image.height;
-            return (
-              <li style={`--r: ${ratio.toFixed(3)}`}>
-                <a href={m.href}>
-                  <Image src={m.image} alt={m.alt} widths={[600, 1000, 1600, 2400]} sizes={`(min-width: 900px) ${Math.round((ratio / row.reduce((t, j) => t + mosaic[j].image.width / mosaic[j].image.height, 0)) * 100)}vw, 100vw`} />
-                  <span class="m-place">{m.place}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      ))}
-    </div>
+    <ul class="m-grid" role="list">
+      {mosaicShown.map((i) => {
+        const m = mosaic[i];
+        return (
+          <li>
+            <a href={m.href}>
+              <Image src={m.image} alt={m.alt} widths={[400, 700]} sizes="(min-width: 900px) 25vw, 50vw" />
+              <span class="m-place">{m.place}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </section>
 
   <section class="voices section wrap" aria-labelledby="voices-title">
@@ -357,75 +352,62 @@ const [featured, ...others] = testimonials;
   }
 
 
-  /* Justified rows: in each row the photos share one height and keep their own proportions. */
+  /* Compact photo grid: 2 across on phones, 4 across on desktop. */
   .m-grid {
     display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 10px;
-    margin-top: 40px;
+    margin-top: 36px;
   }
 
-  .m-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .m-row li {
+  .m-grid li {
     position: relative;
-    flex: var(--r) 1 0;
-    min-width: min(100%, 300px);
-    aspect-ratio: var(--r);
+    aspect-ratio: 4 / 3;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 12px;
   }
 
-  .m-row a {
+  .m-grid a {
     display: block;
     height: 100%;
     color: #fff;
   }
 
-  .m-row img {
+  .m-grid img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.8s ease;
   }
 
-  .m-row a:hover img {
+  .m-grid a:hover img {
     transform: scale(1.04);
   }
 
-  .m-row a::after {
+  .m-grid a::after {
     content: '';
     position: absolute;
-    inset: 55% 0 0;
+    inset: 50% 0 0;
     background: linear-gradient(180deg, rgba(28, 50, 66, 0), rgba(28, 50, 66, 0.55));
   }
 
   .m-place {
     position: absolute;
-    left: 18px;
-    bottom: 14px;
+    left: 0;
+    right: 0;
+    bottom: 12px;
     z-index: 1;
-    font-size: 0.75rem;
+    text-align: center;
+    font-size: 0.6875rem;
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   @media (min-width: 900px) {
-    .m-grid,
-    .m-row {
-      gap: 16px;
-    }
-
-    .m-row {
-      flex-wrap: nowrap;
-    }
-
-    .m-row li {
-      min-width: 0;
+    .m-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
     }
   }
 </style>
