@@ -46,7 +46,6 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 const sections = [
   { id: 'program', label: 'Program' },
   { id: 'terminy', label: 'Termíny a ceny' },
-  ...(trip.gallery.length ? [{ id: 'galerie', label: 'Galerie' }] : []),
   { id: 'info', label: 'Info k zájezdu' },
 ];
 ---
@@ -168,28 +167,6 @@ const sections = [
     </div>
   </section>
 
-  {
-    trip.gallery.length > 0 && (
-      <section id="galerie" role="tabpanel" aria-labelledby="tab-galerie" data-panel class="section wrap">
-        <p class="label kicker">Fotografie</p>
-        <h2 class="display sec-title">Galerie</h2>
-        <div class="gallery">
-          {trip.gallery.map((g) => (
-            <figure>
-              <Image
-                src={g.image}
-                alt={g.alt}
-                widths={[480, 800, 1200]}
-                sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw"
-              />
-              <figcaption>{g.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </section>
-    )
-  }
-
   <section id="info" role="tabpanel" aria-labelledby="tab-info" data-panel class="info section">
     <div class="wrap narrow">
       <p class="label kicker">Info k zájezdu</p>
@@ -210,6 +187,28 @@ const sections = [
   </section>
 
   </div>
+
+  {
+    trip.gallery.length > 0 && (
+      <section id="galerie" class="section wrap gallery-sec">
+        <p class="label kicker">Fotografie</p>
+        <h2 class="display sec-title">Galerie</h2>
+        <div class="gallery">
+          {trip.gallery.map((g) => (
+            <figure>
+              <Image
+                src={g.image}
+                alt={g.alt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw"
+              />
+              <figcaption>{g.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section id="poptavka" class="section wrap inquiry">
     <div>

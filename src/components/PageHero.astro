@@ -17,12 +17,13 @@ interface Props {
   oneLine?: boolean; // keep the title on one line, sized to the screen width
   split?: boolean; // homepage: title up in the sky, buttons at the bottom
   shadeTop?: boolean; // a deeper soft shade behind the logo and menu on bright photos
+  textMid?: boolean; // whole-screen photo, smaller title placed under the mountains (Zájezdy)
 }
 
-const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false, split = false, shadeTop = false } = Astro.props;
+const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false, split = false, shadeTop = false, textMid = false } = Astro.props;
 ---
 
-<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine, split, 'shade-top': shadeTop }]}>
+<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine, split, 'shade-top': shadeTop, mid: textMid }]}>
   <Image
     class="hero-img"
     src={image}
@@ -108,6 +109,10 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     padding: 120px 0 clamp(40px, 8vh, 88px);
   }
 
+  .mid .hero-content {
+    padding-bottom: 25svh;
+  }
+
   .top .hero-content {
     padding-top: clamp(120px, 20svh, 220px);
   }
@@ -118,7 +123,8 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   }
 
   .short h1,
-  .medium h1 {
+  .medium h1,
+  .mid h1 {
     font-size: clamp(2.3rem, 7vw, 5rem);
   }
 
