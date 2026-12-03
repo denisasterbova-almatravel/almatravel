@@ -37,7 +37,8 @@ const agency = {
   sameAs: [site.instagram, site.facebook],
 };
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Clean address without .html (same as the sitemap): /peru, and / for the homepage.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1'), Astro.site);
 ---
 
 <!doctype html>

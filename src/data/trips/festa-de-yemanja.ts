@@ -18,7 +18,7 @@ const trip: Trip = {
   teaser: "Mohutné vodopády, ikonické Rio, tropické pláže a barevná slavnost Festa de Yemanjá.",
   seo: {
     title: "Brazílie – vodopády Iguaçu, ikonické Rio a magická Bahia",
-    description: "Brazílie – vodopády Iguaçu, ikonické Rio a magická Bahia",
+    description: "Zájezd do Brazílie s ALMA Travel: vodopády Iguaçu, ikonické Rio de Janeiro, pláže ostrova Boipeba a barevná slavnost Festa de Yemanjá v Salvadoru.",
   },
   days: 15,
   nights: 13,
