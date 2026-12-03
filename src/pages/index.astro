@@ -36,6 +36,8 @@ const mosaic = [
   { image: mPalenquera, alt: 'Palenquera s ovocem na hlavě v Cartageně', place: 'Cartagena, Kolumbie', href: '/kolumbie' },
   { image: mAry, alt: 'Hejno barevných ar nad amazonským pralesem', place: 'Amazonie', href: '/to-nejlepsi-z-brazilie' },
 ];
+// Rows of the mosaic (indexes into the list above). Each photo keeps its own shape: nothing important gets cropped.
+const mosaicRows = [[0, 1], [2, 3], [5], [4, 6, 7], [8, 9]];
 
 const [featured, ...others] = testimonials;
 ---
@@ -116,22 +118,30 @@ const [featured, ...others] = testimonials;
 
   <DeparturesBoard limit={4} allLink />
 
-  <Principles title="Jak poznáte cestu od ALMA Travel" withImages />
+  <Principles title="V čem jsou naše cesty jiné" withImages />
 
 
   <section class="mosaic section wrap" aria-labelledby="mosaic-title">
     <p class="label kicker">Inspirace</p>
     <h2 class="display sec-title" id="mosaic-title">Místa, kam vás vezmeme</h2>
-    <ul class="m-grid" role="list">
-      {mosaic.map((m, i) => (
-        <li class={`m-${i + 1}`}>
-          <a href={m.href}>
-            <Image src={m.image} alt={m.alt} widths={[600, 1000, 1600, 2400]} sizes={[0, 5, 7].includes(i) ? '(min-width: 900px) 60vw, 100vw' : i === 6 ? '(min-width: 900px) 40vw, 100vw' : '(min-width: 900px) 30vw, 50vw'} />
-            <span class="m-place">{m.place}</span>
-          </a>
-        </li>
+    <div class="m-grid">
+      {mosaicRows.map((row) => (
+        <ul class="m-row" role="list">
+          {row.map((i) => {
+            const m = mosaic[i];
+            const ratio = m.image.width / m.image.height;
+            return (
+              <li style={`--r: ${ratio.toFixed(3)}`}>
+                <a href={m.href}>
+                  <Image src={m.image} alt={m.alt} widths={[600, 1000, 1600, 2400]} sizes={`(min-width: 900px) ${Math.round((ratio / row.reduce((t, j) => t + mosaic[j].image.width / mosaic[j].image.height, 0)) * 100)}vw, 100vw`} />
+                  <span class="m-place">{m.place}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       ))}
-    </ul>
+    </div>
   </section>
 
   <section class="voices section wrap" aria-labelledby="voices-title">
@@ -335,49 +345,46 @@ const [featured, ...others] = testimonials;
   }
 
 
+  /* Justified rows: in each row the photos share one height and keep their own proportions. */
   .m-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 200px;
     gap: 10px;
     margin-top: 40px;
   }
 
-  .m-grid li {
+  .m-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .m-row li {
     position: relative;
+    flex: var(--r) 1 0;
+    min-width: min(100%, 300px);
+    aspect-ratio: var(--r);
     overflow: hidden;
     border-radius: 14px;
   }
 
-  .m-grid .m-1 {
-    grid-column: 1 / -1;
-    grid-row: span 2;
-  }
-
-  .m-grid .m-6,
-  .m-grid .m-7,
-  .m-grid .m-8 {
-    grid-column: 1 / -1;
-  }
-
-  .m-grid a {
+  .m-row a {
     display: block;
     height: 100%;
     color: #fff;
   }
 
-  .m-grid img {
+  .m-row img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.8s ease;
   }
 
-  .m-grid a:hover img {
+  .m-row a:hover img {
     transform: scale(1.04);
   }
 
-  .m-grid a::after {
+  .m-row a::after {
     content: '';
     position: absolute;
     inset: 55% 0 0;
@@ -396,29 +403,17 @@ const [featured, ...others] = testimonials;
   }
 
   @media (min-width: 900px) {
-    .m-grid {
-      grid-template-columns: 2fr 1fr 1fr;
-      grid-auto-rows: 300px;
+    .m-grid,
+    .m-row {
       gap: 16px;
     }
 
-    .m-grid .m-1 {
-      grid-column: 1;
-      grid-row: span 2;
+    .m-row {
+      flex-wrap: nowrap;
     }
 
-    .m-grid .m-6 {
-      grid-column: 1;
+    .m-row li {
+      min-width: 0;
     }
-
-    .m-grid .m-7 {
-      grid-column: 2 / -1;
-    }
-
-    .m-grid .m-8 {
-      grid-column: 1;
-    }
-
-
   }
 </style>

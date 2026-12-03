@@ -6,10 +6,12 @@ interface Props {
   limit?: number;
   title?: string;
   allLink?: boolean;
+  collapse?: number; // show this many dates, the rest behind a "show more" button
 }
 
-const { limit, title = 'Nejbližší odjezdy', allLink = false } = Astro.props;
+const { limit, title = 'Nejbližší odjezdy', allLink = false, collapse } = Astro.props;
 const rows = limit ? departures().slice(0, limit) : departures();
+const hiddenCount = collapse && rows.length > collapse ? rows.length - collapse : 0;
 
 // A small line drawing for each destination (stroke only, coloured by CSS).
 const llama =
@@ -27,13 +29,13 @@ const icons: Record<string, string> = {
 };
 ---
 
-<section class="board" aria-labelledby="board-title">
+<section class="board" aria-labelledby="board-title" data-board>
   <div class="wrap">
     <p class="label kicker">Kdy vyrazit</p>
     <h2 class="display sec-title" id="board-title">{title}</h2>
     <ol class="rows" role="list">
-      {rows.map(({ trip, date }) => (
-        <li>
+      {rows.map(({ trip, date }, i) => (
+        <li class:list={{ extra: hiddenCount > 0 && i >= collapse! }}>
           <a href={`/${trip.slug}#terminy`}>
             <span class="when">
               {date.label}
@@ -56,6 +58,15 @@ const icons: Record<string, string> = {
       ))}
     </ol>
     {allLink && <a class="more" href="/zajezdy#terminy">Všechny termíny <span aria-hidden="true">→</span></a>}
+    {
+      hiddenCount > 0 && (
+        <button type="button" class="more toggle" aria-expanded="false" data-board-toggle>
+          <span class="show">Zobrazit další termíny ({hiddenCount})</span>
+          <span class="hide">Skrýt další termíny</span>
+          <span class="arrow" aria-hidden="true">↓</span>
+        </button>
+      )
+    }
   </div>
 </section>
 
@@ -186,4 +197,50 @@ const icons: Record<string, string> = {
     display: table;
     margin: 32px auto 0;
   }
+
+  /* Collapsed list: extra dates hidden until "Zobrazit další termíny" is pressed. */
+  .board:not(.open) .extra {
+    display: none;
+  }
+
+  .toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .toggle .arrow {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--clay-light);
+    transition: transform 0.25s;
+  }
+
+  .board.open .toggle .arrow {
+    transform: rotate(180deg);
+  }
+
+  .board.open .toggle .show,
+  .board:not(.open) .toggle .hide {
+    display: none;
+  }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-board]').forEach((board) => {
+    const button = board.querySelector<HTMLButtonElement>('[data-board-toggle]');
+    if (!button) return;
+    const set = (open: boolean) => {
+      board.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+    };
+    button.addEventListener('click', () => set(!board.classList.contains('open')));
+  });
+</script>
