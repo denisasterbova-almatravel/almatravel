@@ -1,7 +1,4 @@
-# Site is still being built: keep search engines out.
-# On launch day replace with:
-#   User-agent: *
-#   Allow: /
-#   Sitemap: https://www.almatravel.cz/sitemap.xml
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://www.almatravel.cz/sitemap.xml
