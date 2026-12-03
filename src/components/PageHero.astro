@@ -113,11 +113,17 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     padding-bottom: 25svh;
   }
 
-  /* computer: height follows the photo width (3:2), shows the whole panorama */
+  /* Computer: the three main banners (homepage, Zájezdy, Dovolená na míru) share one height:
+     not the whole screen, not a thin strip. */
   @media (min-width: 900px) {
-    .page-hero.mid {
+    .page-hero.full {
       min-height: 0;
-      height: min(54vw, 100svh);
+      height: min(50vw, 82svh);
+    }
+    .split.full .hero-content {
+      min-height: 0;
+      height: 100%;
+      padding-top: clamp(130px, 22svh, 240px);
     }
 
     .mid .hero-content {
