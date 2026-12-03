@@ -2,6 +2,9 @@
 // Texts copied from the old Webflow site on 1 Dec 2026.
 // Dates: `label` is what the site shows, `start` (YYYY-MM-DD) is used to hide past dates and sort departures.
 import type { Trip } from './types';
+import gallery1 from '../../assets/photos/patagonie/01-perito-moreno.jpg';
+import gallery2 from '../../assets/photos/patagonie/02-cesta-el-chalten.jpg';
+import gallery3 from '../../assets/photos/patagonie/03-fitz-roy-zapad.jpg';
 import card from '../../assets/photos/patagonie-perito-moreno.jpg';
 import hero from '../../assets/photos/patagonie-hero.jpg';
 
@@ -72,7 +75,9 @@ const trip: Trip = {
     "cestovní pojištění",
   ],
   gallery: [
-
+    { image: gallery1, alt: "Ledovec Perito Moreno – stěna modrého ledu nad tyrkysovým jezerem Argentino.", caption: "Ledovec Perito Moreno – stěna modrého ledu nad tyrkysovým jezerem Argentino." },
+    { image: gallery2, alt: "Cesta do El Chaltén – na obzoru už se tyčí štíty Fitz Roy.", caption: "Cesta do El Chaltén – na obzoru už se tyčí štíty Fitz Roy." },
+    { image: gallery3, alt: "Fitz Roy v ohni zapadajícího slunce – okamžik, pro který se do Patagonie jezdí.", caption: "Fitz Roy v ohni zapadajícího slunce – okamžik, pro který se do Patagonie jezdí." },
   ],
   info: [
     { title: "Vstupní formality a celní předpisy", text: "Pro cestu do Argentiny potřebují občané České republiky platný cestovní pas. Při turistických pobytech do 90 dnů není do Argentiny vyžadováno vízum. Doporučujeme mít uloženou také kopii pasu odděleně od originálu.\n\nKonkrétní požadavky na doklady, pojištění a celní prohlášení se řídí argentinskými předpisy. Aktuální pokyny obdržíte před odjezdem." },
