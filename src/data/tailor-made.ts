@@ -34,8 +34,8 @@ export const steps = [
 export const services = [
   { title: 'Letenky', image: sLetenky, alt: 'Křídlo letadla nad oblaky a zasněženou sopkou', text: 'Vybereme vhodné spojení a pohlídáme, aby na sebe jednotlivé lety navazovaly.' },
   { title: 'Ubytování', image: sUbytovani, alt: 'Útulná chata s terasou v přírodě', text: 'Vybereme ubytování podle vašeho vkusu, rozpočtu a míst, která chcete poznat.' },
-  { title: 'Program', image: sProgram, alt: 'Plánování cesty nad mapou', text: 'Navrhneme cestu podle vašich zájmů, s časem na objevování i odpočinek.' },
-  { title: 'Transfery', image: sTransfery, alt: 'Minibus na silnici mezi vinicemi', text: 'Zajistíme dopravu z letiště i přesuny mezi jednotlivými zastávkami vaší cesty.' },
+  { title: 'Program', image: sProgram, alt: 'Loďka na řece při oranžovém západu slunce', text: 'Navrhneme cestu podle vašich zájmů, s časem na objevování i odpočinek.' },
+  { title: 'Transfery', image: sTransfery, alt: 'Silnice mezi zelenými kopci a zasněženými horami', text: 'Zajistíme dopravu z letiště i přesuny mezi jednotlivými zastávkami vaší cesty.' },
   { title: 'Lokální zážitky', image: sZazitky, alt: 'Místní obyvatelé v Andách při sklizni brambor', text: 'Díky místním kontaktům poznáte zdejší život, chutě a tradice zblízka.' },
   { title: 'Podpora na cestě', image: sPodpora, alt: 'Cestovatelka telefonuje u bazénu', text: 'Cestujete samostatně, ale jsme na telefonu, když potřebujete poradit nebo něco vyřešit.' },
 ];
