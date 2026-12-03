@@ -11,13 +11,14 @@ interface Props {
   text?: string;
   primary: { href: string; label: string };
   secondary?: { href: string; label: string };
+  position?: string; // object-position of the photo, e.g. '50% 0%'
 }
 
-const { image, alt, label, title, text, primary, secondary } = Astro.props;
+const { image, alt, label, title, text, primary, secondary, position } = Astro.props;
 ---
 
 <section class="band">
-  <Image class="band-img" src={image} alt={alt} widths={[640, 1024, 1600, 2400]} sizes="100vw" />
+  <Image class="band-img" src={image} alt={alt} widths={[640, 1024, 1600, 2400]} sizes="100vw" style={position ? `object-position: ${position}` : undefined} />
   <div class="band-content wrap">
     {label && <p class="label">{label}</p>}
     <h2 class="display" set:html={title} />
