@@ -113,6 +113,17 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     padding-bottom: 25svh;
   }
 
+  /* computer: shorter banner, the whole mountains stay, the foreground is cut off */
+  @media (min-width: 900px) {
+    .page-hero.mid {
+      min-height: 72svh;
+    }
+
+    .mid .hero-content {
+      padding-bottom: clamp(36px, 6svh, 72px);
+    }
+  }
+
   .top .hero-content {
     padding-top: clamp(120px, 20svh, 220px);
   }
