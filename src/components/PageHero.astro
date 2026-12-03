@@ -1,6 +1,6 @@
 ---
 // Big photo at the top of a page, with the title on it.
-// size: "full" = whole screen (homepage), "tall" = trip pages, "short" = other pages.
+// size: "full" = whole screen (homepage), "tall" = trip pages, "medium" = Zájezdy, "short" = other pages.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -10,18 +10,19 @@ interface Props {
   label?: string;
   title: string;
   text?: string;
-  size?: 'full' | 'tall' | 'short';
+  size?: 'full' | 'tall' | 'medium' | 'short';
   position?: string; // CSS object-position, e.g. "50% 70%"
   textTop?: boolean; // put the text in the upper part (open sky), not at the bottom
   center?: boolean; // centre the text (default; Denisa prefers centred text everywhere)
   oneLine?: boolean; // keep the title on one line, sized to the screen width
   split?: boolean; // homepage: title up in the sky, buttons at the bottom
+  shadeTop?: boolean; // a deeper soft shade behind the logo and menu on bright photos
 }
 
-const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false, split = false } = Astro.props;
+const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false, split = false, shadeTop = false } = Astro.props;
 ---
 
-<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine, split }]}>
+<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine, split, 'shade-top': shadeTop }]}>
   <Image
     class="hero-img"
     src={image}
@@ -65,6 +66,10 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     min-height: 62svh;
   }
 
+  .medium {
+    min-height: 78svh;
+  }
+
   .page-hero :global(.hero-img) {
     position: absolute;
     inset: 0;
@@ -88,6 +93,10 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
       linear-gradient(180deg, rgba(29, 43, 51, 0.35) 0%, rgba(29, 43, 51, 0) 25%);
   }
 
+  .page-hero.shade-top::after {
+    background: linear-gradient(180deg, rgba(29, 43, 51, 0.62) 0%, rgba(29, 43, 51, 0.22) 20%, rgba(29, 43, 51, 0) 34%, rgba(29, 43, 51, 0) 55%, rgba(29, 43, 51, 0.4) 100%);
+  }
+
   .page-hero.top::after {
     background: linear-gradient(180deg, rgba(29, 43, 51, 0.5) 0%, rgba(29, 43, 51, 0.12) 45%, rgba(29, 43, 51, 0) 60%, rgba(29, 43, 51, 0.35) 100%);
   }
@@ -108,7 +117,8 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     font-size: clamp(2.8rem, 10vw, 7.5rem);
   }
 
-  .short h1 {
+  .short h1,
+  .medium h1 {
     font-size: clamp(2.3rem, 7vw, 5rem);
   }
 
