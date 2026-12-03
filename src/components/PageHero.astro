@@ -157,6 +157,11 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     padding-top: clamp(170px, 30svh, 320px);
   }
 
+  /* Homepage label a little bigger than the other pages' labels. */
+  .split .label {
+    font-size: clamp(0.8125rem, 1.4vw, 0.9375rem);
+  }
+
   .split :global(.actions) {
     margin-top: auto;
   }
