@@ -31,3 +31,6 @@ export const departures = () =>
 /** 89900 -> "89 900 Kč" (with non-breaking spaces). */
 export const formatPrice = (czk: number) =>
   `${new Intl.NumberFormat('cs-CZ').format(czk).replace(/\s/g, ' ')} Kč`;
+
+/** Badge text for a departure's status. */
+export const statusLabel = { posledni: 'Poslední volná místa', vyprodano: 'Vyprodáno' } as const;

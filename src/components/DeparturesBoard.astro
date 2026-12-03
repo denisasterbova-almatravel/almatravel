@@ -1,6 +1,6 @@
 ---
 // "Odjezdová tabule": upcoming departures of all trips, soonest first. Past dates drop off on each build.
-import { departures, formatPrice } from '../data/trips';
+import { departures, formatPrice, statusLabel } from '../data/trips';
 
 interface Props {
   limit?: number;
@@ -35,7 +35,10 @@ const icons: Record<string, string> = {
       {rows.map(({ trip, date }) => (
         <li>
           <a href={`/${trip.slug}#terminy`}>
-            <span class="when">{date.label}</span>
+            <span class="when">
+              {date.label}
+              {date.status && <span class:list={['badge', date.status]}>{statusLabel[date.status]}</span>}
+            </span>
             <span class="what">
               {icons[trip.slug] && (
                 <svg class="icon" viewBox="0 0 32 32" aria-hidden="true"><path d={icons[trip.slug]} /></svg>
@@ -87,6 +90,22 @@ const icons: Record<string, string> = {
     letter-spacing: 0.08em;
     color: var(--clay-light);
     font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    margin-left: 10px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--clay);
+    color: #fff;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    vertical-align: 1px;
+  }
+
+  .badge.vyprodano {
+    background: rgba(255, 255, 255, 0.18);
   }
 
   .what {

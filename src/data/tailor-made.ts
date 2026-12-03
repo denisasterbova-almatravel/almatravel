@@ -13,7 +13,7 @@ export const ideas = [
   { title: 'Za vůní kolumbijské kávy', text: 'Kávové plantaže Eje Cafetero.', image: kava, alt: 'Pěstitel s čerstvě sklizenou kávou' },
   { title: 'Pod hvězdami Atacamy', text: 'Poušť, noční obloha a astronomie.', image: atacama, alt: 'Mléčná dráha nad nočním obzorem pouště Atacama' },
   { title: 'Na stopě divočiny', text: 'Pantanal a Amazonie.', image: pantanal, alt: 'Jaguár v Pantanalu' },
-  { title: 'S fotoaparátem za výjimečným', text: 'Fotografické expedice — Kuarup a další.', image: foto, alt: 'Ženy z oblasti Xingu v řadě během obřadu Kuarup v Brazílii' },
+  { title: 'S fotoaparátem za výjimečným', text: 'Fotografické expedice — Kuarup a další.', image: foto, alt: 'Tradiční zápas huka-huka během obřadu Kuarup v brazilském Xingu' },
 ];
 
 // "Jak funguje cestování na míru"

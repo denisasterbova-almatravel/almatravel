@@ -6,7 +6,7 @@ import PageHero from '../components/PageHero.astro';
 import TripCard from '../components/TripCard.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import { whatsappHref } from '../data/site';
-import { allTrips, trips, upcoming, formatPrice, type Trip } from '../data/trips';
+import { allTrips, trips, upcoming, formatPrice, statusLabel, type Trip } from '../data/trips';
 
 export function getStaticPaths() {
   return allTrips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } }));
@@ -97,13 +97,16 @@ const sections = [
           <ol class="date-rows" role="list">
             {dates.map((d) => (
               <li>
-                <span class="d-when">{d.label}</span>
+                <span class="d-when">
+                  {d.label}
+                  {d.status && <span class:list={['badge', d.status]}>{statusLabel[d.status]}</span>}
+                </span>
                 <span class="d-len">
                   {trip.days} dní / {trip.nights} nocí
                 </span>
                 <span class="d-price">{formatPrice(trip.price)}</span>
                 <a class="btn btn-line d-btn" href="#poptavka" data-pick-date={d.label}>
-                  Nezávazná poptávka
+                  {d.status === 'vyprodano' ? 'Zájem o náhradníka' : 'Nezávazná poptávka'}
                 </a>
               </li>
             ))}
@@ -389,6 +392,24 @@ const sections = [
     font-size: 1.15rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+  }
+
+  .badge {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--clay);
+    color: #fff;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .badge.vyprodano {
+    background: var(--ink-soft);
   }
 
   .d-len {
