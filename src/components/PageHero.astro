@@ -15,12 +15,13 @@ interface Props {
   textTop?: boolean; // put the text in the upper part (open sky), not at the bottom
   center?: boolean; // centre the text (default; Denisa prefers centred text everywhere)
   oneLine?: boolean; // keep the title on one line, sized to the screen width
+  split?: boolean; // homepage: title up in the sky, buttons at the bottom
 }
 
-const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false } = Astro.props;
+const { image, alt, label, title, text, size = 'short', position = '50% 50%', textTop = false, center = true, oneLine = false, split = false } = Astro.props;
 ---
 
-<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine }]}>
+<section class:list={['page-hero', size, { top: textTop, center, 'one-line': oneLine, split }]}>
   <Image
     class="hero-img"
     src={image}
@@ -129,26 +130,18 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
     margin-inline: auto;
   }
 
-  /* Homepage: the small label sits under the big title, on the water, not on the white salt line. */
-  .full.center .label,
-  .full.center .hero-text {
-    order: 2;
+  /* Homepage: label + title up in the sky (above the white salt line), buttons down by the flamingos' feet. */
+  .split {
+    align-items: stretch;
   }
 
-  .full.center .label {
-    margin-top: 20px;
+  .split .hero-content {
+    min-height: 100svh;
+    padding-top: clamp(150px, 24svh, 260px);
   }
 
-  .full.center h1 {
-    order: 1;
-  }
-
-  .full.center :global(.actions) {
-    order: 3;
-  }
-
-  .center :global(.actions) {
-    justify-content: center;
+  .split :global(.actions) {
+    margin-top: auto;
   }
 
   /* One line on every screen: the size follows the width of the screen. */
