@@ -24,9 +24,6 @@ const path = Astro.url.pathname;
             <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
-        <li class="ask-item">
-          <a class="ask" href="/kontakt">Poptávka</a>
-        </li>
       </ul>
     </nav>
   </div>
@@ -178,23 +175,6 @@ const path = Astro.url.pathname;
     .menu a:hover {
       color: var(--clay-light);
       background-size: 100% 1px;
-    }
-
-    .menu ul {
-      align-items: center;
-    }
-
-    .menu .ask {
-      padding: 11px 22px;
-      border-radius: 999px;
-      background: var(--clay);
-      color: #fff;
-      transition: background-color 0.25s;
-    }
-
-    .menu .ask:hover {
-      background: var(--clay-deep);
-      color: #fff;
     }
   }
 </style>
