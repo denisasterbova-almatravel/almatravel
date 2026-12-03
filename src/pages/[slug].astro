@@ -48,7 +48,6 @@ const sections = [
   { id: 'terminy', label: 'Termíny a ceny' },
   ...(trip.gallery.length ? [{ id: 'galerie', label: 'Galerie' }] : []),
   { id: 'info', label: 'Info k zájezdu' },
-  { id: 'poptavka', label: 'Poptávka' },
 ];
 ---
 
@@ -67,17 +66,21 @@ const sections = [
     {next && <li><span>Nejbližší termín</span>{next.label}</li>}
   </ul>
 
-  <nav class="trip-nav" aria-label="Části stránky">
-    <ul role="list">
-      {sections.map((s) => (
-        <li>
-          <a href={`#${s.id}`}>{s.label}</a>
+  <!-- Tabs like on almatravel.cz: one part of the trip at a time instead of one very long page. -->
+  <div class="trip-tabs" data-tabs>
+  <nav class="trip-nav" aria-label="Části zájezdu">
+    <ul role="tablist">
+      {sections.map((s, i) => (
+        <li role="presentation">
+          <a href={`#${s.id}`} role="tab" id={`tab-${s.id}`} aria-controls={s.id} aria-selected={i === 0 ? 'true' : 'false'} data-tab={s.id}>
+            {s.label}
+          </a>
         </li>
       ))}
     </ul>
   </nav>
 
-  <section id="program" class="section wrap">
+  <section id="program" role="tabpanel" aria-labelledby="tab-program" data-panel class="is-active section wrap">
     <div class="program-head">
       <div>
         <p class="label kicker">Program</p>
@@ -115,7 +118,7 @@ const sections = [
     </ol>
   </section>
 
-  <section id="terminy" class="dates section">
+  <section id="terminy" role="tabpanel" aria-labelledby="tab-terminy" data-panel class="dates section">
     <div class="wrap">
       <p class="label kicker">Odjezdy</p>
       <h2 class="display sec-title">Termíny a ceny</h2>
@@ -167,7 +170,7 @@ const sections = [
 
   {
     trip.gallery.length > 0 && (
-      <section id="galerie" class="section wrap">
+      <section id="galerie" role="tabpanel" aria-labelledby="tab-galerie" data-panel class="section wrap">
         <p class="label kicker">Fotografie</p>
         <h2 class="display sec-title">Galerie</h2>
         <div class="gallery">
@@ -187,7 +190,7 @@ const sections = [
     )
   }
 
-  <section id="info" class="info section">
+  <section id="info" role="tabpanel" aria-labelledby="tab-info" data-panel class="info section">
     <div class="wrap narrow">
       <p class="label kicker">Info k zájezdu</p>
       <h2 class="display sec-title">Praktické informace</h2>
@@ -205,6 +208,8 @@ const sections = [
       }
     </div>
   </section>
+
+  </div>
 
   <section id="poptavka" class="section wrap inquiry">
     <div>
@@ -236,6 +241,41 @@ const sections = [
     )
   }
 </Base>
+
+<script>
+  // Tabs: show one part of the trip at a time. Without JavaScript all parts stay visible.
+  const root = document.querySelector<HTMLElement>('[data-tabs]');
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const ids = tabs.map((t) => t.dataset.tab!);
+    const nav = root.querySelector<HTMLElement>('.trip-nav')!;
+    root.classList.add('js');
+
+    const show = (id: string, scroll: boolean) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === id)));
+      panels.forEach((p) => p.classList.toggle('is-active', p.id === id));
+      if (scroll) window.scrollTo({ top: nav.getBoundingClientRect().top + window.scrollY - 1, behavior: 'smooth' });
+    };
+
+    // Tab clicks and any other link to #program, #terminy, … (e.g. the hero button).
+    document.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = link?.getAttribute('href')!.slice(1);
+      if (!link || !id || !ids.includes(id)) return;
+      event.preventDefault();
+      history.replaceState(null, '', `#${id}`);
+      show(id, true);
+    });
+
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      if (ids.includes(id)) show(id, true);
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  }
+</script>
 
 <style>
   .facts {
@@ -269,8 +309,11 @@ const sections = [
   }
 
   .trip-nav ul {
+    list-style: none;
+    padding: 0;
     display: flex;
-    gap: 28px;
+    justify-content: flex-start;
+    gap: clamp(20px, 4vw, 56px);
     width: min(100% - 2 * var(--gutter), var(--max));
     margin: 0 auto;
     overflow-x: auto;
@@ -279,17 +322,44 @@ const sections = [
 
   .trip-nav a {
     display: block;
-    padding: 16px 0;
-    font-size: 0.75rem;
+    padding: 20px 0 17px;
+    border-bottom: 3px solid transparent;
+    font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
     white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  @media (min-width: 760px) {
+    .trip-nav ul {
+      justify-content: center;
+    }
   }
 
   .trip-nav a:hover {
     color: var(--clay-deep);
+  }
+
+  .trip-nav a[aria-selected='true'] {
+    color: var(--clay-deep);
+    border-bottom-color: var(--clay);
+  }
+
+  /* With JavaScript only the chosen part is shown. */
+  .trip-tabs.js [data-panel]:not(.is-active) {
+    display: none;
+  }
+
+  /* The tab already names the part, so less space above it. */
+  .trip-tabs.js [data-panel] {
+    padding-top: clamp(40px, 6vw, 72px);
+  }
+
+  .trip-tabs.js [data-panel] .kicker {
+    display: none;
   }
 
   section[id] {
@@ -345,6 +415,22 @@ const sections = [
     border: 1px solid var(--clay-light);
     border-radius: 50%;
     background: var(--sand);
+  }
+
+  /* Compact rows: day number and title on one line, so all 16 days fit on one screen. */
+  .days summary {
+    grid-template-columns: 4.5rem 1fr;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 32px 9px 0;
+  }
+
+  .days li::before {
+    top: 16px;
+  }
+
+  .days .day-text {
+    padding-left: calc(4.5rem + 12px);
   }
 
   .days details[open] + * {
