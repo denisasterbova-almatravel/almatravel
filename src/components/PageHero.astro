@@ -154,7 +154,7 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   }
 
   .split .hero-content {
-    padding-top: clamp(170px, 30svh, 320px);
+    padding-top: clamp(150px, 24svh, 300px);
   }
 
   /* Homepage label a little bigger than the other pages' labels. */
@@ -176,7 +176,7 @@ const { image, alt, label, title, text, size = 'short', position = '50% 50%', te
   /* On computers keep the same proportion as on a wide monitor (about 7% of the width). */
   @media (min-width: 900px) {
     .one-line h1 {
-      font-size: min(7.2vw, 7.5rem);
+      font-size: min(7.2vw, 12svh, 7.5rem);
     }
   }
 
