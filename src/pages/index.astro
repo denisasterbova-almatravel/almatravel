@@ -9,6 +9,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
 import { trips } from '../data/trips';
 import { testimonials } from '../data/testimonials';
+import Reviews from '../components/Reviews.astro';
 import hero from '../assets/photos/bolivie-laguna-plamenaci.jpg';
 import band from '../assets/photos/patagonie-fitz-roy-zapad.jpg';
 import { Image } from 'astro:assets';
@@ -39,7 +40,6 @@ const mosaic = [
 // Photos shown in the compact grid (indexes into the list above): 4 across, 2 rows on desktop.
 const mosaicShown = [0, 1, 3, 4, 5, 6, 8, 9];
 
-const [featured, ...others] = testimonials;
 ---
 
 <Base
@@ -142,18 +142,7 @@ const [featured, ...others] = testimonials;
 
   <section class="voices section wrap" aria-labelledby="voices-title">
     <p class="label kicker" id="voices-title">Co říkají naši klienti</p>
-    <figure class="featured">
-      <blockquote>„{featured.text}“</blockquote>
-      <figcaption>{featured.name}</figcaption>
-    </figure>
-    <div class="others">
-      {others.map((q) => (
-        <figure>
-          <blockquote>„{q.text}“</blockquote>
-          <figcaption>{q.name}</figcaption>
-        </figure>
-      ))}
-    </div>
+    <Reviews reviews={testimonials} />
   </section>
 
 </Base>
@@ -317,40 +306,6 @@ const [featured, ...others] = testimonials;
   .voices {
     text-align: center;
   }
-
-  .featured blockquote {
-    max-width: 34ch;
-    margin: 28px auto 0;
-    font-size: clamp(1.3rem, 3.4vw, 2rem);
-    font-weight: 300;
-    line-height: 1.45;
-  }
-
-  figcaption {
-    margin-top: 16px;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--clay-deep);
-  }
-
-  .others {
-    display: grid;
-    gap: 36px;
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-  }
-
-  @media (min-width: 700px) {
-    .others {
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-    }
-  }
-
 
   /* Compact photo grid: 2 across on phones, 4 across on desktop. */
   .m-grid {
